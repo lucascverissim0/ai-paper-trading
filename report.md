@@ -8,14 +8,14 @@ Results restated as if $1,000 had been invested.
 
 | | AI strategy | Buy and hold SPY |
 |---|---|---|
-| Return before costs | -1.40% | -2.84% |
+| Return before costs | -1.43% | -2.23% |
 | Trading fees (modelled) | $10.63 | $2.00 |
 | Claude API cost (measured) | $1.66 | $0.00 |
 | Other costs | $0.00 | $0.00 |
-| Gain after all costs | -$26.32 (-2.63%) | -$30.41 (-3.04%) |
-| Worst fall from a peak | -1.40% | -2.84% |
+| Gain after all costs | -$26.56 (-2.66%) | -$24.28 (-2.43%) |
+| Worst fall from a peak | -1.43% | -2.23% |
 
-**Verdict so far: the AI is AHEAD of buy-and-hold by $4.09 after all costs.**
+**Verdict so far: the AI is BEHIND buy-and-hold by $2.29 after all costs.**
 
 Days since start: 6 - AI decisions made: 2 - API budget used: $1.66 of $60.00.
 
@@ -29,8 +29,8 @@ Simple rules on the same days, prices and fees (no AI cost):
 |---|---|
 | Buy and hold QQQ (Nasdaq-100) | -$2.98 (-0.30%) |
 | 60% SPY / 40% IEF | -$12.12 (-1.21%) |
-| Equal weight, 8 ETFs | -$26.55 (-2.66%) |
-| Trend rule (above 200-day average) | -$28.56 (-2.86%) |
+| Equal weight, 8 ETFs | -$26.66 (-2.67%) |
+| Trend rule (above 200-day average) | -$28.53 (-2.85%) |
 
 Last decision (2026-11-19): APPN 11%, HAE 10%.
 
