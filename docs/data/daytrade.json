@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-11-27T21:54:13Z",
+ "refreshed_at": "2026-12-01T03:45:28Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -69,63 +69,111 @@
  ],
  "intraday": [
   {
-   "time": "2026-11-27T14:30:00Z",
+   "time": "2026-11-30T14:30:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T14:45:00Z",
+   "time": "2026-11-30T14:45:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T15:00:00Z",
+   "time": "2026-11-30T15:00:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T15:15:00Z",
+   "time": "2026-11-30T15:15:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T15:30:00Z",
+   "time": "2026-11-30T15:30:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T15:45:00Z",
+   "time": "2026-11-30T15:45:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T16:00:00Z",
+   "time": "2026-11-30T16:00:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T16:15:00Z",
+   "time": "2026-11-30T16:15:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T16:30:00Z",
+   "time": "2026-11-30T16:30:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T16:45:00Z",
+   "time": "2026-11-30T16:45:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T17:00:00Z",
+   "time": "2026-11-30T17:00:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T17:15:00Z",
+   "time": "2026-11-30T17:15:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T17:30:00Z",
+   "time": "2026-11-30T17:30:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T17:45:00Z",
+   "time": "2026-11-30T17:45:00Z",
    "value_real_usd": 994.2
   },
   {
-   "time": "2026-11-27T18:00:00Z",
+   "time": "2026-11-30T18:00:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-11-30T18:15:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-11-30T18:30:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-11-30T18:45:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-11-30T19:00:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-11-30T19:15:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-11-30T19:30:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-11-30T19:45:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-11-30T20:00:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-11-30T20:15:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-11-30T20:30:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-11-30T20:45:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-11-30T21:00:00Z",
    "value_real_usd": 994.2
   }
  ],
@@ -194,76 +242,89 @@
    "fees_a_cum": 2.3952,
    "fees_b_cum": 0.1976,
    "api_cum": 0.0355
+  },
+  {
+   "date": "2026-11-27",
+   "before": 994.2,
+   "after_a": 991.77,
+   "after_b": 993.96,
+   "rules_a": 983.51,
+   "rules_b": 994.48,
+   "spy_a": 983.48,
+   "spy_b": 984.98,
+   "fees_a_cum": 2.3952,
+   "fees_b_cum": 0.1976,
+   "api_cum": 0.0355
   }
  ],
  "metrics": {
   "after_a": {
-   "days": 5,
+   "days": 6,
    "total_return": -0.00823000000000007,
    "annual_return": null,
-   "volatility": 0.05842720393789231,
-   "sharpe": -7.09929573971954,
-   "sortino": -7.09929573971954,
+   "volatility": 0.05333649594789715,
+   "sharpe": -6.48074069840786,
+   "sortino": -6.48074069840786,
    "max_drawdown": 0.00823000000000007,
    "best_day": 0.0,
    "worst_day": -0.00823000000000007,
    "up_days": 0.0,
-   "beta": 0.049685187060573885,
-   "correlation": 0.45368291109371234
+   "beta": 0.05170906814067141,
+   "correlation": 0.4834272497013622
   },
   "after_b": {
-   "days": 5,
+   "days": 6,
    "total_return": -0.006039999999999934,
    "annual_return": null,
-   "volatility": 0.04287974626790555,
-   "sharpe": -7.09929573971954,
-   "sortino": -7.09929573971954,
+   "volatility": 0.03914367381838305,
+   "sharpe": -6.48074069840786,
+   "sortino": -6.48074069840786,
    "max_drawdown": 0.006039999999999934,
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.03557817797446201,
-   "correlation": 0.4381570270684346
+   "beta": 0.037192134677243846,
+   "correlation": 0.4687883627343492
   },
   "before": {
-   "days": 5,
+   "days": 6,
    "total_return": -0.005799999999999916,
    "annual_return": null,
-   "volatility": 0.04117591529037273,
-   "sharpe": -7.09929573971954,
-   "sortino": -7.09929573971954,
+   "volatility": 0.03758829605076505,
+   "sharpe": -6.4807406984078595,
+   "sortino": -6.4807406984078595,
    "max_drawdown": 0.005799999999999916,
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.035015077150828904,
-   "correlation": 0.4536829110937123
+   "beta": 0.036441384594883025,
+   "correlation": 0.4834272497013621
   },
   "rules_a": {
-   "days": 5,
+   "days": 6,
    "total_return": -0.016490000000000005,
    "annual_return": null,
-   "volatility": 0.11706738674797523,
-   "sharpe": -7.09929573971954,
-   "sortino": -7.09929573971954,
+   "volatility": 0.10686741411674565,
+   "sharpe": -6.48074069840786,
+   "sortino": -6.48074069840786,
    "max_drawdown": 0.016490000000000005,
    "best_day": 0.0,
    "worst_day": -0.016490000000000005,
    "up_days": 0.0,
-   "beta": 0.09955148658916847,
-   "correlation": 0.4536829110937123
+   "beta": 0.10360662620166033,
+   "correlation": 0.48342724970136214
   },
   "spy": {
-   "days": 5,
-   "total_return": -0.032240000000000046,
+   "days": 6,
+   "total_return": -0.01651999999999998,
    "annual_return": null,
-   "volatility": 0.5335075811889843,
-   "sharpe": -2.874135176752671,
-   "sortino": -4.3404048635839425,
+   "volatility": 0.49864204620077635,
+   "sharpe": -1.194394846421319,
+   "sortino": -1.8467576048124914,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
-   "up_days": 0.2,
+   "up_days": 0.3333333333333333,
    "beta": null,
    "correlation": null
   }
