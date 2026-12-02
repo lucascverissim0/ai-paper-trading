@@ -1,15 +1,15 @@
 {
- "refreshed_at": "2026-11-20T21:59:34Z",
- "market_open": false,
- "next_open": "2026-11-23T09:30:00-05:00",
- "next_close": "2026-11-23T16:00:00-05:00",
+ "refreshed_at": "2026-12-02T15:16:02Z",
+ "market_open": true,
+ "next_open": "2026-12-03T09:30:00-05:00",
+ "next_close": "2026-12-02T16:00:00-05:00",
  "errors": [],
  "account": {
-  "value_real_usd": 985.4,
-  "today_real_usd": -0.17,
-  "today_pct": -0.00016987779038857287,
-  "cash_weight": 0.9027810308796894,
-  "open_pl_real_usd": -3.32
+  "value_real_usd": 986.84,
+  "today_real_usd": 0.88,
+  "today_pct": 0.0008943966123884373,
+  "cash_weight": 0.8040102048861921,
+  "open_pl_real_usd": -1.88
  },
  "positions": [
   {
@@ -18,16 +18,43 @@
    "stop": 115.0,
    "qty": 79.0,
    "avg_entry_price": 124.32,
-   "price": 120.16,
-   "weight": 0.0972189691203106,
-   "value_real_usd": 95.8,
-   "pl_real_usd": -3.32,
-   "pl_pct": -0.03346,
-   "today_real_usd": -0.17,
-   "today_pct": -0.00174
+   "price": 122.48,
+   "weight": 0.0989514394557094,
+   "value_real_usd": 97.65,
+   "pl_real_usd": -1.47,
+   "pl_pct": -0.0148,
+   "today_real_usd": 1.29,
+   "today_pct": 0.0134
+  },
+  {
+   "symbol": "GKOS",
+   "name": "Glaukos Corporation",
+   "stop": 247.0,
+   "qty": 35.0,
+   "avg_entry_price": 272.27,
+   "price": 271.11,
+   "weight": 0.09703835565809849,
+   "value_real_usd": 95.76,
+   "pl_real_usd": -0.41,
+   "pl_pct": -0.00426,
+   "today_real_usd": -0.41,
+   "today_pct": 0.02163
   }
  ],
  "trades": [
+  {
+   "time": "2026-12-02T15:15:59.094238Z",
+   "date": "2026-12-02",
+   "symbol": "GKOS",
+   "side": "buy",
+   "qty": 35.0,
+   "price": 272.27,
+   "amount_real_usd": 96.17,
+   "fee_real_usd": 1.0974,
+   "realized_real_usd": null,
+   "realized_pct": null,
+   "reason": "The market is in a correction with a Fed hike, jobs and CPI all due next week, so I keep about 80% in cash. I hold HAE in its tight base and add one 10% starter in GKOS, the cleanest healthcare leader at a new high, with a stop about 7% below. Most other candidates are takeover-pinned, dilution-driven one-off spikes or extended, wide-range biotech names, so I skip them."
+  },
   {
    "time": "2026-11-19T20:49:31.194294Z",
    "date": "2026-11-19",
@@ -36,7 +63,7 @@
    "qty": 200.0,
    "price": 51.34,
    "amount_real_usd": 103.62,
-   "fee_real_usd": 1.1041,
+   "fee_real_usd": 1.105,
    "realized_real_usd": -6.54,
    "realized_pct": -0.05936240381091962,
    "reason": "The market is in a correction with a hawkish Fed, so I keep about 79% in cash and hold only the two leaders that are acting well, with tight stops. APPN's stop moves up slightly and HAE's stop stays at 115. New buys wait until the indexes reclaim their 50-day averages and breadth improves."
@@ -160,123 +187,31 @@
   }
  ],
  "trade_stats": {
-  "trades": 10,
-  "buys": 4,
+  "trades": 11,
+  "buys": 5,
   "sells": 6,
   "realized_real_usd": -10.98,
   "winning_sells": 0,
   "closed_sells": 3,
-  "fees_real_usd": 11.7363,
-  "turnover": 1.7384147001390795
+  "fees_real_usd": 12.8346,
+  "turnover": 1.8415408818992778
  },
  "intraday": [
   {
-   "time": "2026-11-20T14:30:00Z",
-   "value_real_usd": 985.5
+   "time": "2026-12-02T14:30:00Z",
+   "value_real_usd": 985.67
   },
   {
-   "time": "2026-11-20T14:45:00Z",
-   "value_real_usd": 985.5
+   "time": "2026-12-02T14:45:00Z",
+   "value_real_usd": 986.45
   },
   {
-   "time": "2026-11-20T15:00:00Z",
-   "value_real_usd": 986.03
+   "time": "2026-12-02T15:00:00Z",
+   "value_real_usd": 986.99
   },
   {
-   "time": "2026-11-20T15:15:00Z",
-   "value_real_usd": 986.48
-  },
-  {
-   "time": "2026-11-20T15:30:00Z",
-   "value_real_usd": 985.82
-  },
-  {
-   "time": "2026-11-20T15:45:00Z",
-   "value_real_usd": 986.06
-  },
-  {
-   "time": "2026-11-20T16:00:00Z",
-   "value_real_usd": 985.7
-  },
-  {
-   "time": "2026-11-20T16:15:00Z",
-   "value_real_usd": 985.68
-  },
-  {
-   "time": "2026-11-20T16:30:00Z",
-   "value_real_usd": 985.52
-  },
-  {
-   "time": "2026-11-20T16:45:00Z",
-   "value_real_usd": 985.47
-  },
-  {
-   "time": "2026-11-20T17:00:00Z",
-   "value_real_usd": 985.64
-  },
-  {
-   "time": "2026-11-20T17:15:00Z",
-   "value_real_usd": 985.5
-  },
-  {
-   "time": "2026-11-20T17:30:00Z",
-   "value_real_usd": 985.57
-  },
-  {
-   "time": "2026-11-20T17:45:00Z",
-   "value_real_usd": 985.47
-  },
-  {
-   "time": "2026-11-20T18:00:00Z",
-   "value_real_usd": 985.64
-  },
-  {
-   "time": "2026-11-20T18:15:00Z",
-   "value_real_usd": 985.52
-  },
-  {
-   "time": "2026-11-20T18:30:00Z",
-   "value_real_usd": 985.69
-  },
-  {
-   "time": "2026-11-20T18:45:00Z",
-   "value_real_usd": 985.78
-  },
-  {
-   "time": "2026-11-20T19:00:00Z",
-   "value_real_usd": 985.69
-  },
-  {
-   "time": "2026-11-20T19:15:00Z",
-   "value_real_usd": 985.45
-  },
-  {
-   "time": "2026-11-20T19:30:00Z",
-   "value_real_usd": 985.43
-  },
-  {
-   "time": "2026-11-20T19:45:00Z",
-   "value_real_usd": 985.66
-  },
-  {
-   "time": "2026-11-20T20:00:00Z",
-   "value_real_usd": 985.37
-  },
-  {
-   "time": "2026-11-20T20:15:00Z",
-   "value_real_usd": 985.68
-  },
-  {
-   "time": "2026-11-20T20:30:00Z",
-   "value_real_usd": 985.37
-  },
-  {
-   "time": "2026-11-20T20:45:00Z",
-   "value_real_usd": 985.25
-  },
-  {
-   "time": "2026-11-20T21:00:00Z",
-   "value_real_usd": 985.35
+   "time": "2026-12-02T15:15:00Z",
+   "value_real_usd": 987.25
   }
  ],
  "daily": [
@@ -315,52 +250,116 @@
   {
    "date": "2026-11-19",
    "ai_before_costs": 985.56,
-   "ai_after_costs": 972.17,
+   "ai_after_costs": 972.16,
    "spy_after_costs": 952.94,
-   "fees_cum": 11.7363,
+   "fees_cum": 11.7372,
    "api_cum": 1.6627
+  },
+  {
+   "date": "2026-11-20",
+   "ai_before_costs": 985.4,
+   "ai_after_costs": 972.0,
+   "spy_after_costs": 918.18,
+   "fees_cum": 11.7372,
+   "api_cum": 1.6627
+  },
+  {
+   "date": "2026-11-23",
+   "ai_before_costs": 986.4,
+   "ai_after_costs": 973.0,
+   "spy_after_costs": 961.5,
+   "fees_cum": 11.7372,
+   "api_cum": 1.6627
+  },
+  {
+   "date": "2026-11-24",
+   "ai_before_costs": 985.59,
+   "ai_after_costs": 972.19,
+   "spy_after_costs": 956.82,
+   "fees_cum": 11.7372,
+   "api_cum": 1.6627
+  },
+  {
+   "date": "2026-11-25",
+   "ai_before_costs": 985.62,
+   "ai_after_costs": 972.22,
+   "spy_after_costs": 954.05,
+   "fees_cum": 11.7372,
+   "api_cum": 1.6627
+  },
+  {
+   "date": "2026-11-27",
+   "ai_before_costs": 985.97,
+   "ai_after_costs": 972.57,
+   "spy_after_costs": 969.55,
+   "fees_cum": 11.7372,
+   "api_cum": 1.6627
+  },
+  {
+   "date": "2026-11-30",
+   "ai_before_costs": 985.73,
+   "ai_after_costs": 972.33,
+   "spy_after_costs": 975.68,
+   "fees_cum": 11.7372,
+   "api_cum": 1.6627
+  },
+  {
+   "date": "2026-12-01",
+   "ai_before_costs": 985.96,
+   "ai_after_costs": 972.56,
+   "spy_after_costs": 983.86,
+   "fees_cum": 11.7372,
+   "api_cum": 1.6627
+  },
+  {
+   "date": "2026-12-02",
+   "ai_before_costs": 986.84,
+   "ai_after_costs": 971.67,
+   "spy_after_costs": 984.19,
+   "fees_cum": 12.8346,
+   "api_cum": 2.3307
   }
  ],
  "daily_metrics": {
   "ai_after_costs": {
-   "days": 5,
-   "total_return": -0.02783000000000002,
+   "days": 13,
+   "total_return": -0.028330000000000077,
    "annual_return": null,
-   "volatility": 0.15676967258092134,
-   "sharpe": -9.250214261292008,
-   "sortino": -9.151830378410502,
-   "max_drawdown": 0.02783000000000002,
+   "volatility": 0.10114603065477562,
+   "sharpe": -5.871030962602835,
+   "sortino": -6.02515326995984,
+   "max_drawdown": 0.028330000000000077,
    "best_day": 0.007229794042001636,
-   "worst_day": -0.01372628588820135,
-   "up_days": 0.4,
-   "beta": -0.17813721958758374,
-   "correlation": -0.1867524415021483
+   "worst_day": -0.013736430962767665,
+   "up_days": 0.46153846153846156,
+   "beta": 0.04667788498081777,
+   "correlation": 0.1470322785519934
   },
   "ai_before_costs": {
-   "days": 5,
-   "total_return": -0.014440000000000008,
+   "days": 13,
+   "total_return": -0.01315999999999995,
    "annual_return": null,
-   "volatility": 0.13197973226545523,
-   "sharpe": -5.807927583376861,
-   "sortino": -6.614215961813016,
-   "max_drawdown": 0.019596920199749346,
+   "volatility": 0.08035463384925887,
+   "sharpe": -3.6808191058208704,
+   "sortino": -4.104511842834205,
+   "max_drawdown": 0.019756083003402147,
    "best_day": 0.007153448483148361,
    "worst_day": -0.011827785846447725,
-   "up_days": 0.4,
-   "beta": 0.09255505538161823,
-   "correlation": 0.11525680384575394
+   "up_days": 0.5384615384615384,
+   "beta": 0.04709849913477768,
+   "correlation": 0.18674393399365485
   },
   "spy_after_costs": {
-   "days": 5,
-   "total_return": -0.04705999999999999,
+   "days": 13,
+   "total_return": -0.01580999999999999,
    "annual_return": null,
-   "volatility": 0.16435149923054082,
-   "sharpe": -14.897235495063812,
-   "sortino": -11.601852666657786,
-   "max_drawdown": 0.051140097580404165,
-   "best_day": 0.0042999999999999705,
-   "worst_day": -0.019659482536906414,
-   "up_days": 0.2,
+   "volatility": 0.3186033677355552,
+   "sharpe": -0.9550916529226947,
+   "sortino": -1.4533872459435642,
+   "max_drawdown": 0.08575126954097378,
+   "best_day": 0.04718029144612168,
+   "worst_day": -0.03647658824270161,
+   "up_days": 0.46153846153846156,
    "beta": null,
    "correlation": null
   }
@@ -368,13 +367,23 @@
  "daily_version": 2,
  "headlines": [
   {
-   "time": "2026-11-20T19:02:20Z",
-   "headline": "Appian Releases Research on 'Aloneware' and AI-Assisted Development",
-   "summary": "Appian published new research highlighting the risks of 'aloneware,' where AI-assisted software development outside of enterprise platforms creates technical debt and maintenance challenges.",
+   "time": "2026-11-24T23:02:02Z",
+   "headline": "Stifel Maintains Buy Rating and Raises Price Target for Glaukos Corporation",
+   "summary": "Stifel analyst Tom Stephan has maintained a 'Buy' rating on Glaukos Corporation (NYSE:GKOS) while increasing the price target from $225 to $280.",
    "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/global-survey-uncovers-an-aloneware-crisis-isolated-ai-development-threatens-enterprise-stability-and-adds-maintenance-costs-302947123.html",
+   "url": "https://www.moomoo.com/index/.RUT-US/news?chain_id=Name1K9-3FXPhg.1lg70g0&global_content=%7B%22promote_id%22%3A13764,%22sub_promote_id%22%3A57,%22f%22%3A%22www.moomoo.com%2Fstock%2FDIV-CA%22%7D",
    "symbols": [
-    "APPN"
+    "GKOS"
+   ]
+  },
+  {
+   "time": "2026-11-18T23:01:45Z",
+   "headline": "Glaukos Corporation Executive Files Form 144 for Stock Sale",
+   "summary": "An executive at Glaukos Corporation filed a Form 144 with the SEC on November 18, 2026, regarding the sale of 180,000 shares of common stock.",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/ja/news/flash/1005056808/form-144-glaukos-gkosus-officer-proposes-to-sell-44-22",
+   "symbols": [
+    "GKOS"
    ]
   },
   {
@@ -388,23 +397,23 @@
    ]
   },
   {
-   "time": "2026-11-17T12:32:30Z",
-   "headline": "Appian Announces 2026 Partner Award Winners at Appian Europe",
-   "summary": "Appian recognized several leading partners across Europe, the Middle East, and Africa (EMEA) for their contributions to delivering AI-powered automation solutions during the Appian Europe conference.",
+   "time": "2026-11-17T19:01:48Z",
+   "headline": "Glaukos President and COO Joseph E. Gilliam Sells Shares",
+   "summary": "Glaukos Corporation President and COO Joseph E. Gilliam sold 44,917 shares of company stock on November 12, 2026, according to a recent SEC filing.",
    "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/appian-announces-2026-partner-award-winners-at-appian-europe-302941915.html",
+   "url": "https://www.moomoo.com/ja/news/post/1004861878/glaukos-insider-sold-shares-worth-11063782-according-to-a-recent",
    "symbols": [
-    "APPN"
+    "GKOS"
    ]
   },
   {
-   "time": "2026-11-17T12:32:30Z",
-   "headline": "Appian Advances Control Plane Capabilities for AI Agents",
-   "summary": "Appian announced new agent management and orchestration capabilities at its annual Appian Europe conference to help organizations ensure AI agents deliver reliable business value.",
+   "time": "2026-11-16T19:01:49Z",
+   "headline": "BTIG Analyst Raises Glaukos Price Target to $252",
+   "summary": "BTIG analyst Ryan Zimmerman maintained a bullish rating on Glaukos Corporation and increased the price target from $234 to $252.",
    "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/appian-advances-control-plane-capabilities-to-drive-safety-and-business-value-from-ai-agents-302941446.html",
+   "url": "https://www.moomoo.com/ja/news/post/1004752967/btig-maintains-glaukos-gkosus-with-buy-rating-raises-target-price",
    "symbols": [
-    "APPN"
+    "GKOS"
    ]
   },
   {
@@ -438,36 +447,6 @@
    ]
   },
   {
-   "time": "2026-11-06T14:32:46Z",
-   "headline": "Morgan Stanley Adjusts Appian Price Target to $57",
-   "summary": "Morgan Stanley has increased its price target for Appian Corporation to $57 from $32 while maintaining an Equalweight rating.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-appian-to-57-from-32-keeps-equalweight-rating-ce785fd2d88df42c",
-   "symbols": [
-    "APPN"
-   ]
-  },
-  {
-   "time": "2026-11-06T14:32:46Z",
-   "headline": "William Blair Upgrades Appian to Outperform",
-   "summary": "William Blair has upgraded Appian Corporation's stock rating from Market Perform to Outperform.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/william-blair-upgrades-appian-to-outperform-from-market-perform-ce785fd2d981f421",
-   "symbols": [
-    "APPN"
-   ]
-  },
-  {
-   "time": "2026-11-05T12:32:52Z",
-   "headline": "Appian Announces Third Quarter 2026 Financial Results",
-   "summary": "Appian Corporation reported its financial results for the third quarter ended September 30, 2026, highlighting growth in cloud and total subscription revenues.",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/11/05/3396285/0/en/appian-announces-third-quarter-2026-financial-results.html",
-   "symbols": [
-    "APPN"
-   ]
-  },
-  {
    "time": "2026-11-05T12:32:26Z",
    "headline": "Haemonetics Corporation Announces Second Quarter Fiscal 2027 Financial Results",
    "summary": "Haemonetics Corporation released its financial results for the second quarter of fiscal year 2027, covering the period ended September 26, 2026.",
@@ -478,53 +457,73 @@
    ]
   },
   {
-   "time": "2026-11-03T19:02:59Z",
-   "headline": "TD Cowen Maintains Appian at Hold, Raises Price Target to $50",
-   "summary": "TD Cowen has maintained its 'Hold' rating on Appian Corporation while increasing its price target from $30 to $50.",
+   "time": "2026-11-04T12:33:25Z",
+   "headline": "Glaukos Insider Executes Significant Share Sale",
+   "summary": "A Glaukos Corporation insider has sold shares valued at approximately $10.6 million, as disclosed in a recent SEC filing.",
    "source": "fiscal.ai",
-   "url": "https://www.tradingview.com/news/tradingview:4f22343fe10d0:0-td-cowen-maintains-appian-at-hold-raises-price-target-to-50-from-30",
+   "url": "https://www.marketscreener.com/news/glaukos-insider-sold-shares-worth-10-618-980-according-to-a-recent-sec-filing-ce785fded08ff324",
    "symbols": [
-    "APPN"
+    "GKOS"
    ]
   },
   {
-   "time": "2026-10-29T18:02:38Z",
-   "headline": "Appian Announces 2026 US Public Sector Partner Award Winners",
-   "summary": "Appian recognized GovCIO, Groundswell, and Ignyte as winners of its 2026 US Public Sector Partner Awards.",
+   "time": "2026-11-03T19:02:23Z",
+   "headline": "Glaukos Announces Participation in Upcoming Investor Conferences",
+   "summary": "Glaukos Corporation management is scheduled to participate in the Stifel Healthcare Conference and the Jefferies Global Healthcare Conference in November 2026.",
    "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/appian-announces-2026-us-public-sector-partner-award-winners-302923692.html",
+   "url": "https://natlawreview.com/press-releases/glaukos-announces-participation-upcoming-investor-conferences",
    "symbols": [
-    "APPN"
+    "GKOS"
    ]
   },
   {
-   "time": "2026-10-29T18:02:38Z",
-   "headline": "Appian Announces US Army Fielded TACTMIS System",
-   "summary": "Appian announced that the US Army has fielded the Total Army Combat and Training Munitions Information System (TACTMIS), built on the Appian Defense Cloud.",
+   "time": "2026-10-29T22:02:04Z",
+   "headline": "Wall Street Analysts Adjust Price Targets for Glaukos Following Q3 Earnings",
+   "summary": "Multiple financial institutions, including Citigroup, Truist, and Needham, raised their price targets for Glaukos Corporation following the company's strong third-quarter earnings report.",
    "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/appian-marks-major-milestone-in-supporting-us-army-ammunition-modernization-302923147.html",
+   "url": "https://www.tradingview.com/news/tradingview:b1c2a4ea1ec55:0-citigroup-maintains-glaukos-at-buy-raises-price-target-to-247-from-225/",
    "symbols": [
-    "APPN"
+    "GKOS"
    ]
   },
   {
-   "time": "2026-10-29T18:02:38Z",
-   "headline": "Appian Defense Cloud Achieves IL5 Provisional Authorization",
-   "summary": "Appian announced that its Appian Defense Cloud (ADC) has received Impact Level 5 (IL5) Provisional Authorization to Operate from the US Department of War.",
+   "time": "2026-10-29T13:32:21Z",
+   "headline": "Analysts Adjust Price Targets for Glaukos Corporation Following Q3 Earnings",
+   "summary": "Following the company's third-quarter 2026 earnings report, analysts from Truist and Needham have updated their price targets for Glaukos Corporation while maintaining Buy ratings.",
    "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/appian-defense-cloud-achieves-il5-authorization-across-department-of-war-operations-302923821.html",
+   "url": "https://www.marketscreener.com/news/truist-adjusts-price-target-on-glaukos-to-255-from-215-maintains-buy-rating-ce785cd3de8af525",
    "symbols": [
-    "APPN"
+    "GKOS"
    ]
   },
   {
-   "time": "2026-10-28T11:32:42Z",
-   "headline": "Appian and PSI CRO Form Strategic Partnership to Advance AI-driven Clinical Trial Operations",
-   "summary": "Appian and PSI CRO have launched a joint AI-powered process orchestration solution designed to automate clinical trial site identification and selection.",
+   "time": "2026-10-29T11:32:27Z",
+   "headline": "Truist Adjusts Price Target on Glaukos to $255 From $215, Maintains Buy Rating",
+   "summary": "Truist has raised its price target for Glaukos Corporation to $255 from $215 while maintaining a Buy rating following the company's third-quarter 2026 earnings report.",
    "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/appian-and-psi-cro-form-strategic-partnership-to-advance-ai-driven-clinical-trial-operations-302921701.html",
+   "url": "https://www.marketscreener.com/news/truist-adjusts-price-target-on-glaukos-to-255-from-215-maintains-buy-rating-ce785cd3de8af525",
    "symbols": [
-    "APPN"
+    "GKOS"
+   ]
+  },
+  {
+   "time": "2026-10-28T22:02:17Z",
+   "headline": "Glaukos Updates Full-Year 2026 Net Sales Guidance",
+   "summary": "Glaukos Corporation issued updated full-year 2026 net sales guidance, projecting a range of $775 million to $785 million, surpassing analyst expectations.",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/gkos-glaukos-expects-2026-net-sales-range-775m-785m-vs-factset-est-of-691-7m-ce785cd3d881f323",
+   "symbols": [
+    "GKOS"
+   ]
+  },
+  {
+   "time": "2026-10-28T22:02:17Z",
+   "headline": "Glaukos Corporation Reports Q3 2026 Financial Results",
+   "summary": "Glaukos Corporation announced its third-quarter 2026 financial results, reporting revenue of $211.0 million, which exceeded the FactSet consensus estimate of $168.0 million.",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/earnings-flash-gkos-glaukos-corporation-reports-q3-revenue-211-0m-vs-factset-est-of-168-0m-ce785cd3d88bf621",
+   "symbols": [
+    "GKOS"
    ]
   },
   {
@@ -535,26 +534,6 @@
    "url": "https://www.prnewswire.com/news-releases/haemonetics-announces-fda-approval-of-perqseal-elite-vascular-closure-system-302913028.html",
    "symbols": [
     "HAE"
-   ]
-  },
-  {
-   "time": "2026-10-15T22:02:24Z",
-   "headline": "Appian to Announce Third Quarter 2026 Financial Results on November 5, 2026",
-   "summary": "Appian Corporation has scheduled the release of its financial results for the third quarter ended September 30, 2026, for November 5, 2026.",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/10/15/3382121/0/en/appian-to-announce-third-quarter-2026-financial-results-on-november-5-2026.html",
-   "symbols": [
-    "APPN"
-   ]
-  },
-  {
-   "time": "2026-10-13T18:03:24Z",
-   "headline": "Barclays Maintains Underweight Rating on Appian Corporation",
-   "summary": "Barclays has reaffirmed its Underweight rating on Appian Corporation, reflecting the firm's current stance on the enterprise software company.",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1001060515/what-s-moving-markets-today-wsj",
-   "symbols": [
-    "APPN"
    ]
   },
   {
@@ -578,6 +557,16 @@
    ]
   },
   {
+   "time": "2026-10-09T11:32:18Z",
+   "headline": "Glaukos Announces Positive Topline Results from Phase 4 Clinical Trial of iDose\u00ae TR",
+   "summary": "Glaukos Corporation reported positive topline results from its Phase 4 clinical trial (GLK-101-04) evaluating the use of iDose\u00ae TR in combination with cataract surgery for patients with open-angle glaucoma.",
+   "source": "fiscal.ai",
+   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
+   "symbols": [
+    "GKOS"
+   ]
+  },
+  {
    "time": "2026-10-08T13:32:52Z",
    "headline": "Haemonetics Announces CSL Plasma Rollout Timeline for NexSys PCS Devices",
    "summary": "Haemonetics Corporation disclosed that CSL Plasma expects to complete the transition to its NexSys PCS devices and disposables across all current U.S. locations by the end of 2027.",
@@ -588,13 +577,43 @@
    ]
   },
   {
-   "time": "2026-10-08T11:33:11Z",
-   "headline": "Appian Releases New Research on AI Errors in the Workplace",
-   "summary": "Appian published new research findings indicating that a majority of Australian workers have encountered AI errors with significant financial, compliance, or reputational consequences.",
+   "time": "2026-10-08T13:32:32Z",
+   "headline": "Glaukos Announces Exclusive License Agreement with RevOpsis Therapeutics for RO-104",
+   "summary": "Glaukos Corporation has entered into an exclusive license agreement with RevOpsis Therapeutics to develop and commercialize RO-104, a tri-specific biologic for the treatment of retinal diseases.",
    "source": "fiscal.ai",
-   "url": "https://fnarena.com/pr-newswire/",
+   "url": "https://www.businesswire.com/newsroom/industry/health/health-technology",
    "symbols": [
-    "APPN"
+    "GKOS"
+   ]
+  },
+  {
+   "time": "2026-10-07T22:01:54Z",
+   "headline": "Glaukos Announces Positive Three-Year Results for Epioxa\u00ae Phase 3 Extension Study",
+   "summary": "Glaukos Corporation reported positive topline results from its long-term Phase 3 extension study (GLK-202-03) for Epioxa, an epi-on corneal cross-linking therapy for keratoconus.",
+   "source": "fiscal.ai",
+   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
+   "symbols": [
+    "GKOS"
+   ]
+  },
+  {
+   "time": "2026-10-07T11:32:23Z",
+   "headline": "Glaukos Corporation Announces Third Quarter 2026 Earnings Release Date",
+   "summary": "Glaukos Corporation has scheduled the release of its third quarter 2026 financial results for after the market close on October 28, 2026.",
+   "source": "fiscal.ai",
+   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
+   "symbols": [
+    "GKOS"
+   ]
+  },
+  {
+   "time": "2026-10-02T18:03:24Z",
+   "headline": "Glaukos Corporation Recognized in 2026 PM360 Trailblazer Awards",
+   "summary": "Glaukos Corporation's 'The Flood - iDose TR' marketing program was named a Silver Winner in the Interactive/Immersive Marketing Program category at the 2026 PM360 Trailblazer Awards.",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1000556060/pm360-2026-trailblazer-awards-winners-announced-top-companies-marketers-ceos",
+   "symbols": [
+    "GKOS"
    ]
   },
   {
@@ -608,33 +627,13 @@
    ]
   },
   {
-   "time": "2026-09-30T18:03:07Z",
-   "headline": "Appian Chief People Officer Susan Charnaux Named 2026 Women in Leadership Awards Recipient",
-   "summary": "Appian Corporation announced that its Chief People Officer, Susan Charnaux, has been honored with a 2026 Women in Leadership Award by Virginia Business.",
+   "time": "2026-09-23T11:32:26Z",
+   "headline": "Glaukos Launches \"Could it be KC?\" Awareness Campaign with Stephen Curry",
+   "summary": "Glaukos Corporation has partnered with NBA champion Stephen Curry to launch a new disease awareness campaign aimed at improving the recognition and early detection of keratoconus.",
    "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/virginia-business-names-appian-chief-people-officer-susan-charnaux-a-2026-women-in-leadership-awards-recipient-302894478.html",
+   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
    "symbols": [
-    "APPN"
-   ]
-  },
-  {
-   "time": "2026-09-28T22:02:34Z",
-   "headline": "Trimble Launches Appian Fleet Assistant with Autonomous Planning",
-   "summary": "Trimble introduced a new autonomous planning feature for its Appian Fleet Assistant, designed to automate route generation for private fleets.",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/trimble-accelerates-transportation-modernization-with-autonomous-ai-and-agent-ready-platforms-at-2026-insight-conference-302890699.html",
-   "symbols": [
-    "APPN"
-   ]
-  },
-  {
-   "time": "2026-09-18T22:03:07Z",
-   "headline": "Appian Ranked #1 in 2026 Gartner Critical Capabilities for Business Orchestration and Automation Technologies",
-   "summary": "Appian Corporation announced it achieved the #1 ranking for the Deterministic Workflow Automation and Platform Consolidation use cases in the 2026 Gartner Critical Capabilities for Business Orchestration and Automation Technologies (BOAT) report.",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/2026-gartner-critical-capabilities-for-business-orchestration-and-automation-technologies-report-ranks-appian-1-for-the-deterministic-workflow-automation-use-case-and-platform-consolidation-use-case-302883520.html",
-   "symbols": [
-    "APPN"
+    "GKOS"
    ]
   },
   {
@@ -648,53 +647,13 @@
    ]
   },
   {
-   "time": "2026-09-08T22:02:25Z",
-   "headline": "Appian Named a Leader in 2026 LCAP Technology Value Matrix",
-   "summary": "Nucleus Research has identified Appian as a leader in its 2026 Low-Code Application Platform (LCAP) Technology Value Matrix.",
+   "time": "2026-09-02T11:32:06Z",
+   "headline": "Glaukos Insider Sold Shares Worth $2,483,104",
+   "summary": "A Glaukos Corporation insider has sold company shares valued at approximately $2.48 million, according to a recent SEC filing.",
    "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/nucleus-research-releases-2026-lcap-technology-value-matrix-302872448.html",
+   "url": "https://www.fidelity.com/news/article/default/202609020410PR_NEWS_USPR_____HS39072",
    "symbols": [
-    "APPN"
-   ]
-  },
-  {
-   "time": "2026-09-08T13:33:21Z",
-   "headline": "Appian Announces Partnership with Tria",
-   "summary": "Appian has entered into a partnership with Tria to provide access to the Appian Platform and associated resources for federal health and public safety initiatives.",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/09/08/3357683/0/en/tria-federal-joins-appian-public-sector-partner-program-to-power-federal-missions.html",
-   "symbols": [
-    "APPN"
-   ]
-  },
-  {
-   "time": "2026-09-07T18:02:35Z",
-   "headline": "AIA Australia, Long Service Corporation, New Zealand Police and RMBL Investments Named 2026 Appian APJ Innovation Award Winners",
-   "summary": "Appian announced the winners of its 2026 APJ Innovation Awards, recognizing AIA Australia, Long Service Corporation, New Zealand Police, and RMBL Investments for their achievements.",
-   "source": "fiscal.ai",
-   "url": "https://thetimes.com.au/news/press-releases?rkey=20260906AE40992&filter=24774",
-   "symbols": [
-    "APPN"
-   ]
-  },
-  {
-   "time": "2026-09-02T22:02:34Z",
-   "headline": "Appian Announces 2026 Asia Pacific and Japan Partner Award Winners",
-   "summary": "Appian has recognized Accenture, Deloitte, Roboyo, and Conexxia as winners of its 2026 APJ Partner Awards for their contributions to AI automation and process transformation.",
-   "source": "fiscal.ai",
-   "url": "https://mystarjob.com/articles/prnewswire/?rkey=20260902AE39000&filter=3206",
-   "symbols": [
-    "APPN"
-   ]
-  },
-  {
-   "time": "2026-09-02T18:03:04Z",
-   "headline": "Appian Announces 2026 APJ Partner Award Winners",
-   "summary": "Appian has recognized its top-performing partners in the Asia-Pacific and Japan (APJ) region for their contributions to customer success through process automation and AI.",
-   "source": "fiscal.ai",
-   "url": "https://mystarjob.com/articles/prnewswire/?rkey=20260902AE38993&filter=3206",
-   "symbols": [
-    "APPN"
+    "GKOS"
    ]
   },
   {
@@ -708,6 +667,16 @@
    ]
   },
   {
+   "time": "2026-08-19T18:02:29Z",
+   "headline": "Glaukos Announces Participation in Wells Fargo Healthcare Conference",
+   "summary": "Glaukos Corporation announced that its management team is scheduled to participate in the upcoming Wells Fargo Healthcare Conference in September 2026.",
+   "source": "fiscal.ai",
+   "url": "https://www.businesswire.com/news/home/20260819707547/en/Glaukos-Announces-Participation-in-Wells-Fargo-Healthcare-Conference",
+   "symbols": [
+    "GKOS"
+   ]
+  },
+  {
    "time": "2026-08-18T11:32:44Z",
    "headline": "Haemonetics Enters Into New Supply Agreement with CSL Plasma",
    "summary": "Haemonetics Corporation has signed a non-exclusive supply agreement with CSL Plasma to provide NexSys PCS devices with Persona PLUS technology and related disposables in the United States.",
@@ -715,6 +684,16 @@
    "url": "https://www.streetinsider.com/Corporate+News/Haemonetics+signs+non-exclusive+supply+deal+with+CSL+Plasma/26940151.html",
    "symbols": [
     "HAE"
+   ]
+  },
+  {
+   "time": "2026-08-14T11:32:13Z",
+   "headline": "Glaukos President and COO Joseph E. Gilliam Sells 60,000 Shares",
+   "summary": "Glaukos Corporation President and Chief Operating Officer Joseph E. Gilliam sold 60,000 shares of company stock in a transaction valued at approximately $10.78 million.",
+   "source": "fiscal.ai",
+   "url": "https://www.fidelity.com/news/article/company-news/202608140356MIDNIGHTUSEQUITY_A3692991",
+   "symbols": [
+    "GKOS"
    ]
   },
   {
@@ -728,16 +707,6 @@
    ]
   },
   {
-   "time": "2026-08-11T13:33:14Z",
-   "headline": "Appian and Synechron Introduce Open Underwriting Stack",
-   "summary": "Appian and Synechron have partnered to launch the Open Underwriting Stack, an AI-powered solution designed to enhance connected underwriting processes.",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/appian-and-synechron-introduce-open-underwriting-stack-for-ai-powered-connected-underwriting-302847628.html",
-   "symbols": [
-    "APPN"
-   ]
-  },
-  {
    "time": "2026-08-07T22:02:27Z",
    "headline": "Barrington Research Adjusts Haemonetics Price Target to $95 from $89",
    "summary": "Barrington Research has maintained its 'Outperform' rating on Haemonetics Corporation while increasing its price target for the company's shares to $95.00 from $89.00.",
@@ -748,16 +717,6 @@
    ]
   },
   {
-   "time": "2026-08-07T11:33:08Z",
-   "headline": "Morgan Stanley Adjusts Price Target on Appian to $32 From $25",
-   "summary": "Morgan Stanley has updated its price target for Appian Corporation, raising it to $32 from $25 while maintaining an Equalweight rating.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-appian-to-32-from-25-maintains-equalweight-rating-ce7f50d2dc89fe27",
-   "symbols": [
-    "APPN"
-   ]
-  },
-  {
    "time": "2026-08-06T18:03:20Z",
    "headline": "Haemonetics Reports Fiscal Q1 2027 Financial Results and Raises Revenue Outlook",
    "summary": "Haemonetics Corporation reported its first-quarter fiscal 2027 financial results, showing revenue growth and an increased full-year revenue outlook despite a decline in net income.",
@@ -765,6 +724,46 @@
    "url": "https://www.finanzen.ch/nachrichten/aktien/hamonetics-q1-profit-declines-but-revenue-rises;-raises-fy-revenue-outlook-1036418976",
    "symbols": [
     "HAE"
+   ]
+  },
+  {
+   "time": "2026-08-06T11:32:40Z",
+   "headline": "Haemonetics Reports Fiscal Q1 2027 Financial Results and Raises Outlook",
+   "summary": "Haemonetics Corporation reported its first quarter fiscal 2027 financial results, exceeding analyst expectations for both adjusted earnings per share and net revenue, and subsequently raised its fiscal 2027 outlook.",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/haemonetics-fiscal-q1-adjusted-earnings-net-revenue-increase-fiscal-2027-outlook-raised-ce7f50ddd880f727",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-08-03T22:02:54Z",
+   "headline": "Haemonetics Announces Publication of Study Supporting VASCADE MVP XL Venous Vascular Closure System",
+   "summary": "Haemonetics Corporation has released a retrospective cohort study providing new evidence on the safety and efficacy of its VASCADE MVP XL venous vascular closure system in large-bore sheath procedures.",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/new-study-offers-additional-evidence-for-the-vascade-mvp-xl-systems-effectiveness-in-electrophysiology-procedures-with-large-bore-sheaths-302841298.html",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-07-30T18:02:33Z",
+   "headline": "UBS Adjusts Price Target on Glaukos Corp to $172 From $150, Maintains Neutral Rating",
+   "summary": "UBS has revised its price target for Glaukos Corporation to $172 from $150, while keeping a Neutral rating on the stock.",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/ubs-adjusts-price-target-on-glaukos-corp-to-172-from-150-maintains-neutral-rating-ce7f50dadf8bf420",
+   "symbols": [
+    "GKOS"
+   ]
+  },
+  {
+   "time": "2026-07-30T18:02:33Z",
+   "headline": "HC Wainwright Adjusts Glaukos Price Target to $195 From $168, Maintains Buy Rating",
+   "summary": "HC Wainwright has raised its price target for Glaukos Corporation to $195 from $168 and continues to maintain a Buy rating.",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/hc-wainwrights-adjusts-glaukos-price-target-to-195-from-168-maintains-buy-rating-ce7f50dad18bf721",
+   "symbols": [
+    "GKOS"
    ]
   }
  ]
