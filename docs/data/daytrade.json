@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-02T16:18:37Z",
+ "refreshed_at": "2026-12-02T16:33:41Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -98,6 +98,10 @@
   },
   {
    "time": "2026-12-02T16:15:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-02T16:30:00Z",
    "value_real_usd": 994.2
   }
  ],
@@ -213,8 +217,8 @@
    "after_b": 993.94,
    "rules_a": null,
    "rules_b": null,
-   "spy_a": 998.04,
-   "spy_b": 999.54,
+   "spy_a": 997.75,
+   "spy_b": 999.25,
    "fees_a_cum": 2.3952,
    "fees_b_cum": 0.1976,
    "api_cum": 0.0584
@@ -232,8 +236,8 @@
    "best_day": 0.0,
    "worst_day": -0.00823000000000007,
    "up_days": 0.0,
-   "beta": 0.05417876545975429,
-   "correlation": 0.4977524592870668
+   "beta": 0.05412702350574146,
+   "correlation": 0.49728143348348414
   },
   "after_b": {
    "days": 9,
@@ -246,8 +250,8 @@
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.039020329161956045,
-   "correlation": 0.4830920533596674
+   "beta": 0.0389807416300659,
+   "correlation": 0.48261076075609083
   },
   "before": {
    "days": 9,
@@ -260,8 +264,8 @@
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.03818177813236696,
-   "correlation": 0.4975258117621541
+   "beta": 0.03814422908890049,
+   "correlation": 0.4970408677925995
   },
   "rules_a": {
    "days": 8,
@@ -279,15 +283,15 @@
   },
   "spy": {
    "days": 9,
-   "total_return": -0.001960000000000073,
+   "total_return": -0.0022499999999999742,
    "annual_return": null,
-   "volatility": 0.3999138789361629,
-   "sharpe": 0.0399471527464322,
-   "sortino": 0.06066958377307483,
+   "volatility": 0.3999173684905355,
+   "sharpe": 0.01960191999607422,
+   "sortino": 0.029770222776705105,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
-   "up_days": 0.5555555555555556,
+   "up_days": 0.4444444444444444,
    "beta": null,
    "correlation": null
   }
