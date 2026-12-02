@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-02T18:49:12Z",
+ "refreshed_at": "2026-12-02T19:04:17Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -139,6 +139,10 @@
   {
    "time": "2026-12-02T18:45:00Z",
    "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-02T19:00:00Z",
+   "value_real_usd": 994.2
   }
  ],
  "curve": [
@@ -253,8 +257,8 @@
    "after_b": 993.94,
    "rules_a": null,
    "rules_b": null,
-   "spy_a": 998.8,
-   "spy_b": 1000.3,
+   "spy_a": 999.14,
+   "spy_b": 1000.64,
    "fees_a_cum": 2.3952,
    "fees_b_cum": 0.1976,
    "api_cum": 0.0584
@@ -272,8 +276,8 @@
    "best_day": 0.0,
    "worst_day": -0.00823000000000007,
    "up_days": 0.0,
-   "beta": 0.054306755638192046,
-   "correlation": 0.4989519163837094
+   "beta": 0.05436043335421352,
+   "correlation": 0.4994720639111218
   },
   "after_b": {
    "days": 9,
@@ -286,8 +290,8 @@
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.03911849625514432,
-   "correlation": 0.484318832738423
+   "beta": 0.03915978636859632,
+   "correlation": 0.4848513939468168
   },
   "before": {
    "days": 9,
@@ -300,8 +304,8 @@
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.03827481965994035,
-   "correlation": 0.4987617585416339
+   "beta": 0.038313919360038445,
+   "correlation": 0.49929823499696774
   },
   "rules_a": {
    "days": 8,
@@ -319,11 +323,11 @@
   },
   "spy": {
    "days": 9,
-   "total_return": -0.0012000000000000899,
+   "total_return": -0.0008599999999999719,
    "annual_return": null,
-   "volatility": 0.3999327815053741,
-   "sharpe": 0.0932608373773988,
-   "sortino": 0.14164623098170093,
+   "volatility": 0.39995438186117693,
+   "sharpe": 0.11710621605448633,
+   "sortino": 0.1778726257855482,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
@@ -513,6 +517,36 @@
   "universe": 12458
  },
  "headlines": [
+  {
+   "time": "2026-12-02T19:02:40Z",
+   "headline": "Needham Maintains Buy Rating on Steven Madden, Ltd.",
+   "summary": "Needham has reaffirmed its 'Buy' rating on Steven Madden, Ltd. and established a price target of $42 for the company's stock.",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/ja/news/post/1006426435",
+   "symbols": [
+    "SHOO"
+   ]
+  },
+  {
+   "time": "2026-12-02T19:02:32Z",
+   "headline": "Morgan Stanley Adjusts Asana Price Target to $8",
+   "summary": "Morgan Stanley has updated its price target for Asana, Inc. to $8 from $7 while maintaining an Underweight rating.",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-asana-price-target-to-8-from-7-maintains-underweight-rating-ce7851dcdc8cf224",
+   "symbols": [
+    "ASAN"
+   ]
+  },
+  {
+   "time": "2026-12-02T19:02:06Z",
+   "headline": "Credo Technology Group Holding Ltd to Present at Barclays 2026 Global Technology Conference",
+   "summary": "Credo Technology Group Holding Ltd announced that its President and CEO, Bill Brennan, and CFO, Dan Fleming, are scheduled to present at the upcoming Barclays 2026 Global Technology Conference.",
+   "source": "fiscal.ai",
+   "url": "https://www.barchart.com/press-releases/9100138/credo-to-present-at-barclays-2026-global-technology-conference",
+   "symbols": [
+    "CRDO"
+   ]
+  },
   {
    "time": "2026-12-02T12:32:33Z",
    "headline": "Liftoff Mobile Prices Secondary Offering and Announces Share Buyback",
