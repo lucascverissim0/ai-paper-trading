@@ -333,6 +333,7 @@
     "status": "ok",
     "summary": "In a flat market, only Asana has a fresh earnings beat with a constructive gap, so it is the only approval."
    },
+   "bench_close": 740.07,
    "candidates": [
     {
      "ai_reason": "Huge volume but no headline, so there is no identifiable catalyst.",
@@ -489,13 +490,55 @@
     }
    ],
    "close_orders": [],
+   "closed_at": "2026-12-02T19:55:01Z",
    "date": "2026-12-02",
    "eligible": 1578,
    "entries": [],
+   "equity_close": 99419.69,
    "equity_open": 99419.69,
    "in_play": 20,
    "leftovers": [],
    "notes": [],
+   "rules_only": {
+    "ret": 0.00410617431689011,
+    "trades": [
+     {
+      "entry": 36.77,
+      "exit": 36.54,
+      "reason": "stop-loss",
+      "ret": -0.006255099265705888,
+      "symbol": "SHOO"
+     },
+     {
+      "entry": 25.35,
+      "exit": 26.285,
+      "reason": "sold before the close",
+      "ret": 0.03688362919132149,
+      "symbol": "LFTO"
+     },
+     {
+      "entry": 11.11,
+      "exit": 11.06,
+      "reason": "stop-loss",
+      "ret": -0.004500450045004434,
+      "symbol": "ASAN"
+     },
+     {
+      "entry": 55.07,
+      "exit": 54.915,
+      "reason": "stop-loss",
+      "ret": -0.0028145996005084495,
+      "symbol": "BAM"
+     },
+     {
+      "entry": 28.75,
+      "exit": 28.67,
+      "reason": "stop-loss",
+      "ret": -0.0027826086956521667,
+      "symbol": "SARO"
+     }
+    ]
+   },
    "scanned_at": "2026-12-02T14:35:25Z",
    "slot_usd": 19883.938000000002,
    "status": "no entry",

@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-02T19:49:29Z",
+ "refreshed_at": "2026-12-02T19:55:02Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -267,10 +267,10 @@
    "before": 994.2,
    "after_a": 991.74,
    "after_b": 993.94,
-   "rules_a": null,
-   "rules_b": null,
-   "spy_a": 999.58,
-   "spy_b": 1001.08,
+   "rules_a": 975.55,
+   "rules_b": 997.54,
+   "spy_a": 999.38,
+   "spy_b": 1000.88,
    "fees_a_cum": 2.3952,
    "fees_b_cum": 0.1976,
    "api_cum": 0.0584
@@ -288,8 +288,8 @@
    "best_day": 0.0,
    "worst_day": -0.00823000000000007,
    "up_days": 0.0,
-   "beta": 0.05442659915710342,
-   "correlation": 0.5001300345103891
+   "beta": 0.05439698589678432,
+   "correlation": 0.49983308064106646
   },
   "after_b": {
    "days": 9,
@@ -302,8 +302,8 @@
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.03921079946215759,
-   "correlation": 0.48552559963447167
+   "beta": 0.03918795083648467,
+   "correlation": 0.4852212425953189
   },
   "before": {
    "days": 9,
@@ -316,30 +316,30 @@
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.0383621929540715,
-   "correlation": 0.49997733913554576
+   "beta": 0.03834057619735284,
+   "correlation": 0.49967077895187056
   },
   "rules_a": {
-   "days": 8,
-   "total_return": -0.016490000000000005,
+   "days": 9,
+   "total_return": -0.024450000000000083,
    "annual_return": null,
-   "volatility": 0.09254989546185347,
-   "sharpe": -5.612486080160913,
-   "sortino": -5.612486080160913,
-   "max_drawdown": 0.016490000000000005,
+   "volatility": 0.09226944110943373,
+   "sharpe": -7.460074588261934,
+   "sortino": -7.081641246210917,
+   "max_drawdown": 0.024450000000000083,
    "best_day": 0.0,
    "worst_day": -0.016490000000000005,
    "up_days": 0.0,
-   "beta": 0.10856422339082043,
-   "correlation": 0.5015026373888148
+   "beta": 0.10714141586003378,
+   "correlation": 0.4644423538683508
   },
   "spy": {
    "days": 9,
-   "total_return": -0.00041999999999997595,
+   "total_return": -0.0006199999999999539,
    "annual_return": null,
-   "volatility": 0.39999439407460907,
-   "sharpe": 0.14795665766728927,
-   "sortino": 0.22475384259054226,
+   "volatility": 0.3999745203569598,
+   "sharpe": 0.13393505951387152,
+   "sortino": 0.20344419858827223,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
@@ -526,7 +526,50 @@
   "slot_usd": 19883.938000000002,
   "status": "no entry",
   "traded_first_bar": 1396,
-  "universe": 12458
+  "universe": 12458,
+  "closed_at": "2026-12-02T19:55:01Z",
+  "equity_close": 99419.69,
+  "bench_close": 740.07,
+  "rules_only": {
+   "trades": [
+    {
+     "symbol": "SHOO",
+     "entry": 36.77,
+     "exit": 36.54,
+     "reason": "stop-loss",
+     "ret": -0.006255099265705888
+    },
+    {
+     "symbol": "LFTO",
+     "entry": 25.35,
+     "exit": 26.285,
+     "reason": "sold before the close",
+     "ret": 0.03688362919132149
+    },
+    {
+     "symbol": "ASAN",
+     "entry": 11.11,
+     "exit": 11.06,
+     "reason": "stop-loss",
+     "ret": -0.004500450045004434
+    },
+    {
+     "symbol": "BAM",
+     "entry": 55.07,
+     "exit": 54.915,
+     "reason": "stop-loss",
+     "ret": -0.0028145996005084495
+    },
+    {
+     "symbol": "SARO",
+     "entry": 28.75,
+     "exit": 28.67,
+     "reason": "stop-loss",
+     "ret": -0.0027826086956521667
+    }
+   ],
+   "ret": 0.00410617431689011
+  }
  },
  "headlines": [
   {
@@ -655,7 +698,7 @@
    "ai_summary": "In a flat market, only Asana has a fresh earnings beat with a constructive gap, so it is the only approval.",
    "ai_detail": "",
    "ai_cost_usd": 0.022872,
-   "rules_only_ret": null,
+   "rules_only_ret": 0.00410617431689011,
    "picks": [
     {
      "symbol": "SHOO",
