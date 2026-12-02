@@ -1,15 +1,15 @@
 {
- "refreshed_at": "2026-12-02T15:16:22Z",
+ "refreshed_at": "2026-12-02T15:33:09Z",
  "market_open": true,
  "next_open": "2026-12-03T09:30:00-05:00",
  "next_close": "2026-12-02T16:00:00-05:00",
  "errors": [],
  "account": {
-  "value_real_usd": 986.65,
-  "today_real_usd": 0.69,
-  "today_pct": 0.0007045241340202235,
-  "cash_weight": 0.8041627568199081,
-  "open_pl_real_usd": -2.07
+  "value_real_usd": 987.55,
+  "today_real_usd": 1.59,
+  "today_pct": 0.001612841316251279,
+  "cash_weight": 0.8034334981490928,
+  "open_pl_real_usd": -1.17
  },
  "positions": [
   {
@@ -18,13 +18,13 @@
    "stop": 115.0,
    "qty": 79.0,
    "avg_entry_price": 124.32,
-   "price": 122.48,
-   "weight": 0.09897021438336731,
-   "value_real_usd": 97.65,
-   "pl_real_usd": -1.47,
-   "pl_pct": -0.0148,
-   "today_real_usd": 1.29,
-   "today_pct": 0.0134
+   "price": 123.59,
+   "weight": 0.09977658716922393,
+   "value_real_usd": 98.53,
+   "pl_real_usd": -0.58,
+   "pl_pct": -0.00587,
+   "today_real_usd": 2.18,
+   "today_pct": 0.02259
   },
   {
    "symbol": "GKOS",
@@ -32,13 +32,13 @@
    "stop": 247.0,
    "qty": 35.0,
    "avg_entry_price": 272.27,
-   "price": 270.58,
-   "weight": 0.09686702879672458,
-   "value_real_usd": 95.57,
-   "pl_real_usd": -0.6,
-   "pl_pct": -0.00621,
-   "today_real_usd": -0.6,
-   "today_pct": 0.01963
+   "price": 270.61,
+   "weight": 0.09678991468168321,
+   "value_real_usd": 95.58,
+   "pl_real_usd": -0.59,
+   "pl_pct": -0.0061,
+   "today_real_usd": -0.59,
+   "today_pct": 0.01975
   }
  ],
  "trades": [
@@ -212,6 +212,10 @@
   {
    "time": "2026-12-02T15:15:00Z",
    "value_real_usd": 987.25
+  },
+  {
+   "time": "2026-12-02T15:30:00Z",
+   "value_real_usd": 987.44
   }
  ],
  "daily": [
@@ -313,9 +317,9 @@
   },
   {
    "date": "2026-12-02",
-   "ai_before_costs": 986.65,
-   "ai_after_costs": 971.48,
-   "spy_after_costs": 984.01,
+   "ai_before_costs": 987.55,
+   "ai_after_costs": 972.38,
+   "spy_after_costs": 981.55,
    "fees_cum": 12.8346,
    "api_cum": 2.3307
   }
@@ -323,43 +327,43 @@
  "daily_metrics": {
   "ai_after_costs": {
    "days": 13,
-   "total_return": -0.02851999999999999,
+   "total_return": -0.027619999999999978,
    "annual_return": null,
-   "volatility": 0.10109798971762647,
-   "sharpe": -5.911279456405076,
-   "sortino": -6.06078981719611,
-   "max_drawdown": 0.02851999999999999,
+   "volatility": 0.10138995138250421,
+   "sharpe": -5.717332721040005,
+   "sortino": -5.887724519885824,
+   "max_drawdown": 0.028000000000000025,
    "best_day": 0.007229794042001636,
    "worst_day": -0.013736430962767665,
    "up_days": 0.46153846153846156,
-   "beta": 0.04658542573459462,
-   "correlation": 0.14680359187245906
+   "beta": 0.04581119395807148,
+   "correlation": 0.14394411868622614
   },
   "ai_before_costs": {
    "days": 13,
-   "total_return": -0.013349999999999973,
+   "total_return": -0.012450000000000072,
    "annual_return": null,
-   "volatility": 0.08026341580944162,
-   "sharpe": -3.7315430967970373,
-   "sortino": -4.156350961022992,
+   "volatility": 0.0807735024270434,
+   "sharpe": -3.4889140731812263,
+   "sortino": -3.910797243286588,
    "max_drawdown": 0.019756083003402147,
    "best_day": 0.007153448483148361,
    "worst_day": -0.011827785846447725,
    "up_days": 0.5384615384615384,
-   "beta": 0.04698309118277024,
-   "correlation": 0.1864889405540689
+   "beta": 0.045887204671731456,
+   "correlation": 0.18098388924572786
   },
   "spy_after_costs": {
    "days": 13,
-   "total_return": -0.01599000000000006,
+   "total_return": -0.018450000000000077,
    "annual_return": null,
-   "volatility": 0.31858779409224275,
-   "sharpe": -0.9662701887324338,
-   "sortino": -1.4703259642273359,
+   "volatility": 0.31857906189372476,
+   "sharpe": -1.1184360961588335,
+   "sortino": -1.699447788978125,
    "max_drawdown": 0.08575126954097378,
    "best_day": 0.04718029144612168,
    "worst_day": -0.03647658824270161,
-   "up_days": 0.46153846153846156,
+   "up_days": 0.38461538461538464,
    "beta": null,
    "correlation": null
   }
