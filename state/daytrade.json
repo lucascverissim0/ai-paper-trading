@@ -425,14 +425,14 @@
      "ai_trade": true,
      "atr": 0.5136,
      "close": 10.86,
-     "detail": "",
+     "detail": "first seen at 11.16, already more than 10% of an ATR above 11.10",
      "high": 11.095,
      "low": 10.35,
      "open": 10.35,
      "priority": 1,
      "rank": 13,
      "rv": 14.034,
-     "state": "waiting",
+     "state": "skipped",
      "symbol": "ASAN",
      "volume": 27748.0
     },
@@ -498,7 +498,7 @@
    "notes": [],
    "scanned_at": "2026-12-02T14:35:25Z",
    "slot_usd": 19883.938000000002,
-   "status": "watching",
+   "status": "no entry",
    "traded_first_bar": 1396,
    "universe": 12458
   }

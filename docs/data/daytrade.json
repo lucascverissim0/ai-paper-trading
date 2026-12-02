@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-02T14:35:33Z",
+ "refreshed_at": "2026-12-02T14:56:12Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -70,6 +70,10 @@
  "intraday": [
   {
    "time": "2026-12-02T14:30:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-02T14:45:00Z",
    "value_real_usd": 994.2
   }
  ],
@@ -185,8 +189,8 @@
    "after_b": 993.94,
    "rules_a": null,
    "rules_b": null,
-   "spy_a": 995.59,
-   "spy_b": 997.09,
+   "spy_a": 1000.44,
+   "spy_b": 1001.94,
    "fees_a_cum": 2.3952,
    "fees_b_cum": 0.1976,
    "api_cum": 0.0584
@@ -204,8 +208,8 @@
    "best_day": 0.0,
    "worst_day": -0.00823000000000007,
    "up_days": 0.0,
-   "beta": 0.05369175440093062,
-   "correlation": 0.4935438991018181
+   "beta": 0.054545136133303904,
+   "correlation": 0.5013664797573647
   },
   "after_b": {
    "days": 9,
@@ -218,8 +222,8 @@
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.03864934124060237,
-   "correlation": 0.47879966529179563
+   "beta": 0.039302588031108115,
+   "correlation": 0.48679431639650517
   },
   "before": {
    "days": 9,
@@ -232,8 +236,8 @@
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.037829410345530466,
-   "correlation": 0.49319983467828205
+   "beta": 0.03844894016528811,
+   "correlation": 0.5012550895727651
   },
   "rules_a": {
    "days": 8,
@@ -251,22 +255,22 @@
   },
   "spy": {
    "days": 9,
-   "total_return": -0.004409999999999914,
+   "total_return": 0.00043999999999999595,
    "annual_return": null,
-   "volatility": 0.400129304915382,
-   "sharpe": -0.13186250918006584,
-   "sortino": -0.20013804346464373,
+   "volatility": 0.40011186614453803,
+   "sharpe": 0.20821699428396107,
+   "sortino": 0.31638531180031526,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
-   "up_days": 0.4444444444444444,
+   "up_days": 0.5555555555555556,
    "beta": null,
    "correlation": null
   }
  },
  "today": {
   "date": "2026-12-02",
-  "status": "watching",
+  "status": "no entry",
   "notes": [],
   "candidates": [
    {
@@ -364,8 +368,8 @@
     "close": 10.86,
     "volume": 27748.0,
     "atr": 0.5136,
-    "state": "waiting",
-    "detail": "",
+    "state": "skipped",
+    "detail": "first seen at 11.16, already more than 10% of an ATR above 11.10",
     "priority": 1,
     "ai_trade": true,
     "ai_score": 7,
@@ -529,7 +533,7 @@
  "days": [
   {
    "date": "2026-12-02",
-   "status": "watching",
+   "status": "no entry",
    "in_play": 20,
    "eligible": 1578,
    "notes": [],
@@ -600,8 +604,8 @@
      "ai_trade": true,
      "ai_score": 7,
      "ai_reason": "Fresh fiscal Q3 earnings beat with outlook, +7.5% gap on heavy volume and strong first 5 minutes, though the beat is modest and the gap could fade.",
-     "state": "waiting",
-     "detail": ""
+     "state": "skipped",
+     "detail": "first seen at 11.16, already more than 10% of an ATR above 11.10"
     },
     {
      "symbol": "CRDO",
