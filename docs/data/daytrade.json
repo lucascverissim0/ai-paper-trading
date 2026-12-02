@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-02T15:48:31Z",
+ "refreshed_at": "2026-12-02T16:03:34Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -90,6 +90,10 @@
   },
   {
    "time": "2026-12-02T15:45:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-02T16:00:00Z",
    "value_real_usd": 994.2
   }
  ],
@@ -205,8 +209,8 @@
    "after_b": 993.94,
    "rules_a": null,
    "rules_b": null,
-   "spy_a": 996.89,
-   "spy_b": 998.39,
+   "spy_a": 998.58,
+   "spy_b": 1000.08,
    "fees_a_cum": 2.3952,
    "fees_b_cum": 0.1976,
    "api_cum": 0.0584
@@ -224,8 +228,8 @@
    "best_day": 0.0,
    "worst_day": -0.00823000000000007,
    "up_days": 0.0,
-   "beta": 0.05396421174936121,
-   "correlation": 0.49584155215381037
+   "beta": 0.05427084156753184,
+   "correlation": 0.498609922428491
   },
   "after_b": {
    "days": 9,
@@ -238,8 +242,8 @@
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.03885647721015113,
-   "correlation": 0.48114096534593115
+   "beta": 0.03909091240564388,
+   "correlation": 0.4839688685985806
   },
   "before": {
    "days": 9,
@@ -252,8 +256,8 @@
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.03802627426765414,
-   "correlation": 0.4955597378229202
+   "beta": 0.03824868706592387,
+   "correlation": 0.4984092000426131
   },
   "rules_a": {
    "days": 8,
@@ -271,15 +275,15 @@
   },
   "spy": {
    "days": 9,
-   "total_return": -0.003110000000000057,
+   "total_return": -0.0014199999999999768,
    "annual_return": null,
-   "volatility": 0.3999624752926261,
-   "sharpe": -0.04072659126063699,
-   "sortino": -0.0618454236796016,
+   "volatility": 0.39992313433829274,
+   "sharpe": 0.07782925951505068,
+   "sortino": 0.11820562257921571,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
-   "up_days": 0.4444444444444444,
+   "up_days": 0.5555555555555556,
    "beta": null,
    "correlation": null
   }
