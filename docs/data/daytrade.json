@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-02T13:44:18Z",
+ "refreshed_at": "2026-12-02T14:35:33Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -25,8 +25,8 @@
  "errors": [],
  "status": "running",
  "start_date": "2026-11-19",
- "api_cost_usd": 0.0355,
- "market_open": false,
+ "api_cost_usd": 0.0584,
+ "market_open": true,
  "account": {
   "value_real_usd": 994.2,
   "today_real_usd": 0.0,
@@ -69,111 +69,7 @@
  ],
  "intraday": [
   {
-   "time": "2026-12-01T14:30:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T14:45:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T15:00:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T15:15:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T15:30:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T15:45:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T16:00:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T16:15:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T16:30:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T16:45:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T17:00:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T17:15:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T17:30:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T17:45:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T18:00:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T18:15:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T18:30:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T18:45:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T19:00:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T19:15:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T19:30:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T19:45:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T20:00:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T20:15:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T20:30:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T20:45:00Z",
-   "value_real_usd": 994.2
-  },
-  {
-   "time": "2026-12-01T21:00:00Z",
+   "time": "2026-12-02T14:30:00Z",
    "value_real_usd": 994.2
   }
  ],
@@ -281,50 +177,63 @@
    "fees_a_cum": 2.3952,
    "fees_b_cum": 0.1976,
    "api_cum": 0.0355
+  },
+  {
+   "date": "2026-12-02",
+   "before": 994.2,
+   "after_a": 991.74,
+   "after_b": 993.94,
+   "rules_a": null,
+   "rules_b": null,
+   "spy_a": 995.59,
+   "spy_b": 997.09,
+   "fees_a_cum": 2.3952,
+   "fees_b_cum": 0.1976,
+   "api_cum": 0.0584
   }
  ],
  "metrics": {
   "after_a": {
-   "days": 8,
-   "total_return": -0.00823000000000007,
+   "days": 9,
+   "total_return": -0.008260000000000045,
    "annual_return": null,
-   "volatility": 0.046190760439724705,
-   "sharpe": -5.612486080160913,
-   "sortino": -5.612486080160913,
-   "max_drawdown": 0.00823000000000007,
+   "volatility": 0.0435293484677433,
+   "sharpe": -5.313357050109861,
+   "sortino": -5.310915400184098,
+   "max_drawdown": 0.008260000000000045,
    "best_day": 0.0,
    "worst_day": -0.00823000000000007,
    "up_days": 0.0,
-   "beta": 0.054183357095600945,
-   "correlation": 0.5015026373888148
+   "beta": 0.05369175440093062,
+   "correlation": 0.4935438991018181
   },
   "after_b": {
-   "days": 8,
-   "total_return": -0.006039999999999934,
+   "days": 9,
+   "total_return": -0.006059999999999954,
    "annual_return": null,
-   "volatility": 0.03389941592417155,
-   "sharpe": -5.612486080160912,
-   "sortino": -5.612486080160912,
-   "max_drawdown": 0.006039999999999934,
+   "volatility": 0.031947541346266504,
+   "sharpe": -5.311313353184474,
+   "sortino": -5.309101166777371,
+   "max_drawdown": 0.006059999999999954,
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.03904784586096491,
-   "correlation": 0.487052279066774
+   "beta": 0.03864934124060237,
+   "correlation": 0.47879966529179563
   },
   "before": {
-   "days": 8,
+   "days": 9,
    "total_return": -0.005799999999999916,
    "annual_return": null,
-   "volatility": 0.03255241926493282,
-   "sharpe": -5.612486080160913,
-   "sortino": -5.612486080160913,
+   "volatility": 0.030690715208348807,
+   "sharpe": -5.291502622129181,
+   "sortino": -5.291502622129181,
    "max_drawdown": 0.005799999999999916,
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.03818511192642507,
-   "correlation": 0.5015026373888151
+   "beta": 0.037829410345530466,
+   "correlation": 0.49319983467828205
   },
   "rules_a": {
    "days": 8,
@@ -341,22 +250,391 @@
    "correlation": 0.5015026373888148
   },
   "spy": {
-   "days": 8,
-   "total_return": -0.0020000000000000018,
+   "days": 9,
+   "total_return": -0.004409999999999914,
    "annual_return": null,
-   "volatility": 0.42752589402397106,
-   "sharpe": 0.03908493869415557,
-   "sortino": 0.059829353012956894,
+   "volatility": 0.400129304915382,
+   "sharpe": -0.13186250918006584,
+   "sortino": -0.20013804346464373,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
-   "up_days": 0.5,
+   "up_days": 0.4444444444444444,
    "beta": null,
    "correlation": null
   }
  },
- "today": null,
+ "today": {
+  "date": "2026-12-02",
+  "status": "watching",
+  "notes": [],
+  "candidates": [
+   {
+    "symbol": "SHOO",
+    "rank": 1,
+    "rv": 73.917,
+    "open": 36.42,
+    "high": 36.655,
+    "low": 36.4,
+    "close": 36.65,
+    "volume": 1151.0,
+    "atr": 2.105,
+    "state": "ai pass",
+    "detail": "Claude: Huge volume but no headline, so there is no identifiable catalyst.",
+    "priority": 0,
+    "ai_trade": false,
+    "ai_score": 4,
+    "ai_reason": "Huge volume but no headline, so there is no identifiable catalyst."
+   },
+   {
+    "symbol": "BAM",
+    "rank": 2,
+    "rv": 38.74,
+    "open": 54.68,
+    "high": 55.06,
+    "low": 54.67,
+    "close": 54.96,
+    "volume": 44261.0,
+    "atr": 1.4853,
+    "state": "ai pass",
+    "detail": "Claude: No news; the volume spike is unexplained.",
+    "priority": 0,
+    "ai_trade": false,
+    "ai_score": 3,
+    "ai_reason": "No news; the volume spike is unexplained."
+   },
+   {
+    "symbol": "LFTO",
+    "rank": 4,
+    "rv": 27.376,
+    "open": 24.52,
+    "high": 25.305,
+    "low": 24.51,
+    "close": 25.305,
+    "volume": 79131.0,
+    "atr": 2.165,
+    "state": "ai pass",
+    "detail": "Claude: Priced secondary offering is supply/dilution-type news, which usually fails.",
+    "priority": 0,
+    "ai_trade": false,
+    "ai_score": 2,
+    "ai_reason": "Priced secondary offering is supply/dilution-type news, which usually fails."
+   },
+   {
+    "symbol": "SARO",
+    "rank": 9,
+    "rv": 17.319,
+    "open": 28.205,
+    "high": 28.73,
+    "low": 28.205,
+    "close": 28.73,
+    "volume": 22326.0,
+    "atr": 0.7961,
+    "state": "ai pass",
+    "detail": "Claude: No news behind the move.",
+    "priority": 0,
+    "ai_trade": false,
+    "ai_score": 3,
+    "ai_reason": "No news behind the move."
+   },
+   {
+    "symbol": "AHR",
+    "rank": 12,
+    "rv": 14.844,
+    "open": 58.565,
+    "high": 58.76,
+    "low": 58.495,
+    "close": 58.76,
+    "volume": 6734.0,
+    "atr": 1.1977,
+    "state": "ai pass",
+    "detail": "Claude: Only an older price-target raise and a coverage initiation, with a tiny move.",
+    "priority": 0,
+    "ai_trade": false,
+    "ai_score": 3,
+    "ai_reason": "Only an older price-target raise and a coverage initiation, with a tiny move."
+   },
+   {
+    "symbol": "ASAN",
+    "rank": 13,
+    "rv": 14.034,
+    "open": 10.35,
+    "high": 11.095,
+    "low": 10.35,
+    "close": 10.86,
+    "volume": 27748.0,
+    "atr": 0.5136,
+    "state": "waiting",
+    "detail": "",
+    "priority": 1,
+    "ai_trade": true,
+    "ai_score": 7,
+    "ai_reason": "Fresh fiscal Q3 earnings beat with outlook, +7.5% gap on heavy volume and strong first 5 minutes, though the beat is modest and the gap could fade."
+   },
+   {
+    "symbol": "CRDO",
+    "rank": 14,
+    "rv": 13.46,
+    "open": 109.36,
+    "high": 112.775,
+    "low": 108.535,
+    "close": 110.74,
+    "volume": 97177.0,
+    "atr": 14.2814,
+    "state": "ai pass",
+    "detail": "Claude: Earnings were released, but the stock gapped down 6.5%, so the market reaction is negative despite the bounce, and its range is very volatile.",
+    "priority": 0,
+    "ai_trade": false,
+    "ai_score": 4,
+    "ai_reason": "Earnings were released, but the stock gapped down 6.5%, so the market reaction is negative despite the bounce, and its range is very volatile."
+   },
+   {
+    "symbol": "BDX",
+    "rank": 15,
+    "rv": 12.315,
+    "open": 214.23,
+    "high": 214.74,
+    "low": 213.96,
+    "close": 214.74,
+    "volume": 16054.0,
+    "atr": 4.5559,
+    "state": "ai pass",
+    "detail": "Claude: Routine debt refinancing is not a bullish catalyst.",
+    "priority": 0,
+    "ai_trade": false,
+    "ai_score": 2,
+    "ai_reason": "Routine debt refinancing is not a bullish catalyst."
+   },
+   {
+    "symbol": "ADMA",
+    "rank": 17,
+    "rv": 11.853,
+    "open": 13.16,
+    "high": 13.23,
+    "low": 13.14,
+    "close": 13.165,
+    "volume": 19754.0,
+    "atr": 0.6296,
+    "state": "ai pass",
+    "detail": "Claude: No news and a flat first 5 minutes.",
+    "priority": 0,
+    "ai_trade": false,
+    "ai_score": 1,
+    "ai_reason": "No news and a flat first 5 minutes."
+   }
+  ],
+  "entries": [],
+  "leftovers": [],
+  "close_orders": [],
+  "scanned_at": "2026-12-02T14:35:25Z",
+  "universe": 12458,
+  "eligible": 1578,
+  "traded_first_bar": 1396,
+  "in_play": 20,
+  "equity_open": 99419.69,
+  "slot_usd": 19883.938000000002,
+  "ai": {
+   "status": "ok",
+   "model": "claude-opus-5-5",
+   "cost_usd": 0.022872,
+   "summary": "In a flat market, only Asana has a fresh earnings beat with a constructive gap, so it is the only approval.",
+   "detail": "",
+   "at": "2026-12-02T14:35:33Z",
+   "rated": 9,
+   "approved": 1
+  }
+ },
+ "headlines": [
+  {
+   "time": "2026-12-02T12:32:33Z",
+   "headline": "Liftoff Mobile Prices Secondary Offering and Announces Share Buyback",
+   "summary": "Liftoff Mobile has priced a $164.5 million secondary offering of 7 million shares and agreed to a $20 million share repurchase from Blackstone.",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hans/news/post/1006401928/liftoff-mobile-prices-secondary-offering-share-buyback",
+   "symbols": [
+    "LFTO"
+   ]
+  },
+  {
+   "time": "2026-12-01T23:02:51Z",
+   "headline": "Asana Reports Fiscal Q3 Results and Provides Financial Outlook",
+   "summary": "Asana announced its fiscal third-quarter financial results, reporting an adjusted EPS of $0.09, which exceeded the FactSet consensus estimate of $0.08.",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/asan-asana-expects-fiscal-2027-revenue-range-862m-864m-vs-factset-est-of-861-6m-ce7851dfd08dfe2d",
+   "symbols": [
+    "ASAN"
+   ]
+  },
+  {
+   "time": "2026-12-01T23:02:35Z",
+   "headline": "Credo Technology Group Holding Ltd Reports Fiscal Q2 2027 Financial Results and Provides Q3 Revenue Guidance",
+   "summary": "Credo Technology reported fiscal Q2 revenue of $540.2 million and adjusted EPS of $1.36, while providing Q3 revenue guidance of $645.0 million to $655.0 million.",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/crdo-credo-technology-group-holding-ltd-expects-q3-revenue-range-645-0m-655-0m-ce7851dfd08bff20",
+   "symbols": [
+    "CRDO"
+   ]
+  },
+  {
+   "time": "2026-12-01T16:01:43Z",
+   "headline": "Becton, Dickinson and Company Announces Debt Refinancing Agreement",
+   "summary": "Becton, Dickinson and Company has entered into an agreement to issue \u20ac500 million in 3.901% notes due 2029 to refinance existing debt.",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/sources/other-events",
+   "symbols": [
+    "BDX"
+   ]
+  },
+  {
+   "time": "2026-12-01T14:03:21Z",
+   "headline": "Amarc Resources and Freeport-McMoRan Teams Receive H.H. \"Spud\" Huestis Award",
+   "summary": "The Amarc Resources and Freeport-McMoRan teams, known as the AuRORA Discovery team, have been honored with the H.H. \"Spud\" Huestis Award for their discovery of the AuRORA porphyry copper-gold-silver deposit.",
+   "source": "fiscal.ai",
+   "url": "https://www.newsfilecorp.com/release/326585/Amarc-and-Freeport-AuRORA-Discovery-Team-Receives-H.H.-Spud-Huestis-Award-for-Excellence-in-Prospecting-Mineral-Exploration-from-AME",
+   "symbols": [
+    "AHR"
+   ]
+  },
+  {
+   "time": "2026-12-01T12:32:24Z",
+   "headline": "Truist Adjusts Price Target on American Healthcare REIT to $66 From $61",
+   "summary": "Truist has updated its price target for American Healthcare REIT, raising it to $66 from $61 while maintaining a \"Buy\" rating.",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/truist-adjusts-price-target-on-american-healthcare-reit-to-66-from-61-maintains-buy-rating-ce7851dfda8ef722",
+   "symbols": [
+    "AHR"
+   ]
+  },
+  {
+   "time": "2026-11-30T14:33:10Z",
+   "headline": "Liftoff Announces 7 Million Share Secondary Offering and $20 Million Share Repurchase",
+   "summary": "Liftoff Mobile, Inc. announced a secondary offering of 7 million shares by a Blackstone-affiliated shareholder and a concurrent $20 million share repurchase program.",
+   "source": "fiscal.ai",
+   "url": "https://www.fidelity.com/news/article/company-news/202611300824MIDNIGHTUSEQUITY_A3762065",
+   "symbols": [
+    "LFTO"
+   ]
+  },
+  {
+   "time": "2026-11-30T14:33:02Z",
+   "headline": "William O'Neill Initiates Coverage on American Healthcare REIT With Buy Rating",
+   "summary": "Investment firm William O'Neill has initiated coverage on American Healthcare REIT, Inc. with a Buy rating.",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/william-o-neill-initiates-coverage-on-american-healthcare-reit-with-buy-rating-ce7851dedf88f521",
+   "symbols": [
+    "AHR"
+   ]
+  }
+ ],
  "days": [
+  {
+   "date": "2026-12-02",
+   "status": "watching",
+   "in_play": 20,
+   "eligible": 1578,
+   "notes": [],
+   "candidates": 9,
+   "entries": 0,
+   "ai_status": "ok",
+   "ai_approved": 1,
+   "ai_rated": 9,
+   "ai_summary": "In a flat market, only Asana has a fresh earnings beat with a constructive gap, so it is the only approval.",
+   "ai_detail": "",
+   "ai_cost_usd": 0.022872,
+   "rules_only_ret": null,
+   "picks": [
+    {
+     "symbol": "SHOO",
+     "rank": 1,
+     "rv": 73.917,
+     "ai_trade": false,
+     "ai_score": 4,
+     "ai_reason": "Huge volume but no headline, so there is no identifiable catalyst.",
+     "state": "ai pass",
+     "detail": "Claude: Huge volume but no headline, so there is no identifiable catalyst."
+    },
+    {
+     "symbol": "BAM",
+     "rank": 2,
+     "rv": 38.74,
+     "ai_trade": false,
+     "ai_score": 3,
+     "ai_reason": "No news; the volume spike is unexplained.",
+     "state": "ai pass",
+     "detail": "Claude: No news; the volume spike is unexplained."
+    },
+    {
+     "symbol": "LFTO",
+     "rank": 4,
+     "rv": 27.376,
+     "ai_trade": false,
+     "ai_score": 2,
+     "ai_reason": "Priced secondary offering is supply/dilution-type news, which usually fails.",
+     "state": "ai pass",
+     "detail": "Claude: Priced secondary offering is supply/dilution-type news, which usually fails."
+    },
+    {
+     "symbol": "SARO",
+     "rank": 9,
+     "rv": 17.319,
+     "ai_trade": false,
+     "ai_score": 3,
+     "ai_reason": "No news behind the move.",
+     "state": "ai pass",
+     "detail": "Claude: No news behind the move."
+    },
+    {
+     "symbol": "AHR",
+     "rank": 12,
+     "rv": 14.844,
+     "ai_trade": false,
+     "ai_score": 3,
+     "ai_reason": "Only an older price-target raise and a coverage initiation, with a tiny move.",
+     "state": "ai pass",
+     "detail": "Claude: Only an older price-target raise and a coverage initiation, with a tiny move."
+    },
+    {
+     "symbol": "ASAN",
+     "rank": 13,
+     "rv": 14.034,
+     "ai_trade": true,
+     "ai_score": 7,
+     "ai_reason": "Fresh fiscal Q3 earnings beat with outlook, +7.5% gap on heavy volume and strong first 5 minutes, though the beat is modest and the gap could fade.",
+     "state": "waiting",
+     "detail": ""
+    },
+    {
+     "symbol": "CRDO",
+     "rank": 14,
+     "rv": 13.46,
+     "ai_trade": false,
+     "ai_score": 4,
+     "ai_reason": "Earnings were released, but the stock gapped down 6.5%, so the market reaction is negative despite the bounce, and its range is very volatile.",
+     "state": "ai pass",
+     "detail": "Claude: Earnings were released, but the stock gapped down 6.5%, so the market reaction is negative despite the bounce, and its range is very volatile."
+    },
+    {
+     "symbol": "BDX",
+     "rank": 15,
+     "rv": 12.315,
+     "ai_trade": false,
+     "ai_score": 2,
+     "ai_reason": "Routine debt refinancing is not a bullish catalyst.",
+     "state": "ai pass",
+     "detail": "Claude: Routine debt refinancing is not a bullish catalyst."
+    },
+    {
+     "symbol": "ADMA",
+     "rank": 17,
+     "rv": 11.853,
+     "ai_trade": false,
+     "ai_score": 1,
+     "ai_reason": "No news and a flat first 5 minutes.",
+     "state": "ai pass",
+     "detail": "Claude: No news and a flat first 5 minutes."
+    }
+   ]
+  },
   {
    "date": "2026-11-20",
    "status": "no scan",
