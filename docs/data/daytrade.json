@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-03T18:50:35Z",
+ "refreshed_at": "2026-12-03T19:05:39Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -139,6 +139,10 @@
   {
    "time": "2026-12-03T18:45:00Z",
    "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-03T19:00:00Z",
+   "value_real_usd": 994.2
   }
  ],
  "curve": [
@@ -266,8 +270,8 @@
    "after_b": 993.93,
    "rules_a": null,
    "rules_b": null,
-   "spy_a": 997.09,
-   "spy_b": 998.59,
+   "spy_a": 997.23,
+   "spy_b": 998.73,
    "fees_a_cum": 2.3952,
    "fees_b_cum": 0.1976,
    "api_cum": 0.0655
@@ -285,8 +289,8 @@
    "best_day": 0.0,
    "worst_day": -0.00823000000000007,
    "up_days": 0.0,
-   "beta": 0.054009896455058125,
-   "correlation": 0.49312822295077025
+   "beta": 0.05403436589921527,
+   "correlation": 0.49334413628113677
   },
   "after_b": {
    "days": 10,
@@ -299,8 +303,8 @@
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.03887327621014756,
-   "correlation": 0.4783973510123294
+   "beta": 0.038891636561936616,
+   "correlation": 0.4786139358453971
   },
   "before": {
    "days": 10,
@@ -313,8 +317,8 @@
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.03806193392147887,
-   "correlation": 0.49291803856372524
+   "beta": 0.03807911954788137,
+   "correlation": 0.493133102065777
   },
   "rules_a": {
    "days": 9,
@@ -332,11 +336,11 @@
   },
   "spy": {
    "days": 10,
-   "total_return": -0.002909999999999968,
+   "total_return": -0.002769999999999939,
    "annual_return": null,
-   "volatility": 0.37706144250570905,
-   "sharpe": -0.025498163275856085,
-   "sortino": -0.038483566342982896,
+   "volatility": 0.3770557097614994,
+   "sharpe": -0.016120649358309015,
+   "sortino": -0.024330814415768804,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
@@ -528,6 +532,26 @@
   }
  },
  "headlines": [
+  {
+   "time": "2026-12-03T19:01:56Z",
+   "headline": "Rambus Shares Rise Amid Industry-Wide Cybersecurity and Post-Quantum Cryptography Concerns",
+   "summary": "Rambus Inc. stock saw significant gains on December 3, 2026, as analysts identified the company as a potential beneficiary of increased industry focus on migrating to post-quantum cryptographic standards.",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/marketwatch/20261203181/cybersecurity-stocks-jump-and-bitcoin-slumps-after-big-tech-warns-of-encryption-dangers",
+   "symbols": [
+    "RMBS"
+   ]
+  },
+  {
+   "time": "2026-12-03T19:01:48Z",
+   "headline": "Salesforce and OpenAI Announce ChatGPTforce Partnership",
+   "summary": "Salesforce and OpenAI have introduced \"ChatGPTforce,\" a new integration that brings Salesforce's AI CRM capabilities directly into the ChatGPT platform.",
+   "source": "fiscal.ai",
+   "url": "https://directorsclub.news/2026/12/03/salesforce-and-openai-introduce-chatgptforce-bringing-the-power-of-the-1-ai-crm-into-chatgpt/",
+   "symbols": [
+    "CRM"
+   ]
+  },
   {
    "time": "2026-12-03T16:31:33Z",
    "headline": "Fitch Ratings: Generali on track to outperform 2025-2027 targets",
