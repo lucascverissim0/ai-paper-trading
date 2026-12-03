@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-03T19:50:50Z",
+ "refreshed_at": "2026-12-03T19:55:02Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -280,10 +280,10 @@
    "before": 994.2,
    "after_a": 991.74,
    "after_b": 993.93,
-   "rules_a": null,
-   "rules_b": null,
-   "spy_a": 995.8,
-   "spy_b": 997.3,
+   "rules_a": 960.97,
+   "rules_b": 993.81,
+   "spy_a": 996.38,
+   "spy_b": 997.88,
    "fees_a_cum": 2.3952,
    "fees_b_cum": 0.1976,
    "api_cum": 0.0655
@@ -301,8 +301,8 @@
    "best_day": 0.0,
    "worst_day": -0.00823000000000007,
    "up_days": 0.0,
-   "beta": 0.05376684332149684,
-   "correlation": 0.49105843559535794
+   "beta": 0.053880035640975155,
+   "correlation": 0.4920069076988228
   },
   "after_b": {
    "days": 10,
@@ -315,8 +315,8 @@
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.038691219285172336,
-   "correlation": 0.4763223961431163
+   "beta": 0.03877593949853229,
+   "correlation": 0.4772729619488846
   },
   "before": {
    "days": 10,
@@ -329,30 +329,30 @@
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.037891188000943675,
-   "correlation": 0.4908561137652517
+   "beta": 0.03797071489200171,
+   "correlation": 0.49180104381518824
   },
   "rules_a": {
-   "days": 9,
-   "total_return": -0.024450000000000083,
+   "days": 10,
+   "total_return": -0.03903000000000001,
    "annual_return": null,
-   "volatility": 0.09226944110943373,
-   "sharpe": -7.460074588261934,
-   "sortino": -7.081641246210917,
-   "max_drawdown": 0.024450000000000083,
+   "volatility": 0.10642847606929863,
+   "sharpe": -9.359597418310557,
+   "sortino": -8.37943516947962,
+   "max_drawdown": 0.03903000000000001,
    "best_day": 0.0,
    "worst_day": -0.016490000000000005,
    "up_days": 0.0,
-   "beta": 0.10890734903471486,
-   "correlation": 0.4720302247393964
+   "beta": 0.11188493156915322,
+   "correlation": 0.39644477028793473
   },
   "spy": {
    "days": 10,
-   "total_return": -0.0042000000000000925,
+   "total_return": -0.0036199999999999566,
    "annual_return": null,
-   "volatility": 0.3771761704242188,
-   "sharpe": -0.11187347459554761,
-   "sortino": -0.16878413064121878,
+   "volatility": 0.3771107704642928,
+   "sharpe": -0.07304724207241121,
+   "sortino": -0.11023040447602768,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
@@ -541,6 +541,49 @@
    "at": "2026-12-03T15:49:53Z",
    "rated": 1,
    "approved": 0
+  },
+  "closed_at": "2026-12-03T19:55:01Z",
+  "equity_close": 99419.69,
+  "bench_close": 737.82,
+  "rules_only": {
+   "trades": [
+    {
+     "symbol": "BIIB",
+     "entry": 294.9,
+     "exit": 294.13,
+     "reason": "stop-loss",
+     "ret": -0.0026110545947778396
+    },
+    {
+     "symbol": "BOTZ",
+     "entry": 31.18,
+     "exit": 31.37,
+     "reason": "sold before the close",
+     "ret": 0.00609364977549709
+    },
+    {
+     "symbol": "PNC",
+     "entry": 214.23,
+     "exit": 213.67,
+     "reason": "stop-loss",
+     "ret": -0.0026140129767072695
+    },
+    {
+     "symbol": "CRM",
+     "entry": 172.42,
+     "exit": 171.6,
+     "reason": "stop-loss",
+     "ret": -0.004755828790163563
+    },
+    {
+     "symbol": "G",
+     "entry": 44.86,
+     "exit": 44.42,
+     "reason": "stop-loss",
+     "ret": -0.00980829246544801
+    }
+   ],
+   "ret": -0.0027391078103199185
   }
  },
  "headlines": [
@@ -712,7 +755,7 @@
    "ai_summary": "No approvals today: the only candidate, RMBS, has no identifiable catalyst behind its big gap and the market opened weak.",
    "ai_detail": "",
    "ai_cost_usd": 0.007088,
-   "rules_only_ret": null,
+   "rules_only_ret": -0.0027391078103199185,
    "picks": [
     {
      "symbol": "BIIB",

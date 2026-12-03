@@ -556,6 +556,7 @@
     "status": "ok",
     "summary": "No approvals today: the only candidate, RMBS, has no identifiable catalyst behind its big gap and the market opened weak."
    },
+   "bench_close": 737.82,
    "candidates": [
     {
      "ai_reason": "",
@@ -712,15 +713,57 @@
     }
    ],
    "close_orders": [],
+   "closed_at": "2026-12-03T19:55:01Z",
    "date": "2026-12-03",
    "eligible": 1565,
    "entries": [],
+   "equity_close": 99419.69,
    "equity_open": 99419.69,
    "in_play": 20,
    "leftovers": [],
    "notes": [
     "scanned late, at 10:49 New York time"
    ],
+   "rules_only": {
+    "ret": -0.0027391078103199185,
+    "trades": [
+     {
+      "entry": 294.9,
+      "exit": 294.13,
+      "reason": "stop-loss",
+      "ret": -0.0026110545947778396,
+      "symbol": "BIIB"
+     },
+     {
+      "entry": 31.18,
+      "exit": 31.37,
+      "reason": "sold before the close",
+      "ret": 0.00609364977549709,
+      "symbol": "BOTZ"
+     },
+     {
+      "entry": 214.23,
+      "exit": 213.67,
+      "reason": "stop-loss",
+      "ret": -0.0026140129767072695,
+      "symbol": "PNC"
+     },
+     {
+      "entry": 172.42,
+      "exit": 171.6,
+      "reason": "stop-loss",
+      "ret": -0.004755828790163563,
+      "symbol": "CRM"
+     },
+     {
+      "entry": 44.86,
+      "exit": 44.42,
+      "reason": "stop-loss",
+      "ret": -0.00980829246544801,
+      "symbol": "G"
+     }
+    ]
+   },
    "scanned_at": "2026-12-03T15:49:48Z",
    "slot_usd": 19883.938000000002,
    "status": "ai passed",
