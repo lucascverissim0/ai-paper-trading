@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-03T16:20:00Z",
+ "refreshed_at": "2026-12-03T16:35:05Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -98,6 +98,10 @@
   },
   {
    "time": "2026-12-03T16:15:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-03T16:30:00Z",
    "value_real_usd": 994.2
   }
  ],
@@ -226,8 +230,8 @@
    "after_b": 993.93,
    "rules_a": null,
    "rules_b": null,
-   "spy_a": 996.21,
-   "spy_b": 997.71,
+   "spy_a": 997.4,
+   "spy_b": 998.9,
    "fees_a_cum": 2.3952,
    "fees_b_cum": 0.1976,
    "api_cum": 0.0655
@@ -245,8 +249,8 @@
    "best_day": 0.0,
    "worst_day": -0.00823000000000007,
    "up_days": 0.0,
-   "beta": 0.053847518456268305,
-   "correlation": 0.4917319217591342
+   "beta": 0.054063573471562966,
+   "correlation": 0.49360400978455177
   },
   "after_b": {
    "days": 10,
@@ -259,8 +263,8 @@
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.038751590836968296,
-   "correlation": 0.4769973231118148
+   "beta": 0.0389135610408342,
+   "correlation": 0.478874653402731
   },
   "before": {
    "days": 10,
@@ -273,8 +277,8 @@
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.03794787033566267,
-   "correlation": 0.4915270949210085
+   "beta": 0.03809963169217865,
+   "correlation": 0.4933919445949943
   },
   "rules_a": {
    "days": 9,
@@ -292,11 +296,11 @@
   },
   "spy": {
    "days": 10,
-   "total_return": -0.00378999999999996,
+   "total_return": -0.0026000000000000467,
    "annual_return": null,
-   "volatility": 0.3771276013308614,
-   "sharpe": -0.08442926318937322,
-   "sortino": -0.1273992055206847,
+   "volatility": 0.3770505175365429,
+   "sharpe": -0.004733262605637165,
+   "sortino": -0.007144000256901956,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
@@ -488,6 +492,16 @@
   }
  },
  "headlines": [
+  {
+   "time": "2026-12-03T16:31:33Z",
+   "headline": "Fitch Ratings: Generali on track to outperform 2025-2027 targets",
+   "summary": "Fitch Ratings reports that Generali is positioned to exceed its financial targets for the 2025-2027 period.",
+   "source": "fiscal.ai",
+   "url": "https://www.finanznachrichten.de/nachrichten-aktien/generali-spa.htm",
+   "symbols": [
+    "G"
+   ]
+  },
   {
    "time": "2026-12-03T12:32:10Z",
    "headline": "Biogen Announces Topline Phase 3 Results from the Litifilimab Program",
