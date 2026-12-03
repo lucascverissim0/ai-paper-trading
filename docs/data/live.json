@@ -1,15 +1,15 @@
 {
- "refreshed_at": "2026-12-03T19:55:04Z",
+ "refreshed_at": "2026-12-03T20:17:16Z",
  "market_open": true,
  "next_open": "2026-12-04T09:30:00-05:00",
  "next_close": "2026-12-03T16:00:00-05:00",
  "errors": [],
  "account": {
-  "value_real_usd": 984.83,
-  "today_real_usd": -1.78,
-  "today_pct": -0.0018012114730081574,
-  "cash_weight": 0.8056466974887455,
-  "open_pl_real_usd": -3.88
+  "value_real_usd": 985.17,
+  "today_real_usd": -1.44,
+  "today_pct": -0.0014626340423955497,
+  "cash_weight": 0.8053735241472996,
+  "open_pl_real_usd": -3.55
  },
  "positions": [
   {
@@ -18,13 +18,13 @@
    "stop": 116.0,
    "qty": 79.0,
    "avg_entry_price": 124.32,
-   "price": 122.81,
-   "weight": 0.09942000836391408,
-   "value_real_usd": 97.91,
-   "pl_real_usd": -1.2,
-   "pl_pct": -0.01215,
-   "today_real_usd": -1.52,
-   "today_pct": -0.01531
+   "price": 123.415,
+   "weight": 0.09987590529260751,
+   "value_real_usd": 98.39,
+   "pl_real_usd": -0.72,
+   "pl_pct": -0.00728,
+   "today_real_usd": -1.04,
+   "today_pct": -0.01046
   },
   {
    "symbol": "GKOS",
@@ -32,13 +32,13 @@
    "stop": 247.0,
    "qty": 35.0,
    "avg_entry_price": 272.27,
-   "price": 264.69,
-   "weight": 0.09493329414734035,
-   "value_real_usd": 93.49,
-   "pl_real_usd": -2.68,
-   "pl_pct": -0.02784,
-   "today_real_usd": -0.25,
-   "today_pct": -0.00271
+   "price": 264.27,
+   "weight": 0.09475051934055044,
+   "value_real_usd": 93.35,
+   "pl_real_usd": -2.83,
+   "pl_pct": -0.02938,
+   "today_real_usd": -0.4,
+   "today_pct": -0.0043
   }
  ],
  "trades": [
@@ -284,6 +284,14 @@
   {
    "time": "2026-12-03T19:45:00Z",
    "value_real_usd": 984.17
+  },
+  {
+   "time": "2026-12-03T20:00:00Z",
+   "value_real_usd": 985.37
+  },
+  {
+   "time": "2026-12-03T20:15:00Z",
+   "value_real_usd": 985.07
   }
  ],
  "daily": [
@@ -393,9 +401,9 @@
   },
   {
    "date": "2026-12-03",
-   "ai_before_costs": 984.83,
-   "ai_after_costs": 969.09,
-   "spy_after_costs": 982.33,
+   "ai_before_costs": 985.17,
+   "ai_after_costs": 969.42,
+   "spy_after_costs": 983.09,
    "fees_cum": 12.8346,
    "api_cum": 2.9118
   }
@@ -403,39 +411,39 @@
  "daily_metrics": {
   "ai_after_costs": {
    "days": 14,
-   "total_return": -0.030909999999999993,
+   "total_return": -0.03058000000000005,
    "annual_return": null,
-   "volatility": 0.0971271273314751,
-   "sharpe": -6.201382818053324,
-   "sortino": -6.296360197674999,
-   "max_drawdown": 0.030909999999999993,
+   "volatility": 0.09712450609500269,
+   "sharpe": -6.138593529336694,
+   "sortino": -6.242529531253401,
+   "max_drawdown": 0.03058000000000005,
    "best_day": 0.007229794042001636,
    "worst_day": -0.013736430962767665,
    "up_days": 0.42857142857142855,
-   "beta": 0.046502643036294956,
-   "correlation": 0.14653786819105658
+   "beta": 0.04650525207421358,
+   "correlation": 0.14655376121075564
   },
   "ai_before_costs": {
    "days": 14,
-   "total_return": -0.015169999999999906,
+   "total_return": -0.01483000000000001,
    "annual_return": null,
-   "volatility": 0.07716814415853471,
-   "sharpe": -4.074548097057872,
-   "sortino": -4.495421935477943,
-   "max_drawdown": 0.020323100491415058,
+   "volatility": 0.07711931364973505,
+   "sharpe": -3.9966934531482017,
+   "sortino": -4.416823607302114,
+   "max_drawdown": 0.01998487953365302,
    "best_day": 0.007153448483148361,
    "worst_day": -0.011827785846447725,
    "up_days": 0.5,
-   "beta": 0.04687121946337623,
-   "correlation": 0.18590067768715662
+   "beta": 0.046789994987100014,
+   "correlation": 0.18570073911135027
   },
   "spy_after_costs": {
    "days": 14,
-   "total_return": -0.017669999999999964,
+   "total_return": -0.01690999999999998,
    "annual_return": null,
-   "volatility": 0.30606437082655874,
-   "sharpe": -1.0445592083158313,
-   "sortino": -1.5837717245991312,
+   "volatility": 0.30607213248183013,
+   "sharpe": -0.999092609583647,
+   "sortino": -1.5154331973558468,
    "max_drawdown": 0.08575126954097378,
    "best_day": 0.04718029144612168,
    "worst_day": -0.03647658824270161,
