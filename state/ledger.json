@@ -1,7 +1,36 @@
 {
-  "api_cost_usd": 2.3307009999999995,
+  "api_cost_usd": 2.911834199999999,
   "bench_start_price": 749.65,
   "cards": {
+    "ABCL": {
+      "card": {
+        "business": "AbCellera Biologics Inc. (ABCL) is a clinical-stage biotech developing therapeutic candidates, including ABCL635, which has Phase 1/2 and Phase 2 data presented in 2026.",
+        "catalysts": [
+          "ABCL635 Phase 1/2 data presented at SABCS 2026 (announced 2026-11-25)",
+          "Piper Sandler Healthcare Conference presentation on December 1, 2026",
+          "Analyst coverage and price target increases from multiple brokers",
+          "Q3 2026 results already released on November 9, 2026"
+        ],
+        "growth_facts": [
+          "RS percentile 99",
+          "12-month price change +252.2%",
+          "6-month price change +113.6%",
+          "1-month +9.9%, 3-month +7.6%",
+          "Price 12.22, 17.5% below 52-week high"
+        ],
+        "next_earnings_date": "",
+        "risks": [
+          "Biotech clinical-stage: efficacy and trial outcomes uncertain",
+          "Stock 17.5% below 52-week high and recently pulled back from about 12.5 to 9.69 before rebounding",
+          "Volume currently below normal (5-day at 0.6x), not showing heavy buying",
+          "No stated sales or earnings growth figures provided, so accelerating fundamentals cannot be confirmed",
+          "Goldman Sachs rated Hold; mixed analyst views"
+        ],
+        "setup_quality": 5,
+        "summary": "Strong relative strength (RS 99) and a large 12-month gain, with a steady stream of analyst upgrades and clinical data news, but the stock sits 17.5% below its high, volume is currently light, and sales/earnings acceleration is not documented, so this is a moderate rather than textbook breakout setu"
+      },
+      "date": "2026-12-03"
+    },
     "ABSI": {
       "card": {
         "business": "Absci Corporation (ABSI) is a US-listed company using AI-designed antibodies; its pipeline includes ABS-201, an anti-prolactin receptor antibody for endometriosis, with a planned Phase 2 STORYLINE trial.",
@@ -113,6 +142,35 @@
         "summary": "ANF is a top-ranked momentum leader (RS 99) trading at its 52-week high on a strong Q3 beat, raised guidance, and heavy recent volume. Setup is strong but extended above its 50-day average, and two analyst downgrades plus insider sales add caution, so it fits a tight-stop entry rather than a chase."
       },
       "date": "2026-12-02"
+    },
+    "APPN": {
+      "card": {
+        "business": "Appian Corporation (APPN) provides a low-code enterprise platform for process automation and AI-driven orchestration, with offerings for public sector and defense (Appian Defense Cloud) and clinical trial operations via partnerships.",
+        "catalysts": [
+          "New AI agent control plane capabilities announced at Appian Europe (Nov 17, 2026), a product-level catalyst.",
+          "Expansion into clinical trial operations via PSI CRO partnership (Oct 28, 2026).",
+          "Defense and public sector wins (IL5 authorization, US Army deployment) supporting a government-AI theme.",
+          "CFO participation in two upcoming December 2026 investor conferences."
+        ],
+        "growth_facts": [
+          "Q3 2026 results reported Nov 5, 2026, highlighting growth in cloud and total subscription revenues.",
+          "Citigroup acknowledged the company's strong recent quarterly results while moving it to fourth place on its software favorites list.",
+          "Morgan Stanley raised its price target to $57 from $32 (Equalweight), and TD Cowen raised its target to $50 from $30 (Hold), both in early November 2026.",
+          "William Blair upgraded the stock to Outperform on 2026-11-06.",
+          "Appian Defense Cloud received IL5 Provisional Authorization to Operate, and the US Army fielded TACTMIS built on the platform (Oct 29, 2026)."
+        ],
+        "next_earnings_date": "",
+        "risks": [
+          "Next earnings report date is not stated in the material; the most recent report was Nov 5, 2026, so the next date should be verified before entry.",
+          "Volume on the latest five sessions is 0.8x normal, not showing heavy buying into the high.",
+          "Stock has more than doubled over six months (+139.7%), so the move is extended relative to the 50-day (+22.7%) and 200-day (+81.2%) averages.",
+          "Citigroup ranked it lower on its favorites list, and TD Cowen and Morgan Stanley remain at Hold or Equalweight, so analyst support is mixed.",
+          "Daily dollar volume of $46M is modest, which may limit liquidity during fast stop-loss exits."
+        ],
+        "setup_quality": 7,
+        "summary": "APPN is at its 52-week high with RS 98 and a strong multi-month trend, supported by upgrades, raised targets, and AI and defense product news. The setup is tight, with a 10-day range of 11.6%. Weaknesses are low volume on the latest sessions, a stretched move above its long-term averages, and no con"
+      },
+      "date": "2026-12-03"
     },
     "BB": {
       "card": {
@@ -335,6 +393,35 @@
         "summary": "ETON is a relative-strength leader with a strong 12-month run, a record Q3 with raised guidance, and a fresh product and licensing pipeline, which fits the momentum profile. It is still in a sound uptrend, sitting about 5% below its 52-week high. Offsetting this, volume is not heavy, the recent rang"
       },
       "date": "2026-12-02"
+    },
+    "FROG": {
+      "card": {
+        "business": "JFrog Ltd. (FROG) is a software supply chain platform, with its Artifactory product and cloud/SaaS offerings, that addresses software security, artifact management and AI governance.",
+        "catalysts": [
+          "Universal Zero-Touch Remediation launched 2026-11-04, a new capability integrating patching vendors.",
+          "Joined Dell AI Ecosystem Program 2026-11-17 for AI security and AI governance solutions.",
+          "Cloud growth and the $76 million SaaS contract as evidence of recurring revenue momentum.",
+          "Analyst price target increases following the Q3 report."
+        ],
+        "growth_facts": [
+          "Q3 2026 revenue was $179.2 million and adjusted EPS was $0.32, both exceeding analyst expectations (reported 2026-11-05).",
+          "Earnings beat was described as driven by cloud growth, and a new $76 million multiyear SaaS contract was secured (2026-11-08).",
+          "Price is 116.66, -0.2% from the 52-week high and +235.7% above the 52-week low.",
+          "Relative strength percentile is 98; 1-month return +37.1%, 3-month +27.2%, 6-month +39.1%, 12-month +95.3%.",
+          "Price is +17.3% above the 50-day average and +51.0% above the 200-day average."
+        ],
+        "next_earnings_date": "",
+        "risks": [
+          "Security headlines: Artifactory named in an unauthenticated remote code execution vulnerability report (2026-11-18), and disclosure of over 3,500 vulnerable or potentially malicious Hugging Face Spaces (2026-12-02).",
+          "Price is already near or above several analyst targets (Cantor $115, KeyBanc $114, Truist $120), with Morgan Stanley at Hold, so upside to targets is limited.",
+          "Stock is extended above its 50-day and 200-day averages, raising pullback risk for a stop-loss trader.",
+          "Latest 5-day volume is 0.9x normal, so there is no heavy-volume confirmation of the recent move.",
+          "Next earnings date is not stated in the material; any report within days would be a gap risk."
+        ],
+        "setup_quality": 7,
+        "summary": "Textbook-style momentum leader: relative strength 98, trading within 0.2% of its 52-week high after a strong Q3 beat, a $76M SaaS contract and new product and partner catalysts. Offsetting this are recent security vulnerability headlines, price near analyst targets, an extended position versus movin"
+      },
+      "date": "2026-12-03"
     },
     "GKOS": {
       "card": {
@@ -3538,12 +3625,752 @@
       "weights_before": {
         "HAE": 0.0986
       }
+    },
+    {
+      "api_cost_usd": 0.5811332,
+      "bench_price": 736.17,
+      "briefing": "This is a partial briefing. I ran out of searches before covering BWET, KOD, SLS, CDNA, XERS, XNCR, ETON, SLN and REPL, so I have no news or earnings dates for them. I also found no sector-leadership or market-breadth data.\n\nMACRO (next 2 weeks)\n- [2026-12-04] November payrolls are due Friday, December 4, at 8:30 a.m. ET, with a FactSet consensus of about 87,500 jobs and 4.1% unemployment. (Gotrade) -> whole market\n- [2026-12-09] Next Fed decision: Dec 9, 2026, 2:00 PM ET. (AlertaChart) -> whole market, rates\n- [2026-11-30] According to FXEmpire, traders expect the Fed to raise rates at its December 8-9 meeting. This is a secondary report, so treat it as unconfirmed. (Gotrade) -> high-valuation growth stocks\n- [2026-12-10] November CPI data will follow Dec. 10 at 8:30 a.m. ET, 18.5 hours after the FOMC decision. (TokenPost) -> whole market\n- [2026-11-28] October core PCE inflation was up 3.3% year over year, while the federal funds target range stood at 3.75% to 4%. (TokenPost) -> rates\n- [2026-11-30] Coming into December, the S&P 500 had just had its best week since April 2025 (Gotrade) -> market direction\n- [2026-12] December 2026 compresses a jobs report, a Fed decision with new projections, a CPI release, the first December Russell reconstitution, two foreign central bank meetings, quadruple witching and a late-month PCE report (Intellectia) -> small caps, volatility\n\nHOLDINGS\n- [2026-12-02] GKOS was at $270.77 +5.42 (2.04%) As of Dec 2, 2026, 3:26:44 PM (Morningstar) -> GKOS\n- [date not shown] Glaukos (GKOS) sees FY26 revenue $775M-$785M, consensus $691.7M. After that, several brokers raised their price targets, including Stifel to $280 from $225. (StockAnalysis) -> GKOS\n- [2026-11-04] Glaukos hit a new 52-week high, trading up 8.5% to about $251. Also, insiders sold 82,500 shares worth about $14.9 million over the past 90 days. (MarketBeat) -> GKOS\n- [2026-12-01] Shares of HAE stock opened at $120.53 on Tuesday. The stock's 50-day simple moving average is $116.58 and its 200-day simple moving average is $84.23. (MarketBeat) -> HAE\n- [2026-12-01] HAE traded a volume of 119.26K, compared to an average daily volume of 482.83K. (Robinhood) -> HAE\n- No earnings dates, offerings or legal news for HAE or GKOS turned up in my search.\n\nCANDIDATES\n- [2026-12-02] MRNA closed at $252.67 +5.93% (Google Finance) -> MRNA\n- [2026-11-23] Moderna announced it will present at upcoming conferences in December 2026 (Morningstar/ACCESS Newswire) -> MRNA\n- [2026-11-12] Moderna Outlines Next Phase of Growth at Analyst Day (ACCESS Newswire) -> MRNA\n- [2026-11-12 to 2026-12-02] Analysts are split on MRNA: Bank of America Securities Hold Maintained $260.00, J.P. Morgan Sell Maintained $102.00, Citi Sell at $80, Piper Sandler Buy at $305 (Google Finance) -> MRNA\n- [2026-07-31] Moderna said mRNA-1403, Moderna's norovirus vaccine candidate, did not meet statistical criteria for early success at the Phase 3 interim analysis (SEC 8-K) -> MRNA",
+      "briefing_status": "ok",
+      "cards_written": 3,
+      "cost_split": {
+        "analyst": 0.002196,
+        "decisions": 0.328665,
+        "research": 0.220272,
+        "searches": 0.03
+      },
+      "date": "2026-12-03",
+      "decision_status": "ok",
+      "drivers": [
+        {
+          "effect": "hold",
+          "factor": "QQQ is 5% below its 50-day and below its 200-day average, SPY is below its 50-day, and breadth is only 50% above the 200-day, so this is a correction backdrop",
+          "input": "prices",
+          "symbols": [
+            "HAE",
+            "GKOS"
+          ]
+        },
+        {
+          "effect": "hold",
+          "factor": "Payrolls are due Dec 4, a possible Fed hike on Dec 9 and CPI on Dec 10, with 10-year yields above 5%; that is event risk for growth stocks",
+          "input": "news",
+          "symbols": [
+            "HAE",
+            "GKOS"
+          ]
+        },
+        {
+          "effect": "lower",
+          "factor": "Most top-screen candidates are biotech event spikes, takeover-pinned names or wide, extended ranges rather than tight bases",
+          "input": "screen",
+          "symbols": [
+            "KOD",
+            "SLS",
+            "XERS",
+            "XNCR",
+            "KYMR",
+            "LIND",
+            "SLN",
+            "BMBL"
+          ]
+        },
+        {
+          "effect": "hold",
+          "factor": "HAE has a tight 10-day range and closed at 124.72 near its high; GKOS holds at a 52-week high on its Q3 beat-and-raise",
+          "input": "analyst",
+          "symbols": [
+            "HAE",
+            "GKOS"
+          ]
+        },
+        {
+          "effect": "hold",
+          "factor": "New orders cost about 1% each way at this size and each day costs API fees, so needless turnover is avoided",
+          "input": "costs",
+          "symbols": [
+            "HAE",
+            "GKOS"
+          ]
+        }
+      ],
+      "economy": "- US 10-year Treasury yield (%): 5.06 on 2026-12-01 (change: 1 month +0.11, 3 months +0.29)\n- US 2-year Treasury yield (%): 4.84 on 2026-12-01 (change: 1 month +0.23, 3 months +0.50)\n- 10-year minus 2-year yield spread (points): 0.21 on 2026-12-02 (change: 1 month -0.13, 3 months -0.22)\n- Fed funds rate (%): 3.88 on 2026-11-01 (change: 1 month +0.00, 3 months +0.13)\n- US inflation (CPI, 12 months to 2026-10): 4.1%\n- US unemployment rate (%): 4.10 on 2026-10-01 (change: 1 month +0.00, 3 months -0.10)\n- High-yield bond spread (%): 3.48 on 2026-12-02 (change: 1 month +0.08, 3 months +0.83)\n- VIX volatility index: 18.38 on 2026-12-02 (change: 1 month -2.45, 3 months +4.06)",
+      "equity": 97518.19,
+      "feed": "sip",
+      "orders": [],
+      "prices": {
+        "ABCL": 12.055,
+        "ABSI": 11.11,
+        "AMLX": 33.26,
+        "AMPL": 19.205,
+        "ANF": 180.9,
+        "APPN": 56.1,
+        "BB": 10.925,
+        "BMBL": 6.005,
+        "BWET": 856.09,
+        "CBRL": 73.8,
+        "CDNA": 86.7,
+        "ECO": 81.0,
+        "EEM": 60.31,
+        "EFA": 101.75,
+        "ETON": 66.86,
+        "FROG": 119.595,
+        "GKOS": 263.2,
+        "GLD": 343.93,
+        "GMAB": 60.49,
+        "HAE": 122.7,
+        "HNGE": 116.15,
+        "IBTA": 58.51,
+        "IEF": 90.44,
+        "IWM": 275.68,
+        "KNSA": 105.84,
+        "KOD": 119.87,
+        "KYMR": 180.49,
+        "LIND": 40.485,
+        "MRNA": 237.435,
+        "NTSK": 36.925,
+        "OKTA": 242.64,
+        "ORKA": 107.22,
+        "PRCH": 21.455,
+        "QQQ": 669.725,
+        "REPL": 26.14,
+        "RPD": 18.66,
+        "RSKD": 10.32,
+        "SG": 13.935,
+        "SGRY": 26.565,
+        "SLN": 19.98,
+        "SLS": 17.17,
+        "SN": 255.23,
+        "SPY": 736.17,
+        "SYRE": 105.55,
+        "TENB": 54.3,
+        "TLT": 79.78,
+        "VIA": 47.65,
+        "XERS": 18.62,
+        "XNCR": 40.9
+      },
+      "rationale": "The market is in a correction, with QQQ below both averages and a jobs report, a possible Fed hike and CPI all within a week, so I stay about 80% in cash. I keep the two healthcare leaders that are acting well, HAE in its tight base and GKOS at a new high, and raise HAE's stop to just under its base. I will add new names only once the indexes recover their 50-day averages.",
+      "reasons": {
+        "GKOS": "RS-99 leader at a 52-week high after a large Q3 beat and raised guidance; one-day-old starter keeps its stop about 7% below price.",
+        "HAE": "RS-97 medtech leader in a tight 3.7% range just 2% below its high with FDA and CE Mark catalysts; stop raised slightly to sit under the base low near 118."
+      },
+      "samples": [
+        {
+          "cost_usd": 0.254,
+          "detail": "",
+          "drivers": [
+            {
+              "effect": "hold",
+              "factor": "QQQ is 5% below its 50-day and below its 200-day average, SPY is below its 50-day, and breadth is only 50% above the 200-day, so this is a correction backdrop",
+              "input": "prices",
+              "symbols": [
+                "HAE",
+                "GKOS"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "Payrolls are due Dec 4, a possible Fed hike on Dec 9 and CPI on Dec 10, with 10-year yields above 5%; that is event risk for growth stocks",
+              "input": "news",
+              "symbols": [
+                "HAE",
+                "GKOS"
+              ]
+            },
+            {
+              "effect": "lower",
+              "factor": "Most top-screen candidates are biotech event spikes, takeover-pinned names or wide, extended ranges rather than tight bases",
+              "input": "screen",
+              "symbols": [
+                "KOD",
+                "SLS",
+                "XERS",
+                "XNCR",
+                "KYMR",
+                "LIND",
+                "SLN",
+                "BMBL"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "HAE has a tight 10-day range and closed at 124.72 near its high; GKOS holds at a 52-week high on its Q3 beat-and-raise",
+              "input": "analyst",
+              "symbols": [
+                "HAE",
+                "GKOS"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "New orders cost about 1% each way at this size and each day costs API fees, so needless turnover is avoided",
+              "input": "costs",
+              "symbols": [
+                "HAE",
+                "GKOS"
+              ]
+            }
+          ],
+          "rationale": "The market is in a correction, with QQQ below both averages and a jobs report, a possible Fed hike and CPI all within a week, so I stay about 80% in cash. I keep the two healthcare leaders that are acting well, HAE in its tight base and GKOS at a new high, and raise HAE's stop to just under its base. I will add new names only once the indexes recover their 50-day averages.",
+          "status": "ok",
+          "stops": {
+            "GKOS": 247.0,
+            "HAE": 116.0
+          },
+          "weights": {
+            "GKOS": 0.1,
+            "HAE": 0.1
+          }
+        },
+        {
+          "cost_usd": 0.0363,
+          "detail": "",
+          "drivers": [
+            {
+              "effect": "hold",
+              "factor": "QQQ is 5% below its 50-day and below its 200-day average, SPY is below its 50-day, and breadth is only 50% above the 200-day",
+              "input": "prices",
+              "symbols": [
+                "HAE",
+                "GKOS"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "Payrolls on Dec 4, a possible Fed hike on Dec 9 and CPI on Dec 10, with 10-year yields above 5%, create event risk for growth stocks",
+              "input": "news",
+              "symbols": [
+                "HAE",
+                "GKOS"
+              ]
+            },
+            {
+              "effect": "lower",
+              "factor": "Most top-RS candidates are biotech one-off spikes, takeover-pinned stocks or wide, loose ranges rather than tight bases",
+              "input": "screen",
+              "symbols": [
+                "MRNA",
+                "KOD",
+                "SLS",
+                "SLN",
+                "LIND",
+                "BMBL"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "Fees and turnover at a $1,000 size make new small starters costly before the macro events",
+              "input": "costs",
+              "symbols": [
+                "HAE",
+                "GKOS"
+              ]
+            }
+          ],
+          "rationale": "The market is still in a correction, with the Nasdaq below both averages and jobs, Fed and CPI data due within a week, so I keep about 80% in cash. I hold the two healthcare leaders acting well near their highs, HAE in its tight base and GKOS at a new high, with tight stops. I will add exposure only once the indexes reclaim their averages.",
+          "status": "ok",
+          "stops": {
+            "GKOS": 247.0,
+            "HAE": 116.0
+          },
+          "weights": {
+            "GKOS": 0.1,
+            "HAE": 0.1
+          }
+        },
+        {
+          "cost_usd": 0.0383,
+          "detail": "",
+          "drivers": [
+            {
+              "effect": "hold",
+              "factor": "QQQ is 5% below its 50-day and below its 200-day average, SPY is below its 50-day, and breadth is only 50% above the 200-day, so the market is in a correction.",
+              "input": "prices",
+              "symbols": [
+                "HAE",
+                "GKOS"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "Payrolls on Dec 4, a possible Fed hike on Dec 9 and CPI on Dec 10 create event risk; the 10-year yield is above 5% and CPI is 4.1%.",
+              "input": "economy",
+              "symbols": [
+                "HAE",
+                "GKOS"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "GKOS has a strong Q3 revenue beat and raised FY26 guidance, and it is closing at new highs.",
+              "input": "analyst",
+              "symbols": [
+                "GKOS"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "HAE closed at 124.72, up from a tight 2-week range, which confirms its base under the high.",
+              "input": "prices",
+              "symbols": [
+                "HAE"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "Most top screen names are biotech one-off spikes, takeover-pinned stocks or extended names with light volume; adding positions ahead of macro events would add costs without a clean edge.",
+              "input": "screen",
+              "symbols": [
+                "KOD",
+                "XNCR",
+                "XERS",
+                "SLN",
+                "LIND",
+                "BMBL"
+              ]
+            }
+          ],
+          "rationale": "The market is still correcting, with Nasdaq below both of its averages and the jobs report, Fed decision and CPI all due within a week, so I stay about 80% in cash. I keep the two healthcare leaders that are acting well, HAE and GKOS, and raise their stops modestly. I avoid new buys to save on turnover until the indexes recover their 50-day averages.",
+          "status": "ok",
+          "stops": {
+            "GKOS": 249.0,
+            "HAE": 116.0
+          },
+          "weights": {
+            "GKOS": 0.1,
+            "HAE": 0.1
+          }
+        }
+      ],
+      "screen": {
+        "breadth": 0.4963343108504399,
+        "candidates": [
+          {
+            "from_high": -0.1724,
+            "price": 838.2,
+            "r12m": 34.57573956962778,
+            "r3m": 0.8462555066079296,
+            "rs": 100,
+            "symbol": "BWET"
+          },
+          {
+            "from_high": -0.0607,
+            "price": 252.67,
+            "r12m": 9.45819536423841,
+            "r3m": 0.6754194018964259,
+            "rs": 100,
+            "symbol": "MRNA"
+          },
+          {
+            "from_high": 0.0,
+            "price": 120.38,
+            "r12m": 4.486782133090245,
+            "r3m": 2.2101333333333333,
+            "rs": 100,
+            "symbol": "KOD"
+          },
+          {
+            "from_high": -0.1295,
+            "price": 16.67,
+            "r12m": 10.113333333333335,
+            "r3m": 0.17725988700564987,
+            "rs": 100,
+            "symbol": "SLS"
+          },
+          {
+            "from_high": -0.0165,
+            "price": 87.01,
+            "r12m": 4.064610011641444,
+            "r3m": 0.7542338709677421,
+            "rs": 100,
+            "symbol": "CDNA"
+          },
+          {
+            "from_high": -0.0021,
+            "price": 18.62,
+            "r12m": 1.6752873563218391,
+            "r3m": 1.1701631701631703,
+            "rs": 100,
+            "symbol": "XERS"
+          },
+          {
+            "from_high": 0.0,
+            "price": 42.88,
+            "r12m": 1.597213809812235,
+            "r3m": 0.5940520446096655,
+            "rs": 100,
+            "symbol": "XNCR"
+          },
+          {
+            "from_high": -0.0164,
+            "price": 67.28,
+            "r12m": 3.354692556634305,
+            "r3m": 0.0858618463524854,
+            "rs": 100,
+            "symbol": "ETON"
+          },
+          {
+            "from_high": -0.002,
+            "price": 19.98,
+            "r12m": 2.031866464339909,
+            "r3m": 0.3509127789046653,
+            "rs": 100,
+            "symbol": "SLN"
+          },
+          {
+            "from_high": 0.0,
+            "price": 25.59,
+            "r12m": 1.6349124613800203,
+            "r3m": 0.6010638297872342,
+            "rs": 100,
+            "symbol": "REPL"
+          },
+          {
+            "from_high": -0.1099,
+            "price": 10.77,
+            "r12m": 2.5427631578947367,
+            "r3m": 0.22386363636363615,
+            "rs": 100,
+            "symbol": "ABSI"
+          },
+          {
+            "from_high": -0.1754,
+            "price": 12.22,
+            "r12m": 2.521613832853026,
+            "r3m": 0.07570422535211274,
+            "rs": 99,
+            "symbol": "ABCL"
+          },
+          {
+            "from_high": -0.0523,
+            "price": 107.17,
+            "r12m": 2.8731478135164434,
+            "r3m": 0.1695951107715814,
+            "rs": 99,
+            "symbol": "ORKA"
+          },
+          {
+            "from_high": 0.0,
+            "price": 14.39,
+            "r12m": 1.2449297971918876,
+            "r3m": 1.138187221396731,
+            "rs": 99,
+            "symbol": "SG"
+          },
+          {
+            "from_high": -0.0112,
+            "price": 28.32,
+            "r12m": 0.5954929577464789,
+            "r3m": 1.0596363636363635,
+            "rs": 99,
+            "symbol": "NTSK"
+          },
+          {
+            "from_high": -0.0049,
+            "price": 40.36,
+            "r12m": 2.374581939799331,
+            "r3m": 0.589602205592753,
+            "rs": 99,
+            "symbol": "LIND"
+          },
+          {
+            "from_high": -0.01,
+            "price": 47.66,
+            "r12m": 0.42014302741358733,
+            "r3m": 0.7349836184929013,
+            "rs": 99,
+            "symbol": "VIA"
+          },
+          {
+            "from_high": -0.012,
+            "price": 75.78,
+            "r12m": 1.7112701252236135,
+            "r3m": 0.38791208791208787,
+            "rs": 99,
+            "symbol": "CBRL"
+          },
+          {
+            "from_high": -0.024,
+            "price": 106.38,
+            "r12m": 2.7117934403349615,
+            "r3m": 0.22205628948879963,
+            "rs": 99,
+            "symbol": "SYRE"
+          },
+          {
+            "from_high": 0.0,
+            "price": 178.23,
+            "r12m": 1.6657194137002689,
+            "r3m": 0.5024024277164292,
+            "rs": 99,
+            "symbol": "KYMR"
+          },
+          {
+            "from_high": 0.0,
+            "price": 265.41,
+            "r12m": 1.5012722646310435,
+            "r3m": 0.4783601626469116,
+            "rs": 99,
+            "symbol": "GKOS"
+          },
+          {
+            "from_high": 0.0,
+            "price": 10.66,
+            "r12m": 1.2116182572614105,
+            "r3m": 0.6030075187969923,
+            "rs": 99,
+            "symbol": "RSKD"
+          },
+          {
+            "from_high": -0.0017,
+            "price": 6.0,
+            "r12m": 0.6348773841961852,
+            "r3m": 1.1201413427561837,
+            "rs": 99,
+            "symbol": "BMBL"
+          },
+          {
+            "from_high": 0.0,
+            "price": 58.9,
+            "r12m": 0.8763937559732398,
+            "r3m": 0.7214671927517169,
+            "rs": 99,
+            "symbol": "GMAB"
+          },
+          {
+            "from_high": -0.065,
+            "price": 58.93,
+            "r12m": 1.459515859766277,
+            "r3m": 0.5635447068187849,
+            "rs": 99,
+            "symbol": "IBTA"
+          },
+          {
+            "from_high": 0.0,
+            "price": 22.25,
+            "r12m": 1.384780278670954,
+            "r3m": 0.25422773393461107,
+            "rs": 99,
+            "symbol": "PRCH"
+          },
+          {
+            "from_high": 0.0,
+            "price": 19.59,
+            "r12m": 0.9112195121951219,
+            "r3m": 0.4740406320541761,
+            "rs": 99,
+            "symbol": "AMPL"
+          },
+          {
+            "from_high": -0.0939,
+            "price": 210.34,
+            "r12m": 1.6083829365079367,
+            "r3m": 0.28924302788844614,
+            "rs": 99,
+            "symbol": "OKTA"
+          },
+          {
+            "from_high": 0.0,
+            "price": 256.05,
+            "r12m": 1.525396981950883,
+            "r3m": 0.46105563480741796,
+            "rs": 99,
+            "symbol": "SN"
+          },
+          {
+            "from_high": -0.1023,
+            "price": 83.7,
+            "r12m": 1.9744136460554373,
+            "r3m": 0.32185723310170555,
+            "rs": 99,
+            "symbol": "ECO"
+          },
+          {
+            "from_high": -0.0394,
+            "price": 118.38,
+            "r12m": 1.4683069224353629,
+            "r3m": 0.28884050081654866,
+            "rs": 99,
+            "symbol": "HNGE"
+          },
+          {
+            "from_high": 0.0,
+            "price": 104.55,
+            "r12m": 1.5543611043244563,
+            "r3m": 0.3086744273375892,
+            "rs": 99,
+            "symbol": "KNSA"
+          },
+          {
+            "from_high": -0.1702,
+            "price": 10.63,
+            "r12m": 1.670854271356784,
+            "r3m": 0.39684625492772674,
+            "rs": 99,
+            "symbol": "BB"
+          },
+          {
+            "from_high": -0.0167,
+            "price": 17.63,
+            "r12m": 0.14332036316472108,
+            "r3m": 0.5925925925925926,
+            "rs": 99,
+            "symbol": "RPD"
+          },
+          {
+            "from_high": -0.02,
+            "price": 26.42,
+            "r12m": 0.5450292397660819,
+            "r3m": 0.8898426323319029,
+            "rs": 98,
+            "symbol": "SGRY"
+          },
+          {
+            "from_high": -0.1609,
+            "price": 33.28,
+            "r12m": 1.3370786516853932,
+            "r3m": -0.035082632647144174,
+            "rs": 98,
+            "symbol": "AMLX"
+          },
+          {
+            "from_high": -0.0223,
+            "price": 187.11,
+            "r12m": 0.8362119725220805,
+            "r3m": 0.36976573938506596,
+            "rs": 98,
+            "symbol": "ANF"
+          },
+          {
+            "from_high": -0.0365,
+            "price": 49.89,
+            "r12m": 0.8991244765892654,
+            "r3m": 0.45706775700934577,
+            "rs": 98,
+            "symbol": "TENB"
+          },
+          {
+            "from_high": 0.0,
+            "price": 57.69,
+            "r12m": 0.4415292353823086,
+            "r3m": 0.4462271245926297,
+            "rs": 98,
+            "symbol": "APPN"
+          },
+          {
+            "from_high": -0.0019,
+            "price": 116.66,
+            "r12m": 0.9534494306764902,
+            "r3m": 0.2717758639485446,
+            "rs": 98,
+            "symbol": "FROG"
+          }
+        ],
+        "liquid": 2728,
+        "passing": 390
+      },
+      "searches": 3,
+      "sources": [
+        {
+          "title": "US Market Week Ahead: Jobs Data, Fed and Earnings",
+          "url": "https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-11-30/"
+        },
+        {
+          "title": "Week Ahead 30 Nov to 4 Dec 2026: Inflation, OPEC+ and NFP",
+          "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-30-november-4-december-2026"
+        },
+        {
+          "title": "December 2026 US Calendar Sets Jobs, Fed and Inflation Dates",
+          "url": "https://www.tokenpost.com/news/investing/63938"
+        },
+        {
+          "title": "Economic Calendar This Week: Dec 7-11, 2026, Fed and CPI",
+          "url": "https://jorgai.com/blog/stock-market-week-december-7-2026"
+        },
+        {
+          "title": "FOMC, CPI & Jobs Report Dates 2026\u20132027: Next Release",
+          "url": "https://www.alertachart.com/data/fomc-cpi-calendar"
+        },
+        {
+          "title": "December 2026 Stock Market Outlook: Key Dates to Watch",
+          "url": "https://intellectia.ai/blog/december-2026-stock-market-outlook-key-dates-fed-cpi-quad-witching"
+        },
+        {
+          "title": "Crypto Events Calendar December 2026: Key Dates",
+          "url": "https://blockchainreporter.net/crypto-events-calendar-december-2026/"
+        },
+        {
+          "title": "December US Economic Calendar: Fed, Jobs & Inflation Data",
+          "url": "https://www.feedzop.com/en-us/news/business-and-economy/december-us-economic-calendar-fed-jobs-inflation-data"
+        },
+        {
+          "title": "Daily Stock Market Update",
+          "url": "https://algotradealert.substack.com/p/stock-market-update-friday-december-6a5"
+        },
+        {
+          "title": "Haemonetics: HAE Stock Price Quote & News",
+          "url": "https://robinhood.com/us/en/stocks/HAE/"
+        },
+        {
+          "title": "Haemonetics Corp (HAE) Stock Price & News - Google Finance",
+          "url": "https://www.google.com/finance/beta/quote/HAE:NYSE"
+        },
+        {
+          "title": "GKOS Stock Price (XNYS) & Analyst Rating",
+          "url": "https://www.morningstar.com/stocks/xnys/gkos/quote"
+        },
+        {
+          "title": "Glaukos (GKOS) Stock Price, Chart & News",
+          "url": "https://stockanalysis.com/stocks/gkos/"
+        },
+        {
+          "title": "Glaukos (NYSE:GKOS) Reaches New 12-Month High - What's Next?",
+          "url": "https://www.marketbeat.com/instant-alerts/price-glaukos-nyse-gkos-reaches-new-12-month-high-whats-next-2026-11-04/"
+        },
+        {
+          "title": "Haemonetics Corporation $HAE Stock: Goldman Sachs Group Inc. Grows Position",
+          "url": "https://www.marketbeat.com/instant-alerts/filing-haemonetics-corporation-hae-stock-goldman-sachs-group-inc-grows-position-2026-12-01/"
+        }
+      ],
+      "stop_orders": [
+        {
+          "order_id": "26466964-2050-4164-8fa8-e4361c6faf1a",
+          "qty": 35,
+          "status": "pending_new",
+          "stop_price": 247.0,
+          "symbol": "GKOS"
+        },
+        {
+          "order_id": "ca841b13-735f-4ffa-9713-81aeddca3382",
+          "qty": 79,
+          "status": "pending_new",
+          "stop_price": 116.0,
+          "symbol": "HAE"
+        }
+      ],
+      "stops_proposed": {
+        "GKOS": 247.0,
+        "HAE": 116.0
+      },
+      "trend_up": [
+        "SPY"
+      ],
+      "trigger": "daily review",
+      "unpriced": [],
+      "weights": {
+        "GKOS": 0.1,
+        "HAE": 0.1
+      },
+      "weights_before": {
+        "GKOS": 0.0946,
+        "HAE": 0.0991
+      }
     }
   ],
   "fees_real_usd": 12.834577591800741,
   "halt_reason": null,
   "halted": false,
   "names": {
+    "ABCL": "AbCellera Biologics Inc. Common Shares",
     "ABSI": "Absci Corporation Common Stock",
     "ACHC": "Acadia Healthcare Company, Inc. Common Stock",
     "AMD": "Advanced Micro Devices, Inc. Common Stock",
@@ -3569,6 +4396,7 @@
     "EFA": "iShares MSCI EAFE ETF",
     "ETON": "Eton Pharmaceuticals, Inc. Common Stock",
     "FIGS": "FIGS, Inc.",
+    "FROG": "JFrog Ltd. Ordinary Shares",
     "GCT": "GigaCloud Technology Inc Class A Ordinary Shares",
     "GKOS": "Glaukos Corporation",
     "GMAB": "Genmab A/S ADS",
@@ -3612,12 +4440,12 @@
     "ZETA": "Zeta Global Holdings Corp."
   },
   "peak_equity": 99088.82,
-  "risk_free_rate": 0.0421,
+  "risk_free_rate": 0.042199999999999994,
   "start_date": "2026-11-13",
   "start_equity": 99088.82,
   "stops": {
     "GKOS": 247.0,
-    "HAE": 115.0
+    "HAE": 116.0
   },
   "version": 3
 }
