@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-03T18:05:25Z",
+ "refreshed_at": "2026-12-03T18:20:28Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -126,6 +126,10 @@
   },
   {
    "time": "2026-12-03T18:00:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-03T18:15:00Z",
    "value_real_usd": 994.2
   }
  ],
@@ -254,8 +258,8 @@
    "after_b": 993.93,
    "rules_a": null,
    "rules_b": null,
-   "spy_a": 999.37,
-   "spy_b": 1000.87,
+   "spy_a": 996.38,
+   "spy_b": 997.88,
    "fees_a_cum": 2.3952,
    "fees_b_cum": 0.1976,
    "api_cum": 0.0655
@@ -273,8 +277,8 @@
    "best_day": 0.0,
    "worst_day": -0.00823000000000007,
    "up_days": 0.0,
-   "beta": 0.05436133484611154,
-   "correlation": 0.49642966315538484
+   "beta": 0.053880035640975155,
+   "correlation": 0.4920069076988228
   },
   "after_b": {
    "days": 10,
@@ -287,8 +291,8 @@
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.03913779219301539,
-   "correlation": 0.4817123268261098
+   "beta": 0.03877593949853229,
+   "correlation": 0.4772729619488846
   },
   "before": {
    "days": 10,
@@ -301,8 +305,8 @@
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.038308647506590784,
-   "correlation": 0.4962057327793002
+   "beta": 0.03797071489200171,
+   "correlation": 0.49180104381518824
   },
   "rules_a": {
    "days": 9,
@@ -320,15 +324,15 @@
   },
   "spy": {
    "days": 10,
-   "total_return": -0.0006300000000000194,
+   "total_return": -0.0036199999999999566,
    "annual_return": null,
-   "volatility": 0.37713185910767644,
-   "sharpe": 0.12720158560577016,
-   "sortino": 0.19203361144124553,
+   "volatility": 0.3771107704642928,
+   "sharpe": -0.07304724207241121,
+   "sortino": -0.11023040447602768,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
-   "up_days": 0.5,
+   "up_days": 0.4,
    "beta": null,
    "correlation": null
   }
