@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-04T14:35:34Z",
+ "refreshed_at": "2026-12-04T14:56:18Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -28,26 +28,55 @@
  "api_cost_usd": 0.098,
  "market_open": true,
  "account": {
-  "value_real_usd": 994.2,
-  "today_real_usd": 0.0,
-  "today_pct": 0.0,
-  "cash_weight": 1.0
+  "value_real_usd": 989.52,
+  "today_real_usd": -4.67,
+  "today_pct": -0.004701583760721939,
+  "cash_weight": 0.8022482760878832
  },
- "positions": [],
+ "positions": [
+  {
+   "symbol": "GWRE",
+   "qty": 134.0,
+   "entry": 148.445223,
+   "price": 146.0297,
+   "stop": 147.66,
+   "value_real_usd": 195.68,
+   "pl_real_usd": -3.24,
+   "pl_pct": -0.01627
+  }
+ ],
  "stats": {
-  "trades": 1,
+  "trades": 2,
   "wins": 0,
   "win_rate": 0.0,
   "avg_win_pct": null,
-  "avg_loss_pct": -0.028925145413870257,
+  "avg_loss_pct": -0.01807438175216125,
   "profit_factor": 0.0,
-  "avg_r": -2.9385318181817897,
-  "pl_real_usd": -5.8,
-  "fees_a_usd": 2.3952,
-  "fees_b_usd": 0.1976,
-  "stopped": 1
+  "avg_r": -2.044265909090898,
+  "pl_real_usd": -7.24,
+  "fees_a_usd": 4.7918,
+  "fees_b_usd": 0.3959,
+  "stopped": 2
  },
  "trades": [
+  {
+   "symbol": "S",
+   "date": "2026-12-04",
+   "entry_time": "2026-12-04T14:36:29Z",
+   "entry_price": 31.84,
+   "exit_time": "2026-12-04T14:36:45Z",
+   "exit_price": 31.61,
+   "qty": 625.0,
+   "stop": 31.64,
+   "amount_real_usd": 199.0,
+   "pl_real_usd": -1.44,
+   "pl_pct": -0.007223618090452244,
+   "r": -1.1500000000000061,
+   "fee_a_usd": 2.3966,
+   "fee_b_usd": 0.1983,
+   "reason": "stop-loss",
+   "ai_reason": "Fresh Q3 beat with 22% growth, $300M buyback and multiple price-target raises, strong first 5 minutes on heavy volume despite a 12% gap."
+  },
   {
    "symbol": "UTI",
    "date": "2026-11-19",
@@ -71,6 +100,10 @@
   {
    "time": "2026-12-04T14:30:00Z",
    "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-04T14:45:00Z",
+   "value_real_usd": 991.36
   }
  ],
  "curve": [
@@ -206,60 +239,60 @@
   },
   {
    "date": "2026-12-04",
-   "before": 994.2,
-   "after_a": 991.7,
-   "after_b": 993.9,
+   "before": 989.52,
+   "after_a": 983.43,
+   "after_b": 988.93,
    "rules_a": null,
    "rules_b": null,
-   "spy_a": 992.36,
-   "spy_b": 993.86,
-   "fees_a_cum": 2.3952,
-   "fees_b_cum": 0.1976,
+   "spy_a": 990.58,
+   "spy_b": 992.08,
+   "fees_a_cum": 5.9906,
+   "fees_b_cum": 0.4953,
    "api_cum": 0.098
   }
  ],
  "metrics": {
   "after_a": {
    "days": 11,
-   "total_return": -0.008299999999999974,
+   "total_return": -0.016570000000000085,
    "annual_return": null,
-   "volatility": 0.03935848406118738,
-   "sharpe": -4.831456151799438,
-   "sortino": -4.827302267369181,
-   "max_drawdown": 0.008299999999999974,
+   "volatility": 0.053309722540942094,
+   "sharpe": -7.1505705171797675,
+   "sortino": -6.78094442490869,
+   "max_drawdown": 0.016570000000000085,
    "best_day": 0.0,
-   "worst_day": -0.00823000000000007,
+   "worst_day": -0.008379212293544769,
    "up_days": 0.0,
-   "beta": 0.05302953154945832,
-   "correlation": 0.48344981707516516
+   "beta": 0.06390754950991037,
+   "correlation": 0.431074016221371
   },
   "after_b": {
    "days": 11,
-   "total_return": -0.006099999999999994,
+   "total_return": -0.011070000000000024,
    "annual_return": null,
-   "volatility": 0.028881085204068253,
-   "sharpe": -4.838939803361982,
-   "sortino": -4.834086596092534,
-   "max_drawdown": 0.006099999999999994,
+   "volatility": 0.0357038941782017,
+   "sharpe": -7.122678360625093,
+   "sortino": -6.759297249401927,
+   "max_drawdown": 0.011070000000000024,
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.038117163207765974,
-   "correlation": 0.4684715484614007
+   "beta": 0.04483736617668246,
+   "correlation": 0.4467582221197775
   },
   "before": {
    "days": 11,
-   "total_return": -0.005799999999999916,
+   "total_return": -0.010480000000000045,
    "annual_return": null,
-   "volatility": 0.027760796425567405,
-   "sharpe": -4.786344211304794,
-   "sortino": -4.786344211304794,
-   "max_drawdown": 0.005799999999999916,
+   "volatility": 0.03395884223994267,
+   "sharpe": -7.088367239621938,
+   "sortino": -6.732604989564269,
+   "max_drawdown": 0.010480000000000045,
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.037342972156443055,
-   "correlation": 0.48266847220566766
+   "beta": 0.043408702789435726,
+   "correlation": 0.4596529324051005
   },
   "rules_a": {
    "days": 10,
@@ -277,11 +310,11 @@
   },
   "spy": {
    "days": 11,
-   "total_return": -0.00763999999999998,
+   "total_return": -0.009419999999999984,
    "annual_return": null,
-   "volatility": 0.35881614194518013,
-   "sharpe": -0.3268718129288243,
-   "sortino": -0.48907620926938283,
+   "volatility": 0.35958875556333453,
+   "sharpe": -0.4397785353633342,
+   "sortino": -0.6563012697409232,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
@@ -292,7 +325,7 @@
  },
  "today": {
   "date": "2026-12-04",
-  "status": "watching",
+  "status": "holding",
   "notes": [],
   "candidates": [
    {
@@ -339,8 +372,8 @@
     "close": 148.2,
     "volume": 7342.0,
     "atr": 7.0736,
-    "state": "waiting",
-    "detail": "",
+    "state": "entered",
+    "detail": "bought 134 at 148.45, stop 147.66",
     "priority": 3,
     "ai_trade": true,
     "ai_score": 6,
@@ -373,8 +406,8 @@
     "close": 31.22,
     "volume": 137420.0,
     "atr": 1.4957,
-    "state": "waiting",
-    "detail": "",
+    "state": "entered",
+    "detail": "bought 625 at 31.84, stop 31.64",
     "priority": 1,
     "ai_trade": true,
     "ai_score": 8,
@@ -424,8 +457,8 @@
     "close": 90.935,
     "volume": 22496.0,
     "atr": 3.4745,
-    "state": "waiting",
-    "detail": "",
+    "state": "skipped",
+    "detail": "first seen at 92.66, already more than 10% of an ATR above 91.95",
     "priority": 2,
     "ai_trade": true,
     "ai_score": 7,
@@ -483,7 +516,28 @@
     "ai_reason": "No relevant catalyst, and the first 5 minutes were nearly flat."
    }
   ],
-  "entries": [],
+  "entries": [
+   {
+    "symbol": "S",
+    "time": "2026-12-04T14:36:20Z",
+    "seen_price": 31.79,
+    "qty": 625,
+    "stop": 31.64,
+    "order_id": "35140fb0-34aa-43f1-aae0-893f1f493033",
+    "status": "filled",
+    "fill_price": 31.84
+   },
+   {
+    "symbol": "GWRE",
+    "time": "2026-12-04T14:41:00Z",
+    "seen_price": 148.365,
+    "qty": 134,
+    "stop": 147.66,
+    "order_id": "46177b91-2967-4c53-b73d-d788e0fbac2e",
+    "status": "filled",
+    "fill_price": 148.445223
+   }
+  ],
   "leftovers": [],
   "close_orders": [],
   "scanned_at": "2026-12-04T14:35:25Z",
@@ -709,12 +763,12 @@
  "days": [
   {
    "date": "2026-12-04",
-   "status": "watching",
+   "status": "holding",
    "in_play": 20,
    "eligible": 1580,
    "notes": [],
    "candidates": 11,
-   "entries": 0,
+   "entries": 2,
    "ai_status": "ok",
    "ai_approved": 3,
    "ai_rated": 11,
@@ -750,8 +804,8 @@
      "ai_trade": true,
      "ai_score": 6,
      "ai_reason": "Q1 beat on revenue and EPS, and the stock is reversing hard from a -6.2% gap to close at its high, despite RBC cutting its target.",
-     "state": "waiting",
-     "detail": ""
+     "state": "entered",
+     "detail": "bought 134 at 148.45, stop 147.66"
     },
     {
      "symbol": "PATH",
@@ -770,8 +824,8 @@
      "ai_trade": true,
      "ai_score": 8,
      "ai_reason": "Fresh Q3 beat with 22% growth, $300M buyback and multiple price-target raises, strong first 5 minutes on heavy volume despite a 12% gap.",
-     "state": "waiting",
-     "detail": ""
+     "state": "entered",
+     "detail": "bought 625 at 31.84, stop 31.64"
     },
     {
      "symbol": "TTD",
@@ -800,8 +854,8 @@
      "ai_trade": true,
      "ai_score": 7,
      "ai_reason": "Earnings beat with raised full-year outlook drove a 13% gap that kept rising in the first 5 minutes, though the stock trades above Morgan Stanley's $84 target.",
-     "state": "waiting",
-     "detail": ""
+     "state": "skipped",
+     "detail": "first seen at 92.66, already more than 10% of an ATR above 91.95"
     },
     {
      "symbol": "PCOR",
