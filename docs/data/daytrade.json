@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-04T18:04:10Z",
+ "refreshed_at": "2026-12-04T18:19:13Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -28,21 +28,21 @@
  "api_cost_usd": 0.098,
  "market_open": true,
  "account": {
-  "value_real_usd": 984.46,
-  "today_real_usd": -9.73,
-  "today_pct": -0.009789207751502826,
-  "cash_weight": 0.8063701636778168
+  "value_real_usd": 983.87,
+  "today_real_usd": -10.33,
+  "today_pct": -0.010388988338225547,
+  "cash_weight": 0.8068588861800797
  },
  "positions": [
   {
    "symbol": "GWRE",
    "qty": 134.0,
    "entry": 148.445223,
-   "price": 142.255,
+   "price": 141.81,
    "stop": 147.66,
-   "value_real_usd": 190.62,
-   "pl_real_usd": -8.29,
-   "pl_pct": -0.0417
+   "value_real_usd": 190.03,
+   "pl_real_usd": -8.89,
+   "pl_pct": -0.0447
   }
  ],
  "stats": {
@@ -156,6 +156,10 @@
   {
    "time": "2026-12-04T18:00:00Z",
    "value_real_usd": 985.11
+  },
+  {
+   "time": "2026-12-04T18:15:00Z",
+   "value_real_usd": 983.85
   }
  ],
  "curve": [
@@ -291,13 +295,13 @@
   },
   {
    "date": "2026-12-04",
-   "before": 984.46,
-   "after_a": 978.38,
-   "after_b": 983.87,
+   "before": 983.87,
+   "after_a": 977.78,
+   "after_b": 983.27,
    "rules_a": null,
    "rules_b": null,
-   "spy_a": 983.55,
-   "spy_b": 985.05,
+   "spy_a": 983.45,
+   "spy_b": 984.95,
    "fees_a_cum": 5.9906,
    "fees_b_cum": 0.4953,
    "api_cum": 0.098
@@ -306,45 +310,45 @@
  "metrics": {
   "after_a": {
    "days": 11,
-   "total_return": -0.021619999999999973,
+   "total_return": -0.022220000000000018,
    "annual_return": null,
-   "volatility": 0.07209829661294916,
-   "sharpe": -6.905147953880226,
-   "sortino": -6.588889141989136,
-   "max_drawdown": 0.021619999999999973,
+   "volatility": 0.07454578654201555,
+   "sharpe": -6.864363053933665,
+   "sortino": -6.556627495379712,
+   "max_drawdown": 0.022220000000000018,
    "best_day": 0.0,
-   "worst_day": -0.013471272712606175,
+   "worst_day": -0.014076269990118462,
    "up_days": 0.0,
-   "beta": 0.08426280346040117,
-   "correlation": 0.4260950259494245
+   "beta": 0.08598341358908759,
+   "correlation": 0.4206277626801835
   },
   "after_b": {
    "days": 11,
-   "total_return": -0.016129999999999978,
+   "total_return": -0.016730000000000023,
    "annual_return": null,
-   "volatility": 0.053854625631652935,
-   "sharpe": -6.887714502643994,
-   "sortino": -6.575110972013685,
-   "max_drawdown": 0.016129999999999978,
+   "volatility": 0.05631897020749812,
+   "sharpe": -6.831884240378787,
+   "sortino": -6.530865847214769,
+   "max_drawdown": 0.016730000000000023,
    "best_day": 0.0,
-   "worst_day": -0.010121437123338572,
+   "worst_day": -0.01072510136528726,
    "up_days": 0.0,
-   "beta": 0.062353848925614797,
-   "correlation": 0.41779711660389546
+   "beta": 0.0640755161778884,
+   "correlation": 0.4106543702354023
   },
   "before": {
    "days": 11,
-   "total_return": -0.015539999999999998,
+   "total_return": -0.016129999999999978,
    "annual_return": null,
-   "volatility": 0.05204880292060161,
-   "sharpe": -6.86488416788927,
-   "sortino": -6.557040326452707,
-   "max_drawdown": 0.015539999999999998,
+   "volatility": 0.05447710725656749,
+   "sharpe": -6.808441888606912,
+   "sortino": -6.512233078688997,
+   "max_drawdown": 0.016129999999999978,
    "best_day": 0.0,
-   "worst_day": -0.00979682156507744,
+   "worst_day": -0.010390263528465171,
    "up_days": 0.0,
-   "beta": 0.060156695992254,
-   "correlation": 0.4213750279019127
+   "beta": 0.061800918618294204,
+   "correlation": 0.4137016420782003
   },
   "rules_a": {
    "days": 10,
@@ -362,11 +366,11 @@
   },
   "spy": {
    "days": 11,
-   "total_return": -0.016450000000000076,
+   "total_return": -0.016549999999999954,
    "annual_return": null,
-   "volatility": 0.36458228666271353,
-   "sharpe": -0.8763014115754282,
-   "sortino": -1.2866863556888755,
+   "volatility": 0.3646753030794071,
+   "sharpe": -0.8823714023638224,
+   "sortino": -1.2952206557431452,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
