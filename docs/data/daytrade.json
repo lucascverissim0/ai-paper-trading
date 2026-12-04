@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-03T19:55:02Z",
+ "refreshed_at": "2026-12-04T09:10:22Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -26,7 +26,7 @@
  "status": "running",
  "start_date": "2026-11-19",
  "api_cost_usd": 0.0655,
- "market_open": true,
+ "market_open": false,
  "account": {
   "value_real_usd": 994.2,
   "today_real_usd": 0.0,
@@ -155,6 +155,26 @@
   {
    "time": "2026-12-03T19:45:00Z",
    "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-03T20:00:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-03T20:15:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-03T20:30:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-03T20:45:00Z",
+   "value_real_usd": 994.2
+  },
+  {
+   "time": "2026-12-03T21:00:00Z",
+   "value_real_usd": 994.2
   }
  ],
  "curve": [
@@ -274,470 +294,81 @@
    "fees_a_cum": 2.3952,
    "fees_b_cum": 0.1976,
    "api_cum": 0.0584
-  },
-  {
-   "date": "2026-12-03",
-   "before": 994.2,
-   "after_a": 991.74,
-   "after_b": 993.93,
-   "rules_a": 960.97,
-   "rules_b": 993.81,
-   "spy_a": 996.38,
-   "spy_b": 997.88,
-   "fees_a_cum": 2.3952,
-   "fees_b_cum": 0.1976,
-   "api_cum": 0.0655
   }
  ],
  "metrics": {
   "after_a": {
-   "days": 10,
+   "days": 9,
    "total_return": -0.008260000000000045,
    "annual_return": null,
-   "volatility": 0.041297675775010895,
-   "sharpe": -5.040435559740421,
-   "sortino": -5.0383767375139135,
+   "volatility": 0.0435293484677433,
+   "sharpe": -5.313357050109861,
+   "sortino": -5.310915400184098,
    "max_drawdown": 0.008260000000000045,
    "best_day": 0.0,
    "worst_day": -0.00823000000000007,
    "up_days": 0.0,
-   "beta": 0.053880035640975155,
-   "correlation": 0.4920069076988228
+   "beta": 0.054125210791126775,
+   "correlation": 0.49726506025183775
   },
   "after_b": {
-   "days": 10,
-   "total_return": -0.00607000000000002,
+   "days": 9,
+   "total_return": -0.006059999999999954,
    "annual_return": null,
-   "volatility": 0.030303911414619036,
-   "sharpe": -5.04781699617273,
-   "sortino": -5.045010424454542,
-   "max_drawdown": 0.00607000000000002,
+   "volatility": 0.031947541346266504,
+   "sharpe": -5.311313353184474,
+   "sortino": -5.309101166777371,
+   "max_drawdown": 0.006059999999999954,
    "best_day": 0.0,
    "worst_day": -0.006039999999999934,
    "up_days": 0.0,
-   "beta": 0.03877593949853229,
-   "correlation": 0.4772729619488846
+   "beta": 0.03897935564462223,
+   "correlation": 0.4825940350891471
   },
   "before": {
-   "days": 10,
+   "days": 9,
    "total_return": -0.005799999999999916,
    "annual_return": null,
-   "volatility": 0.02911576892338541,
-   "sharpe": -5.019960159204453,
-   "sortino": -5.019960159204453,
+   "volatility": 0.030690715208348807,
+   "sharpe": -5.291502622129181,
+   "sortino": -5.291502622129181,
    "max_drawdown": 0.005799999999999916,
    "best_day": 0.0,
    "worst_day": -0.005799999999999916,
    "up_days": 0.0,
-   "beta": 0.03797071489200171,
-   "correlation": 0.49180104381518824
+   "beta": 0.03814291420400502,
+   "correlation": 0.4970240146920818
   },
   "rules_a": {
-   "days": 10,
-   "total_return": -0.03903000000000001,
+   "days": 9,
+   "total_return": -0.024450000000000083,
    "annual_return": null,
-   "volatility": 0.10642847606929863,
-   "sharpe": -9.359597418310557,
-   "sortino": -8.37943516947962,
-   "max_drawdown": 0.03903000000000001,
+   "volatility": 0.09226944110943373,
+   "sharpe": -7.460074588261934,
+   "sortino": -7.081641246210917,
+   "max_drawdown": 0.024450000000000083,
    "best_day": 0.0,
    "worst_day": -0.016490000000000005,
    "up_days": 0.0,
-   "beta": 0.11188493156915322,
-   "correlation": 0.39644477028793473
+   "beta": 0.10890734903471486,
+   "correlation": 0.4720302247393964
   },
   "spy": {
-   "days": 10,
-   "total_return": -0.0036199999999999566,
+   "days": 9,
+   "total_return": -0.0022600000000000398,
    "annual_return": null,
-   "volatility": 0.3771107704642928,
-   "sharpe": -0.07304724207241121,
-   "sortino": -0.11023040447602768,
+   "volatility": 0.39991759426245355,
+   "sharpe": 0.018900361595457795,
+   "sortino": 0.028704724399455605,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
-   "up_days": 0.4,
+   "up_days": 0.4444444444444444,
    "beta": null,
    "correlation": null
   }
  },
- "today": {
-  "date": "2026-12-03",
-  "status": "ai passed",
-  "notes": [
-   "scanned late, at 10:49 New York time"
-  ],
-  "candidates": [
-   {
-    "symbol": "BIIB",
-    "rank": 3,
-    "rv": 36.422,
-    "open": 276.99,
-    "high": 294.89,
-    "low": 276.99,
-    "close": 294.89,
-    "volume": 27577.0,
-    "atr": 7.7307,
-    "state": "missed",
-    "detail": "went above 294.89 before this run started",
-    "priority": 0,
-    "ai_trade": null,
-    "ai_score": null,
-    "ai_reason": ""
-   },
-   {
-    "symbol": "LSCC",
-    "rank": 5,
-    "rv": 25.46,
-    "open": 138.25,
-    "high": 145.81,
-    "low": 138.25,
-    "close": 143.66,
-    "volume": 40458.0,
-    "atr": 9.4707,
-    "state": "missed",
-    "detail": "went above 145.81 before this run started",
-    "priority": 0,
-    "ai_trade": null,
-    "ai_score": null,
-    "ai_reason": ""
-   },
-   {
-    "symbol": "QBTS",
-    "rank": 8,
-    "rv": 18.675,
-    "open": 9.935,
-    "high": 10.425,
-    "low": 9.93,
-    "close": 10.345,
-    "volume": 309515.0,
-    "atr": 0.8699,
-    "state": "missed",
-    "detail": "went above 10.43 before this run started",
-    "priority": 0,
-    "ai_trade": null,
-    "ai_score": null,
-    "ai_reason": ""
-   },
-   {
-    "symbol": "RMBS",
-    "rank": 11,
-    "rv": 15.057,
-    "open": 85.77,
-    "high": 90.12,
-    "low": 85.77,
-    "close": 87.59,
-    "volume": 7864.0,
-    "atr": 6.0339,
-    "state": "ai pass",
-    "detail": "Claude: Large +9.5% gap with heavy volume but no headline at all to explain it, in a market that opened down, and the first bar already pulled back well off its high, raising fade risk.",
-    "priority": 0,
-    "ai_trade": false,
-    "ai_score": 3,
-    "ai_reason": "Large +9.5% gap with heavy volume but no headline at all to explain it, in a market that opened down, and the first bar already pulled back well off its high, raising fade risk."
-   },
-   {
-    "symbol": "BOTZ",
-    "rank": 12,
-    "rv": 13.24,
-    "open": 31.085,
-    "high": 31.17,
-    "low": 31.08,
-    "close": 31.12,
-    "volume": 48085.0,
-    "atr": 0.9982,
-    "state": "missed",
-    "detail": "went above 31.17 before this run started",
-    "priority": 0,
-    "ai_trade": null,
-    "ai_score": null,
-    "ai_reason": ""
-   },
-   {
-    "symbol": "PNC",
-    "rank": 13,
-    "rv": 11.846,
-    "open": 213.66,
-    "high": 214.03,
-    "low": 213.04,
-    "close": 214.01,
-    "volume": 8985.0,
-    "atr": 5.4228,
-    "state": "missed",
-    "detail": "went above 214.03 before this run started",
-    "priority": 0,
-    "ai_trade": null,
-    "ai_score": null,
-    "ai_reason": ""
-   },
-   {
-    "symbol": "UPBD",
-    "rank": 17,
-    "rv": 10.604,
-    "open": 29.05,
-    "high": 29.34,
-    "low": 29.05,
-    "close": 29.32,
-    "volume": 14263.0,
-    "atr": 1.2582,
-    "state": "missed",
-    "detail": "went above 29.34 before this run started",
-    "priority": 0,
-    "ai_trade": null,
-    "ai_score": null,
-    "ai_reason": ""
-   },
-   {
-    "symbol": "CRM",
-    "rank": 19,
-    "rv": 10.486,
-    "open": 170.38,
-    "high": 172.415,
-    "low": 167.9,
-    "close": 170.745,
-    "volume": 87971.0,
-    "atr": 8.1744,
-    "state": "missed",
-    "detail": "went above 172.41 before this run started",
-    "priority": 0,
-    "ai_trade": null,
-    "ai_score": null,
-    "ai_reason": ""
-   },
-   {
-    "symbol": "G",
-    "rank": 20,
-    "rv": 10.214,
-    "open": 44.63,
-    "high": 44.82,
-    "low": 44.63,
-    "close": 44.64,
-    "volume": 9797.0,
-    "atr": 1.2761,
-    "state": "missed",
-    "detail": "went above 44.82 before this run started",
-    "priority": 0,
-    "ai_trade": null,
-    "ai_score": null,
-    "ai_reason": ""
-   }
-  ],
-  "entries": [],
-  "leftovers": [],
-  "close_orders": [],
-  "scanned_at": "2026-12-03T15:49:48Z",
-  "universe": 12456,
-  "eligible": 1565,
-  "traded_first_bar": 1327,
-  "in_play": 20,
-  "equity_open": 99419.69,
-  "slot_usd": 19883.938000000002,
-  "ai": {
-   "status": "ok",
-   "model": "claude-opus-5-5",
-   "cost_usd": 0.007088,
-   "summary": "No approvals today: the only candidate, RMBS, has no identifiable catalyst behind its big gap and the market opened weak.",
-   "detail": "",
-   "at": "2026-12-03T15:49:53Z",
-   "rated": 1,
-   "approved": 0
-  },
-  "closed_at": "2026-12-03T19:55:01Z",
-  "equity_close": 99419.69,
-  "bench_close": 737.82,
-  "rules_only": {
-   "trades": [
-    {
-     "symbol": "BIIB",
-     "entry": 294.9,
-     "exit": 294.13,
-     "reason": "stop-loss",
-     "ret": -0.0026110545947778396
-    },
-    {
-     "symbol": "BOTZ",
-     "entry": 31.18,
-     "exit": 31.37,
-     "reason": "sold before the close",
-     "ret": 0.00609364977549709
-    },
-    {
-     "symbol": "PNC",
-     "entry": 214.23,
-     "exit": 213.67,
-     "reason": "stop-loss",
-     "ret": -0.0026140129767072695
-    },
-    {
-     "symbol": "CRM",
-     "entry": 172.42,
-     "exit": 171.6,
-     "reason": "stop-loss",
-     "ret": -0.004755828790163563
-    },
-    {
-     "symbol": "G",
-     "entry": 44.86,
-     "exit": 44.42,
-     "reason": "stop-loss",
-     "ret": -0.00980829246544801
-    }
-   ],
-   "ret": -0.0027391078103199185
-  }
- },
- "headlines": [
-  {
-   "time": "2026-12-03T19:01:56Z",
-   "headline": "Rambus Shares Rise Amid Industry-Wide Cybersecurity and Post-Quantum Cryptography Concerns",
-   "summary": "Rambus Inc. stock saw significant gains on December 3, 2026, as analysts identified the company as a potential beneficiary of increased industry focus on migrating to post-quantum cryptographic standards.",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/marketwatch/20261203181/cybersecurity-stocks-jump-and-bitcoin-slumps-after-big-tech-warns-of-encryption-dangers",
-   "symbols": [
-    "RMBS"
-   ]
-  },
-  {
-   "time": "2026-12-03T19:01:48Z",
-   "headline": "Salesforce and OpenAI Announce ChatGPTforce Partnership",
-   "summary": "Salesforce and OpenAI have introduced \"ChatGPTforce,\" a new integration that brings Salesforce's AI CRM capabilities directly into the ChatGPT platform.",
-   "source": "fiscal.ai",
-   "url": "https://directorsclub.news/2026/12/03/salesforce-and-openai-introduce-chatgptforce-bringing-the-power-of-the-1-ai-crm-into-chatgpt/",
-   "symbols": [
-    "CRM"
-   ]
-  },
-  {
-   "time": "2026-12-03T16:31:33Z",
-   "headline": "Fitch Ratings: Generali on track to outperform 2025-2027 targets",
-   "summary": "Fitch Ratings reports that Generali is positioned to exceed its financial targets for the 2025-2027 period.",
-   "source": "fiscal.ai",
-   "url": "https://www.finanznachrichten.de/nachrichten-aktien/generali-spa.htm",
-   "symbols": [
-    "G"
-   ]
-  },
-  {
-   "time": "2026-12-03T12:32:10Z",
-   "headline": "Biogen Announces Topline Phase 3 Results from the Litifilimab Program",
-   "summary": "Biogen reported positive topline results from its Phase 3 clinical program evaluating litifilimab in patients with cutaneous lupus erythematosus (CLE) and systemic lupus erythematosus (SLE).",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/12/03/3414567/0/en/biogen-announces-topline-phase-3-results-from-the-litifilimab-program-in-both-cutaneous-lupus-erythematosus-and-systemic-lupus-erythematosus.html",
-   "symbols": [
-    "BIIB"
-   ]
-  },
-  {
-   "time": "2026-12-03T11:32:18Z",
-   "headline": "Analysts Adjust Price Targets for Salesforce Following Q3 Earnings",
-   "summary": "Following the release of Salesforce's fiscal third-quarter results and fourth-quarter outlook, several financial institutions, including Bernstein, Baird, and Mizuho Securities, adjusted their price targets for the company's stock.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/bernstein-adjusts-price-target-on-salesforce-to-174-from-195-ce7851ddda8ff42d",
-   "symbols": [
-    "CRM"
-   ]
-  },
-  {
-   "time": "2026-12-02T21:31:41Z",
-   "headline": "Salesforce Reports Fiscal Q3 2027 Financial Results",
-   "summary": "Salesforce exceeded analyst expectations for its third quarter of fiscal 2027, reporting adjusted earnings of $4.14 per share and revenue of $11.63 billion.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/salesforce-lifts-guidance-logs-higher-3q-revenue-as-ai-product-adoption-accelerates-ce7851dcd18cf12c",
-   "symbols": [
-    "CRM"
-   ]
-  },
-  {
-   "time": "2026-12-02T14:31:25Z",
-   "headline": "PNC Bank Enhances Digital Investing Capabilities for Wealth Management Clients",
-   "summary": "PNC Bank has introduced new digital features for its Wealth Management clients, including the ability to open retirement accounts online and access professionally managed digital portfolios.",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/pnc-wealth-management-adds-retirement-accounts-rewards-program-to-digital-investing-capabilities-302954909.html",
-   "symbols": [
-    "PNC"
-   ]
-  },
-  {
-   "time": "2026-12-02T12:32:59Z",
-   "headline": "Susquehanna Upgrades Genpact to Positive",
-   "summary": "Susquehanna has upgraded Genpact Limited from Neutral to Positive, setting a price target of $54.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/susquehanna-upgrades-genpact-to-positive-from-neutral-54-price-target-ce7851dcdd8ffe26",
-   "symbols": [
-    "G"
-   ]
-  },
-  {
-   "time": "2026-12-02T12:32:44Z",
-   "headline": "D-Wave Quantum Inc. Enters Partnership with Sarborg",
-   "summary": "D-Wave Quantum Inc. has entered into an agreement to integrate its quantum computing technology into Sarborg's agentic discovery engine.",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/hans/news/post/1006423553/cdt-equity-highlights-sarborg-s-d-wave-quantum-computing-program",
-   "symbols": [
-    "QBTS"
-   ]
-  },
-  {
-   "time": "2026-12-01T21:01:57Z",
-   "headline": "Generali Sustainability Officer Discusses Climate Goals at COP31",
-   "summary": "Lucia Silvia, Group Chief Sustainability Officer at Generali, emphasized the urgency of climate action during the COP31 conference in Antalya.",
-   "source": "fiscal.ai",
-   "url": "https://www.milanofinanza.it/news/cop31-il-ministro-fratin-all-evento-di-class-editori-non-un-completo-fallimento-ma-serve-leadership-202612011914357515",
-   "symbols": [
-    "G"
-   ]
-  },
-  {
-   "time": "2026-12-01T16:01:43Z",
-   "headline": "Salesforce Launches Missionforce Foundry Platform for Government AI",
-   "summary": "Salesforce has introduced Missionforce Foundry, an AI platform designed for government and regulated organizations to develop and customize AI models within secure, air-gapped environments.",
-   "source": "fiscal.ai",
-   "url": "https://finviz.com/news/428549/salesforce-launches-missionforce-foundry-for-government-ai-development-and-expands-nvidia-collaboration",
-   "symbols": [
-    "CRM"
-   ]
-  },
-  {
-   "time": "2026-12-01T14:32:30Z",
-   "headline": "BofA Securities Adjusts Biogen Price Target to $265 From $257",
-   "summary": "BofA Securities has updated its price target for Biogen Inc., raising it from $257 to $265.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-biogen-price-target-to-265-from-257-ce7851dfdf8cff22",
-   "symbols": [
-    "BIIB"
-   ]
-  },
-  {
-   "time": "2026-12-01T13:02:02Z",
-   "headline": "PNC Releases 2026 Christmas Price Index",
-   "summary": "PNC Financial Services Group released its 43rd annual Christmas Price Index, reporting a 2.7% increase in the cost of the gifts from the 'Twelve Days of Christmas' carol.",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/pr-newswire/20261201ne08456/pncs-2026-christmas-price-index-holiday-inflation-cools-but-the-band-gets-a-raise",
-   "symbols": [
-    "PNC"
-   ]
-  },
-  {
-   "time": "2026-12-01T11:32:34Z",
-   "headline": "Jefferies Raises Price Target on The PNC Financial Services Group, Inc.",
-   "summary": "Jefferies has increased its price target for The PNC Financial Services Group, Inc. from $265 to $270.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/jefferies-lifts-price-target-on-pnc-financial-services-group-to-270-from-265-ce7851dfdd89f226",
-   "symbols": [
-    "PNC"
-   ]
-  },
-  {
-   "time": "2026-12-01T11:32:05Z",
-   "headline": "Truist Securities Adjusts Price Target on Salesforce to $275 From $300",
-   "summary": "Truist Securities has lowered its price target for Salesforce, Inc. from $300 to $275 while maintaining a Buy rating.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/truist-securities-adjusts-price-target-on-salesforce-to-275-from-300-keeps-buy-rating-ce7851dfda8ff32c",
-   "symbols": [
-    "CRM"
-   ]
-  }
- ],
+ "today": null,
  "days": [
   {
    "date": "2026-12-03",
