@@ -1,15 +1,15 @@
 {
- "refreshed_at": "2026-12-04T20:50:13Z",
- "market_open": true,
+ "refreshed_at": "2026-12-04T21:16:08Z",
+ "market_open": false,
  "next_open": "2026-12-07T09:30:00-05:00",
- "next_close": "2026-12-04T16:00:00-05:00",
+ "next_close": "2026-12-07T16:00:00-05:00",
  "errors": [],
  "account": {
-  "value_real_usd": 989.68,
-  "today_real_usd": 5.09,
-  "today_pct": 0.0051736596915792354,
-  "cash_weight": 0.8017003811199062,
-  "open_pl_real_usd": 0.96
+  "value_real_usd": 989.36,
+  "today_real_usd": 4.77,
+  "today_pct": 0.004844738959528083,
+  "cash_weight": 0.8019628056179601,
+  "open_pl_real_usd": 0.65
  },
  "positions": [
   {
@@ -18,13 +18,13 @@
    "stop": 116.0,
    "qty": 79.0,
    "avg_entry_price": 124.32,
-   "price": 127.65,
-   "weight": 0.10283201407211962,
-   "value_real_usd": 101.77,
-   "pl_real_usd": 2.65,
-   "pl_pct": 0.02679,
-   "today_real_usd": 3.79,
-   "today_pct": 0.03865
+   "price": 127.74,
+   "weight": 0.10293820031711394,
+   "value_real_usd": 101.84,
+   "pl_real_usd": 2.73,
+   "pl_pct": 0.02751,
+   "today_real_usd": 3.86,
+   "today_pct": 0.03938
   },
   {
    "symbol": "GKOS",
@@ -32,13 +32,13 @@
    "stop": 249.0,
    "qty": 35.0,
    "avg_entry_price": 272.27,
-   "price": 267.49,
-   "weight": 0.0954676048079742,
-   "value_real_usd": 94.48,
-   "pl_real_usd": -1.69,
-   "pl_pct": -0.01756,
-   "today_real_usd": 1.31,
-   "today_pct": 0.01403
+   "price": 266.37,
+   "weight": 0.09509899406492595,
+   "value_real_usd": 94.09,
+   "pl_real_usd": -2.08,
+   "pl_pct": -0.02167,
+   "today_real_usd": 0.91,
+   "today_pct": 0.00978
   }
  ],
  "trades": [
@@ -300,6 +300,10 @@
   {
    "time": "2026-12-04T20:45:00Z",
    "value_real_usd": 989.09
+  },
+  {
+   "time": "2026-12-04T21:00:00Z",
+   "value_real_usd": 989.34
   }
  ],
  "daily": [
@@ -414,56 +418,48 @@
    "spy_after_costs": 984.03,
    "fees_cum": 12.8346,
    "api_cum": 2.9118
-  },
-  {
-   "date": "2026-12-04",
-   "ai_before_costs": 989.68,
-   "ai_after_costs": 973.3,
-   "spy_after_costs": 970.21,
-   "fees_cum": 12.8346,
-   "api_cum": 3.5431
   }
  ],
  "daily_metrics": {
   "ai_after_costs": {
-   "days": 15,
-   "total_return": -0.026700000000000057,
+   "days": 14,
+   "total_return": -0.031159999999999966,
    "annual_return": null,
-   "volatility": 0.09772313651473047,
-   "sharpe": -5.034290214827311,
-   "sortino": -5.315959298891191,
+   "volatility": 0.09714334937506316,
+   "sharpe": -6.248032427834335,
+   "sortino": -6.3360812548975876,
    "max_drawdown": 0.031159999999999966,
    "best_day": 0.007229794042001636,
    "worst_day": -0.013736430962767665,
-   "up_days": 0.4666666666666667,
-   "beta": 0.028144205291471238,
-   "correlation": 0.08634706032867213
+   "up_days": 0.42857142857142855,
+   "beta": 0.04633763488397182,
+   "correlation": 0.14602496119826683
   },
   "ai_before_costs": {
-   "days": 15,
-   "total_return": -0.010319999999999996,
+   "days": 14,
+   "total_return": -0.015409999999999924,
    "annual_return": null,
-   "volatility": 0.07871967450001184,
-   "sharpe": -2.71232470214946,
-   "sortino": -3.153896128623529,
+   "volatility": 0.07721926324969024,
+   "sharpe": -4.128554603759009,
+   "sortino": -4.549508617925216,
    "max_drawdown": 0.02056184469689426,
    "best_day": 0.007153448483148361,
    "worst_day": -0.011827785846447725,
-   "up_days": 0.5333333333333333,
-   "beta": 0.02973191020799174,
-   "correlation": 0.11323885963581921
+   "up_days": 0.5,
+   "beta": 0.04652156225613684,
+   "correlation": 0.18443143542769294
   },
   "spy_after_costs": {
-   "days": 15,
-   "total_return": -0.029789999999999983,
+   "days": 14,
+   "total_return": -0.01597000000000004,
    "annual_return": null,
-   "volatility": 0.2998167998263415,
-   "sharpe": -1.6947360113755083,
-   "sortino": -2.497575920701036,
+   "volatility": 0.3061302947093225,
+   "sharpe": -0.9427112270705434,
+   "sortino": -1.4303383143969197,
    "max_drawdown": 0.08575126954097378,
    "best_day": 0.04718029144612168,
    "worst_day": -0.03647658824270161,
-   "up_days": 0.4,
+   "up_days": 0.42857142857142855,
    "beta": null,
    "correlation": null
   }
