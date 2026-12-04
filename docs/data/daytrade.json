@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-04T19:55:00Z",
+ "refreshed_at": "2026-12-04T20:50:11Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -28,37 +28,44 @@
  "api_cost_usd": 0.098,
  "market_open": true,
  "account": {
-  "value_real_usd": 976.98,
-  "today_real_usd": -17.22,
-  "today_pct": -0.01731679107025985,
-  "cash_weight": 0.8125471478143987
+  "value_real_usd": 981.11,
+  "today_real_usd": -13.09,
+  "today_pct": -0.01316550071721212,
+  "cash_weight": 1.0
  },
- "positions": [
-  {
-   "symbol": "GWRE",
-   "qty": 134.0,
-   "entry": 148.445223,
-   "price": 136.67,
-   "stop": 147.66,
-   "value_real_usd": 183.14,
-   "pl_real_usd": -15.78,
-   "pl_pct": -0.07932
-  }
- ],
+ "positions": [],
  "stats": {
-  "trades": 2,
+  "trades": 3,
   "wins": 0,
   "win_rate": 0.0,
   "avg_win_pct": null,
-  "avg_loss_pct": -0.01807438175216125,
+  "avg_loss_pct": -0.03157468677761225,
   "profit_factor": 0.0,
-  "avg_r": -2.044265909090898,
-  "pl_real_usd": -7.24,
-  "fees_a_usd": 4.7918,
-  "fees_b_usd": 0.3959,
+  "avg_r": -5.0540344249842155,
+  "pl_real_usd": -18.89,
+  "fees_a_usd": 7.178,
+  "fees_b_usd": 0.589,
   "stopped": 2
  },
  "trades": [
+  {
+   "symbol": "GWRE",
+   "date": "2026-12-04",
+   "entry_time": "2026-12-04T14:41:06Z",
+   "entry_price": 148.445223,
+   "exit_time": "2026-12-04T20:50:08Z",
+   "exit_price": 139.75,
+   "qty": 134.0,
+   "stop": 147.66,
+   "amount_real_usd": 198.92,
+   "pl_real_usd": -11.65,
+   "pl_pct": -0.058575296828514256,
+   "r": -11.07357145677085,
+   "fee_a_usd": 2.3862,
+   "fee_b_usd": 0.1931,
+   "reason": "sold before the close",
+   "ai_reason": "Q1 beat on revenue and EPS, and the stock is reversing hard from a -6.2% gap to close at its high, despite RBC cutting its target."
+  },
   {
    "symbol": "S",
    "date": "2026-12-04",
@@ -184,6 +191,22 @@
   {
    "time": "2026-12-04T19:45:00Z",
    "value_real_usd": 975.9
+  },
+  {
+   "time": "2026-12-04T20:00:00Z",
+   "value_real_usd": 977.07
+  },
+  {
+   "time": "2026-12-04T20:15:00Z",
+   "value_real_usd": 977.22
+  },
+  {
+   "time": "2026-12-04T20:30:00Z",
+   "value_real_usd": 978.71
+  },
+  {
+   "time": "2026-12-04T20:45:00Z",
+   "value_real_usd": 980.95
   }
  ],
  "curve": [
@@ -319,82 +342,82 @@
   },
   {
    "date": "2026-12-04",
-   "before": 976.98,
-   "after_a": 970.89,
-   "after_b": 976.39,
-   "rules_a": null,
-   "rules_b": null,
-   "spy_a": 984.69,
-   "spy_b": 986.19,
-   "fees_a_cum": 5.9906,
-   "fees_b_cum": 0.4953,
+   "before": 981.11,
+   "after_a": 973.83,
+   "after_b": 980.42,
+   "rules_a": 945.13,
+   "rules_b": 988.74,
+   "spy_a": 984.1,
+   "spy_b": 985.6,
+   "fees_a_cum": 7.1779,
+   "fees_b_cum": 0.589,
    "api_cum": 0.098
   }
  ],
  "metrics": {
   "after_a": {
    "days": 11,
-   "total_return": -0.02910999999999997,
+   "total_return": -0.026169999999999916,
    "annual_return": null,
-   "volatility": 0.1043100223709976,
-   "sharpe": -6.4314781217004855,
-   "sortino": -6.208171477616268,
-   "max_drawdown": 0.02910999999999997,
+   "volatility": 0.09131548936494448,
+   "sharpe": -6.602975426820124,
+   "sortino": -6.3475362727829046,
+   "max_drawdown": 0.026169999999999916,
    "best_day": 0.0,
-   "worst_day": -0.021023655393550778,
+   "worst_day": -0.018059168733740694,
    "up_days": 0.0,
-   "beta": 0.10001520188476457,
-   "correlation": 0.3485956384550432
+   "beta": 0.09453146214973181,
+   "correlation": 0.37690387988589713
   },
   "after_b": {
    "days": 11,
-   "total_return": -0.02361000000000002,
+   "total_return": -0.019580000000000042,
    "annual_return": null,
-   "volatility": 0.08647827771814598,
-   "sharpe": -6.282985829909935,
-   "sortino": -6.0861152505407015,
-   "max_drawdown": 0.02361000000000002,
+   "volatility": 0.06847986428759104,
+   "sharpe": -6.577909213440055,
+   "sortino": -6.32727402158423,
+   "max_drawdown": 0.019580000000000042,
    "best_day": 0.0,
-   "worst_day": -0.017647118006298146,
+   "worst_day": -0.013592506514543246,
    "up_days": 0.0,
-   "beta": 0.07905046085617934,
-   "correlation": 0.32890820240066415
+   "beta": 0.07036435166567812,
+   "correlation": 0.37025540181030026
   },
   "before": {
    "days": 11,
-   "total_return": -0.02301999999999993,
+   "total_return": -0.018889999999999962,
    "annual_return": null,
-   "volatility": 0.08475297374832211,
-   "sharpe": -6.249558757430109,
-   "sortino": -6.058462596017253,
-   "max_drawdown": 0.02301999999999993,
+   "volatility": 0.06627318518248272,
+   "sharpe": -6.5562289920282595,
+   "sortino": -6.309719127120203,
+   "max_drawdown": 0.018889999999999962,
    "best_day": 0.0,
-   "worst_day": -0.017320458660229354,
+   "worst_day": -0.013166364916515794,
    "up_days": 0.0,
-   "beta": 0.07638493989304199,
-   "correlation": 0.3276685561944813
+   "beta": 0.06770037154497187,
+   "correlation": 0.37192201998404933
   },
   "rules_a": {
-   "days": 10,
-   "total_return": -0.03903000000000001,
+   "days": 11,
+   "total_return": -0.054869999999999974,
    "annual_return": null,
-   "volatility": 0.10642847606929863,
-   "sharpe": -9.359597418310557,
-   "sortino": -8.37943516947962,
-   "max_drawdown": 0.03903000000000001,
+   "volatility": 0.11743648877757115,
+   "sharpe": -10.926664178421667,
+   "sortino": -9.291741743573377,
+   "max_drawdown": 0.054869999999999974,
    "best_day": 0.0,
    "worst_day": -0.016490000000000005,
    "up_days": 0.0,
-   "beta": 0.10801427598161051,
-   "correlation": 0.3826696924342068
+   "beta": 0.13496356852034636,
+   "correlation": 0.4184197528363213
   },
   "spy": {
    "days": 11,
-   "total_return": -0.015309999999999935,
+   "total_return": -0.015900000000000025,
    "annual_return": null,
-   "volatility": 0.36356491973663474,
-   "sharpe": -0.806788483791713,
-   "sortino": -1.1884391981169211,
+   "volatility": 0.36408156028320343,
+   "sharpe": -0.8428358700366433,
+   "sortino": -1.2395037631033328,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
@@ -603,7 +626,15 @@
     "volume": 4010.0
    }
   ],
-  "close_orders": [],
+  "close_orders": [
+   {
+    "symbol": "GWRE",
+    "status": "filled",
+    "order_id": "5cf11bc9-48c6-49ee-8832-1c1727091e96",
+    "fill_price": 139.75,
+    "qty": 134.0
+   }
+  ],
   "date": "2026-12-04",
   "eligible": 1580,
   "entries": [
@@ -634,9 +665,52 @@
   "notes": [],
   "scanned_at": "2026-12-04T14:35:25Z",
   "slot_usd": 19883.938000000002,
-  "status": "holding",
+  "status": "closed",
   "traded_first_bar": 1354,
-  "universe": 12475
+  "universe": 12475,
+  "closed_at": "2026-12-04T20:50:10Z",
+  "equity_close": 98110.78,
+  "bench_close": 728.82,
+  "rules_only": {
+   "trades": [
+    {
+     "symbol": "DOCU",
+     "entry": 91.96,
+     "exit": 91.61,
+     "reason": "stop-loss",
+     "ret": -0.003806002609830328
+    },
+    {
+     "symbol": "GWRE",
+     "entry": 148.21,
+     "exit": 147.5,
+     "reason": "stop-loss",
+     "ret": -0.004790499966264128
+    },
+    {
+     "symbol": "S",
+     "entry": 31.76,
+     "exit": 31.61,
+     "reason": "stop-loss",
+     "ret": -0.004722921914357747
+    },
+    {
+     "symbol": "Z",
+     "entry": 30.33,
+     "exit": 30.2,
+     "reason": "stop-loss",
+     "ret": -0.004286185295087286
+    },
+    {
+     "symbol": "VRSK",
+     "entry": 203.97,
+     "exit": 203.36,
+     "reason": "stop-loss",
+     "ret": -0.0029906358778251096
+    }
+   ],
+   "ret": -0.00411924913267292
+  }
  },
  "headlines": [
   {
@@ -833,7 +907,7 @@
  "days": [
   {
    "date": "2026-12-04",
-   "status": "holding",
+   "status": "closed",
    "in_play": 20,
    "eligible": 1580,
    "notes": [],
@@ -845,7 +919,7 @@
    "ai_summary": "In a slightly weak market, approve the three fresh earnings stories (S, DOCU, GWRE) and skip the offering, no-news and fading names.",
    "ai_detail": "",
    "ai_cost_usd": 0.032492,
-   "rules_only_ret": null,
+   "rules_only_ret": -0.00411924913267292,
    "picks": [
     {
      "symbol": "INGM",

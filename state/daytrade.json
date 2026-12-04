@@ -781,6 +781,7 @@
     "status": "ok",
     "summary": "In a slightly weak market, approve the three fresh earnings stories (S, DOCU, GWRE) and skip the offering, no-news and fading names."
    },
+   "bench_close": 728.82,
    "candidates": [
     {
      "ai_reason": "A secondary offering of 12.9M shares dominates the heavy volume, a dilution-type overhang.",
@@ -970,7 +971,16 @@
      "volume": 4010.0
     }
    ],
-   "close_orders": [],
+   "close_orders": [
+    {
+     "fill_price": 139.75,
+     "order_id": "5cf11bc9-48c6-49ee-8832-1c1727091e96",
+     "qty": 134.0,
+     "status": "filled",
+     "symbol": "GWRE"
+    }
+   ],
+   "closed_at": "2026-12-04T20:50:10Z",
    "date": "2026-12-04",
    "eligible": 1580,
    "entries": [
@@ -995,13 +1005,54 @@
      "time": "2026-12-04T14:41:00Z"
     }
    ],
+   "equity_close": 98110.78,
    "equity_open": 99419.69,
    "in_play": 20,
    "leftovers": [],
    "notes": [],
+   "rules_only": {
+    "ret": -0.00411924913267292,
+    "trades": [
+     {
+      "entry": 91.96,
+      "exit": 91.61,
+      "reason": "stop-loss",
+      "ret": -0.003806002609830328,
+      "symbol": "DOCU"
+     },
+     {
+      "entry": 148.21,
+      "exit": 147.5,
+      "reason": "stop-loss",
+      "ret": -0.004790499966264128,
+      "symbol": "GWRE"
+     },
+     {
+      "entry": 31.76,
+      "exit": 31.61,
+      "reason": "stop-loss",
+      "ret": -0.004722921914357747,
+      "symbol": "S"
+     },
+     {
+      "entry": 30.33,
+      "exit": 30.2,
+      "reason": "stop-loss",
+      "ret": -0.004286185295087286,
+      "symbol": "Z"
+     },
+     {
+      "entry": 203.97,
+      "exit": 203.36,
+      "reason": "stop-loss",
+      "ret": -0.0029906358778251096,
+      "symbol": "VRSK"
+     }
+    ]
+   },
    "scanned_at": "2026-12-04T14:35:25Z",
    "slot_usd": 19883.938000000002,
-   "status": "holding",
+   "status": "closed",
    "traded_first_bar": 1354,
    "universe": 12475
   }
