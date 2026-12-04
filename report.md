@@ -1,6 +1,6 @@
 # AI paper-trading test - results (version 3: stock picking)
 
-Last update: 2026-12-03 - status: running
+Last update: 2026-12-04 - status: running
 
 Simulated money only. No real money is used or at risk.
 
@@ -8,16 +8,16 @@ Results restated as if $1,000 had been invested.
 
 | | AI strategy | Buy and hold SPY |
 |---|---|---|
-| Return before costs | -1.48% | -1.49% |
+| Return before costs | -1.41% | -2.43% |
 | Trading fees (modelled) | $12.83 | $2.00 |
-| Claude API cost (measured) | $2.91 | $0.00 |
+| Claude API cost (measured) | $3.54 | $0.00 |
 | Other costs | $0.00 | $0.00 |
-| Gain after all costs | -$30.58 (-3.06%) | -$16.91 (-1.69%) |
-| Worst fall from a peak | -1.59% | -1.80% |
+| Gain after all costs | -$30.52 (-3.05%) | -$26.25 (-2.63%) |
+| Worst fall from a peak | -1.59% | -2.56% |
 
-**Verdict so far: the AI is BEHIND buy-and-hold by $13.67 after all costs.**
+**Verdict so far: the AI is BEHIND buy-and-hold by $4.27 after all costs.**
 
-Days since start: 20 - AI decisions made: 4 - API budget used: $2.91 of $60.00.
+Days since start: 21 - AI decisions made: 5 - API budget used: $3.54 of $60.00.
 
 Stop-losses that sold a position between runs: 3.
 
@@ -27,13 +27,13 @@ Simple rules on the same days, prices and fees (no AI cost):
 
 | Rule | Gain after fees |
 |---|---|
-| Buy and hold QQQ (Nasdaq-100) | -$6.83 (-0.68%) |
-| 60% SPY / 40% IEF | -$12.65 (-1.26%) |
-| Equal weight, 8 ETFs | -$17.50 (-1.75%) |
-| Trend rule (above 200-day average) | -$29.21 (-2.92%) |
+| Buy and hold QQQ (Nasdaq-100) | -$28.36 (-2.84%) |
+| 60% SPY / 40% IEF | -$15.00 (-1.50%) |
+| Equal weight, 8 ETFs | -$22.22 (-2.22%) |
+| Trend rule (above 200-day average) | -$36.71 (-3.67%) |
 
-Last decision (2026-12-03): GKOS 10%, HAE 10%.
+Last decision (2026-12-04): GKOS 10%, HAE 10%.
 
-Reason given: The market is in a correction, with QQQ below both averages and a jobs report, a possible Fed hike and CPI all within a week, so I stay about 80% in cash. I keep the two healthcare leaders that are acting well, HAE in its tight base and GKOS at a new high, and raise HAE's stop to just under its base. I will add new names only once the indexes recover their 50-day averages.
+Reason given: The market is in a correction, with QQQ below both averages and the jobs report, a Fed hike and CPI all within a week, so I stay about 80% in cash. I keep the two healthcare leaders that are acting well near their highs. I lift GKOS's stop slightly and add nothing new until the indexes recover their averages.
 
-Stop-losses in place: GKOS at 247.00, HAE at 116.00.
+Stop-losses in place: GKOS at 249.00, HAE at 116.00.
