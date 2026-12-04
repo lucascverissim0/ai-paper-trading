@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04 15:16 UTC",
+ "updated_at": "2026-12-04 22:13 UTC",
  "status": "running",
  "halt_reason": null,
  "start_date": "2026-11-13",
@@ -17,21 +17,21 @@
   "today": "2026-12-04",
   "days_elapsed": 21,
   "decisions": 5,
-  "gross_return": -0.014146802838100325,
-  "bench_return": -0.024251317281397955,
+  "gross_return": -0.010643582192219059,
+  "bench_return": -0.028600013339558417,
   "fees_real": 12.834577591800741,
   "bench_fees": 2.0,
   "api_cost": 3.543113299999999,
   "other_costs": 0.0,
-  "strat_net_usd": -30.524493729901064,
-  "bench_net_usd": -26.251317281397956,
-  "edge_usd": -4.273176448503108,
+  "strat_net_usd": -27.0212730840198,
+  "bench_net_usd": -30.600013339558416,
+  "edge_usd": 3.578740255538616,
   "strat_drawdown": 0.015850728669490666,
-  "bench_drawdown": 0.025598612685920008,
+  "bench_drawdown": 0.028600013339558417,
   "shadows": {
    "s_qqq": -28.36,
    "s_6040": -15.0,
-   "s_equal": -22.22,
+   "s_equal": -22.34,
    "s_trend": -36.71
   },
   "stop_fills": 3
@@ -46,40 +46,40 @@
  "metrics": {
   "ai_after_costs": {
    "days": 5,
-   "total_return": -0.03051999999999999,
+   "total_return": -0.027019999999999933,
    "annual_return": null,
-   "volatility": 0.08148750160405722,
-   "sharpe": -19.596480559669498,
-   "sortino": -12.873827025361406,
+   "volatility": 0.1030333999066128,
+   "sharpe": -13.730616562136337,
+   "sortino": -11.405298502935652,
    "max_drawdown": 0.03160000000000007,
-   "best_day": 0.0011152416356878803,
+   "best_day": 0.004729450640231336,
    "worst_day": -0.011957052220595399,
    "up_days": 0.2,
-   "beta": -0.24062212152878876,
-   "correlation": -0.36545276151789047
+   "beta": -0.40068714839409325,
+   "correlation": -0.5060704586185557
   },
   "ai_before_costs": {
    "days": 5,
-   "total_return": -0.014149999999999996,
+   "total_return": -0.010639999999999983,
    "annual_return": null,
-   "volatility": 0.06529998453395633,
-   "sharpe": -11.603658938619889,
-   "sortino": -10.155451094344567,
+   "volatility": 0.08341100809891194,
+   "sharpe": -6.929129331755076,
+   "sortino": -7.746280567615074,
    "max_drawdown": 0.01585000000000003,
-   "best_day": 0.001727378956460024,
+   "best_day": 0.005293908448915419,
    "worst_day": -0.00891736375412977,
    "up_days": 0.2,
-   "beta": -0.14537613018501855,
-   "correlation": -0.2755286248017862
+   "beta": -0.26883018845124323,
+   "correlation": -0.41940950710517966
   },
   "spy_after_costs": {
    "days": 5,
-   "total_return": -0.026249999999999996,
+   "total_return": -0.03060000000000007,
    "annual_return": null,
-   "volatility": 0.1237618233152902,
-   "sharpe": -11.095009561267418,
-   "sortino": -9.954543128822229,
-   "max_drawdown": 0.026249999999999996,
+   "volatility": 0.13013185012982875,
+   "sharpe": -12.271003075878028,
+   "sortino": -10.538908657412128,
+   "max_drawdown": 0.03060000000000007,
    "best_day": 0.003915690293370799,
    "worst_day": -0.01736472945891787,
    "up_days": 0.2,
@@ -97,8 +97,8 @@
    "best_day": 0.005192097485931635,
    "worst_day": -0.021678061157707096,
    "up_days": 0.2,
-   "beta": -0.20397917655047892,
-   "correlation": -0.1550434685981778
+   "beta": 0.07943192167091438,
+   "correlation": 0.06348331784599585
   },
   "s_6040": {
    "days": 5,
@@ -111,22 +111,22 @@
    "best_day": 0.002206745758594142,
    "worst_day": -0.009147442326980948,
    "up_days": 0.2,
-   "beta": 0.5004212452725394,
-   "correlation": 0.9651979841683861
+   "beta": 0.4422006300332859,
+   "correlation": 0.8968027458364692
   },
   "s_equal": {
    "days": 5,
-   "total_return": -0.022220000000000018,
+   "total_return": -0.022340000000000027,
    "annual_return": null,
-   "volatility": 0.15198867926780144,
-   "sharpe": -7.65111253333753,
-   "sortino": -7.930701095069364,
-   "max_drawdown": 0.02646000000000004,
-   "best_day": 0.006419869753682361,
-   "worst_day": -0.01762848003551931,
+   "volatility": 0.15445501238108608,
+   "sharpe": -7.566823306241911,
+   "sortino": -7.855665867673389,
+   "max_drawdown": 0.026840000000000086,
+   "best_day": 0.006370997574910664,
+   "worst_day": -0.018011927225759616,
    "up_days": 0.4,
-   "beta": 1.0288966263846182,
-   "correlation": 0.8378132048897121
+   "beta": 0.9519054608864214,
+   "correlation": 0.8020019348300952
   },
   "s_trend": {
    "days": 5,
@@ -139,8 +139,8 @@
    "best_day": 0.003911597887737095,
    "worst_day": -0.02364824120603015,
    "up_days": 0.2,
-   "beta": 1.2778710495414087,
-   "correlation": 0.989002638619661
+   "beta": 1.1615277945186724,
+   "correlation": 0.9452287683681752
   }
  },
  "scorecard": [
@@ -200,77 +200,77 @@
   "HAE": 0.1
  },
  "names": {
-  "VIA": "Via Transportation, Inc.",
   "ABCL": "AbCellera Biologics Inc. Common Shares",
-  "NTSK": "Netskope, Inc. Class A Common Stock",
-  "CDNA": "CareDx, Inc. Common Stock",
-  "OKTA": "Okta, Inc. Class A Common Stock",
-  "MRNA": "Moderna, Inc. Common Stock",
-  "FROG": "JFrog Ltd. Ordinary Shares",
-  "SPY": "State Street SPDR S&P 500 ETF Trust",
-  "XNCR": "Xencor, Inc. Common Stock",
-  "SN": "SharkNinja, Inc.",
-  "RSKD": "Riskified Ltd.",
-  "HTFL": "Heartflow, Inc. Common Stock",
-  "ANDG": "Andersen Group Inc.",
-  "SDGR": "Schrodinger, Inc. Common Stock",
-  "GMAB": "Genmab A/S ADS",
-  "KYMR": "Kymera Therapeutics, Inc. Common Stock",
-  "SLS": "SELLAS Life Sciences Group, Inc. Common Stock",
+  "ABSI": "Absci Corporation Common Stock",
   "ACHC": "Acadia Healthcare Company, Inc. Common Stock",
-  "CERT": "Certara, Inc. Common Stock",
-  "ULCC": "Frontier Group Holdings, Inc. Common Stock",
-  "MGNI": "Magnite, Inc. Common Stock",
-  "BB": "BlackBerry Limited",
+  "AMD": "Advanced Micro Devices, Inc. Common Stock",
   "AMLX": "Amylyx Pharmaceuticals, Inc. Common Stock",
   "AMPL": "Amplitude, Inc. Class A Common Stock",
-  "LIND": "Lindblad Expeditions Holdings Inc. Common Stock",
-  "XERS": "Xeris Biopharma Holdings, Inc. Common Stock",
-  "CRL": "Charles River Laboratories International, Inc.",
-  "AZTA": "Azenta, Inc.",
-  "BRZE": "Braze, Inc. Class A Common Stock",
-  "VSXY": "Victorias Secret & Co.",
-  "PRCH": "Porch Group, Inc. Common Stock",
-  "ZS": "Zscaler, Inc. Common Stock",
-  "ARHS": "Arhaus, Inc. Class A Common Stock",
-  "RPD": "Rapid7, Inc. Common Stock",
-  "CHPT": "ChargePoint Holdings, Inc.",
-  "PANW": "Palo Alto Networks, Inc. Common Stock",
-  "XMTR": "Xometry, Inc. Class A Common Stock",
-  "ABSI": "Absci Corporation Common Stock",
-  "SG": "Sweetgreen, Inc.",
-  "SLN": "Silence Therapeutics Plc American Depository Share",
-  "EFA": "iShares MSCI EAFE ETF",
+  "ANDG": "Andersen Group Inc.",
   "ANF": "Abercrombie & Fitch Co.",
-  "ATEX": "Anterix Inc. Common Stock",
-  "KOD": "Kodiak Sciences Inc Common Stock",
-  "CAKE": "Cheesecake Factory Incorporated (The) Common Stock",
-  "ECO": "Okeanis Eco Tankers Corp.",
-  "ETON": "Eton Pharmaceuticals, Inc. Common Stock",
-  "TBBB": "BBB Foods Inc.",
   "APPN": "Appian Corporation Class A Common Stock",
-  "CBRL": "Cracker Barrel Old Country Store, Inc Common Stock",
-  "QQQ": "Invesco QQQ Trust, Series 1",
-  "REPL": "Replimune Group, Inc. Common Stock",
-  "SYRE": "Spyre Therapeutics, Inc. Common Stock",
-  "AMD": "Advanced Micro Devices, Inc. Common Stock",
+  "ARHS": "Arhaus, Inc. Class A Common Stock",
+  "ATEX": "Anterix Inc. Common Stock",
+  "AZTA": "Azenta, Inc.",
+  "BB": "BlackBerry Limited",
   "BMBL": "Bumble Inc. Class A Common Stock",
-  "ZETA": "Zeta Global Holdings Corp.",
+  "BRZE": "Braze, Inc. Class A Common Stock",
   "BWET": "Breakwave Tanker Shipping ETF",
-  "QLYS": "Qualys, Inc. Common Stock",
-  "PLSE": "Pulse Biosciences, Inc Common Stock (DE)",
+  "CAKE": "Cheesecake Factory Incorporated (The) Common Stock",
+  "CBRL": "Cracker Barrel Old Country Store, Inc Common Stock",
+  "CDNA": "CareDx, Inc. Common Stock",
+  "CERT": "Certara, Inc. Common Stock",
+  "CHPT": "ChargePoint Holdings, Inc.",
+  "CRL": "Charles River Laboratories International, Inc.",
+  "ECO": "Okeanis Eco Tankers Corp.",
+  "EFA": "iShares MSCI EAFE ETF",
+  "ETON": "Eton Pharmaceuticals, Inc. Common Stock",
   "FIGS": "FIGS, Inc.",
-  "TENB": "Tenable Holdings, Inc. Common Stock",
-  "ORKA": "Oruka Therapeutics, Inc. Common Stock",
-  "IBTA": "Ibotta, Inc.",
-  "TGTX": "TG Therapeutics, Inc. Common Stock",
-  "KNSA": "Kiniksa Pharmaceuticals International, plc Class A Ordinary Shares",
-  "VAC": "MARRIOTT VACATIONS WORLDWIDE CORPORATION",
-  "HAE": "Haemonetics Corporation",
-  "SGRY": "Surgery Partners, Inc. Common Stock",
+  "FROG": "JFrog Ltd. Ordinary Shares",
   "GCT": "GigaCloud Technology Inc Class A Ordinary Shares",
   "GKOS": "Glaukos Corporation",
-  "HNGE": "Hinge Health, Inc."
+  "GMAB": "Genmab A/S ADS",
+  "HAE": "Haemonetics Corporation",
+  "HNGE": "Hinge Health, Inc.",
+  "HTFL": "Heartflow, Inc. Common Stock",
+  "IBTA": "Ibotta, Inc.",
+  "KNSA": "Kiniksa Pharmaceuticals International, plc Class A Ordinary Shares",
+  "KOD": "Kodiak Sciences Inc Common Stock",
+  "KYMR": "Kymera Therapeutics, Inc. Common Stock",
+  "LIND": "Lindblad Expeditions Holdings Inc. Common Stock",
+  "MGNI": "Magnite, Inc. Common Stock",
+  "MRNA": "Moderna, Inc. Common Stock",
+  "NTSK": "Netskope, Inc. Class A Common Stock",
+  "OKTA": "Okta, Inc. Class A Common Stock",
+  "ORKA": "Oruka Therapeutics, Inc. Common Stock",
+  "PANW": "Palo Alto Networks, Inc. Common Stock",
+  "PLSE": "Pulse Biosciences, Inc Common Stock (DE)",
+  "PRCH": "Porch Group, Inc. Common Stock",
+  "QLYS": "Qualys, Inc. Common Stock",
+  "QQQ": "Invesco QQQ Trust, Series 1",
+  "REPL": "Replimune Group, Inc. Common Stock",
+  "RPD": "Rapid7, Inc. Common Stock",
+  "RSKD": "Riskified Ltd.",
+  "SDGR": "Schrodinger, Inc. Common Stock",
+  "SG": "Sweetgreen, Inc.",
+  "SGRY": "Surgery Partners, Inc. Common Stock",
+  "SLN": "Silence Therapeutics Plc American Depository Share",
+  "SLS": "SELLAS Life Sciences Group, Inc. Common Stock",
+  "SN": "SharkNinja, Inc.",
+  "SPY": "State Street SPDR S&P 500 ETF Trust",
+  "SYRE": "Spyre Therapeutics, Inc. Common Stock",
+  "TBBB": "BBB Foods Inc.",
+  "TENB": "Tenable Holdings, Inc. Common Stock",
+  "TGTX": "TG Therapeutics, Inc. Common Stock",
+  "ULCC": "Frontier Group Holdings, Inc. Common Stock",
+  "VAC": "MARRIOTT VACATIONS WORLDWIDE CORPORATION",
+  "VIA": "Via Transportation, Inc.",
+  "VSXY": "Victorias Secret & Co.",
+  "XERS": "Xeris Biopharma Holdings, Inc. Common Stock",
+  "XMTR": "Xometry, Inc. Class A Common Stock",
+  "XNCR": "Xencor, Inc. Common Stock",
+  "ZETA": "Zeta Global Holdings Corp.",
+  "ZS": "Zscaler, Inc. Common Stock"
  },
  "stops": {
   "GKOS": 249.0,
@@ -278,12 +278,12 @@
  },
  "candidates": [
   {
-   "symbol": "BWET",
-   "rs": 100,
-   "price": 829.0,
    "from_high": -0.1814,
-   "r3m": 0.6699905320199029,
+   "price": 829.0,
    "r12m": 35.71406870712448,
+   "r3m": 0.6699905320199029,
+   "rs": 100,
+   "symbol": "BWET",
    "name": "Breakwave Tanker Shipping ETF",
    "held": false,
    "card": {
@@ -310,12 +310,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "MRNA",
-   "rs": 100,
-   "price": 245.96,
    "from_high": -0.0857,
-   "r3m": 0.6521797541479142,
+   "price": 245.96,
    "r12m": 9.222776392352452,
+   "r3m": 0.6521797541479142,
+   "rs": 100,
+   "symbol": "MRNA",
    "name": "Moderna, Inc. Common Stock",
    "held": false,
    "card": {
@@ -347,12 +347,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "SLS",
-   "rs": 100,
-   "price": 17.66,
    "from_high": -0.0778,
-   "r3m": 0.28905109489051095,
+   "price": 17.66,
    "r12m": 11.705035971223023,
+   "r3m": 0.28905109489051095,
+   "rs": 100,
+   "symbol": "SLS",
    "name": "SELLAS Life Sciences Group, Inc. Common Stock",
    "held": false,
    "card": {
@@ -383,12 +383,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "KOD",
-   "rs": 100,
-   "price": 121.11,
    "from_high": 0.0,
-   "r3m": 2.330858085808581,
+   "price": 121.11,
    "r12m": 4.505,
+   "r3m": 2.330858085808581,
+   "rs": 100,
+   "symbol": "KOD",
    "name": "Kodiak Sciences Inc Common Stock",
    "held": false,
    "card": {
@@ -421,12 +421,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "CDNA",
-   "rs": 100,
-   "price": 84.71,
    "from_high": -0.0425,
-   "r3m": 0.6989570798235056,
+   "price": 84.71,
    "r12m": 3.857224770642201,
+   "r3m": 0.6989570798235056,
+   "rs": 100,
+   "symbol": "CDNA",
    "name": "CareDx, Inc. Common Stock",
    "held": false,
    "card": {
@@ -458,12 +458,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "NTSK",
-   "rs": 100,
-   "price": 37.03,
    "from_high": 0.0,
-   "r3m": 1.582287308228731,
+   "price": 37.03,
    "r12m": 1.0710290827740492,
+   "r3m": 1.582287308228731,
+   "rs": 100,
+   "symbol": "NTSK",
    "name": "Netskope, Inc. Class A Common Stock",
    "held": false,
    "card": {
@@ -496,12 +496,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "XERS",
-   "rs": 100,
-   "price": 18.48,
    "from_high": -0.0096,
-   "r3m": 1.151338766006985,
+   "price": 18.48,
    "r12m": 1.8562596599690884,
+   "r3m": 1.151338766006985,
+   "rs": 100,
+   "symbol": "XERS",
    "name": "Xeris Biopharma Holdings, Inc. Common Stock",
    "held": false,
    "card": {
@@ -534,12 +534,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "ETON",
-   "rs": 100,
-   "price": 67.49,
    "from_high": -0.0133,
-   "r3m": 0.12671118530884806,
+   "price": 67.49,
    "r12m": 3.3910214703968773,
+   "r3m": 0.12671118530884806,
+   "rs": 100,
+   "symbol": "ETON",
    "name": "Eton Pharmaceuticals, Inc. Common Stock",
    "held": false,
    "card": {
@@ -571,12 +571,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "XNCR",
-   "rs": 100,
-   "price": 40.94,
    "from_high": -0.0452,
-   "r3m": 0.5379413974455296,
+   "price": 40.94,
    "r12m": 1.560350218886804,
+   "r3m": 0.5379413974455296,
+   "rs": 100,
+   "symbol": "XNCR",
    "name": "Xencor, Inc. Common Stock",
    "held": false,
    "card": {
@@ -608,12 +608,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "SLN",
-   "rs": 100,
-   "price": 19.97,
    "from_high": -0.0025,
-   "r3m": 0.3502366463826909,
+   "price": 19.97,
    "r12m": 2.1952,
+   "r3m": 0.3502366463826909,
+   "rs": 100,
+   "symbol": "SLN",
    "name": "Silence Therapeutics Plc American Depository Share",
    "held": false,
    "card": {
@@ -644,12 +644,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "REPL",
-   "rs": 100,
-   "price": 25.69,
    "from_high": 0.0,
-   "r3m": 0.6801831262262918,
+   "price": 25.69,
    "r12m": 1.569,
+   "r3m": 0.6801831262262918,
+   "rs": 100,
+   "symbol": "REPL",
    "name": "Replimune Group, Inc. Common Stock",
    "held": false,
    "card": {
@@ -680,12 +680,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "ABSI",
-   "rs": 100,
-   "price": 10.61,
    "from_high": -0.1231,
-   "r3m": 0.20568181818181808,
+   "price": 10.61,
    "r12m": 2.5016501650165015,
+   "r3m": 0.20568181818181808,
+   "rs": 100,
+   "symbol": "ABSI",
    "name": "Absci Corporation Common Stock",
    "held": false,
    "card": {
@@ -717,12 +717,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "ORKA",
-   "rs": 99,
-   "price": 104.77,
    "from_high": -0.0735,
-   "r3m": 0.15144521375975395,
+   "price": 104.77,
    "r12m": 2.7646424721523535,
+   "r3m": 0.15144521375975395,
+   "rs": 99,
+   "symbol": "ORKA",
    "name": "Oruka Therapeutics, Inc. Common Stock",
    "held": false,
    "card": {
@@ -754,12 +754,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "LIND",
-   "rs": 99,
-   "price": 40.41,
    "from_high": -0.0037,
-   "r3m": 0.5530361260568792,
+   "price": 40.41,
    "r12m": 2.42457627118644,
+   "r3m": 0.5530361260568792,
+   "rs": 99,
+   "symbol": "LIND",
    "name": "Lindblad Expeditions Holdings Inc. Common Stock",
    "held": false,
    "card": {
@@ -788,12 +788,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "VIA",
-   "rs": 99,
-   "price": 47.0,
    "from_high": -0.0237,
-   "r3m": 0.704133430021755,
+   "price": 47.0,
    "r12m": 0.4448201660006148,
+   "r3m": 0.704133430021755,
+   "rs": 99,
+   "symbol": "VIA",
    "name": "Via Transportation, Inc.",
    "held": false,
    "card": {
@@ -824,12 +824,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "SG",
-   "rs": 99,
-   "price": 13.66,
    "from_high": -0.0507,
-   "r3m": 1.0449101796407185,
+   "price": 13.66,
    "r12m": 1.0572289156626509,
+   "r3m": 1.0449101796407185,
+   "rs": 99,
+   "symbol": "SG",
    "name": "Sweetgreen, Inc.",
    "held": false,
    "card": {
@@ -861,12 +861,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "KYMR",
-   "rs": 99,
-   "price": 178.72,
    "from_high": 0.0,
-   "r3m": 0.52387448840382,
+   "price": 178.72,
    "r12m": 1.780768632332348,
+   "r3m": 0.52387448840382,
+   "rs": 99,
+   "symbol": "KYMR",
    "name": "Kymera Therapeutics, Inc. Common Stock",
    "held": false,
    "card": {
@@ -896,12 +896,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "OKTA",
-   "rs": 99,
-   "price": 232.17,
    "from_high": 0.0,
-   "r3m": 0.3623401009271212,
+   "price": 232.17,
    "r12m": 1.8358373030414068,
+   "r3m": 0.3623401009271212,
+   "rs": 99,
+   "symbol": "OKTA",
    "name": "Okta, Inc. Class A Common Stock",
    "held": false,
    "card": {
@@ -933,12 +933,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "GMAB",
-   "rs": 99,
-   "price": 59.94,
    "from_high": 0.0,
-   "r3m": 0.7419354838709677,
+   "price": 59.94,
    "r12m": 0.8902554399243139,
+   "r3m": 0.7419354838709677,
+   "rs": 99,
+   "symbol": "GMAB",
    "name": "Genmab A/S ADS",
    "held": false,
    "card": {
@@ -969,12 +969,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "GKOS",
-   "rs": 99,
-   "price": 263.79,
    "from_high": -0.0061,
-   "r3m": 0.4626559467701692,
+   "price": 263.79,
    "r12m": 1.4869425850853215,
+   "r3m": 0.4626559467701692,
+   "rs": 99,
+   "symbol": "GKOS",
    "name": "Glaukos Corporation",
    "held": true,
    "card": {
@@ -1004,12 +1004,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "TENB",
-   "rs": 99,
-   "price": 55.97,
    "from_high": 0.0,
-   "r3m": 0.6227892142650042,
+   "price": 55.97,
    "r12m": 1.1136706948640485,
+   "r3m": 0.6227892142650042,
+   "rs": 99,
+   "symbol": "TENB",
    "name": "Tenable Holdings, Inc. Common Stock",
    "held": false,
    "card": {
@@ -1041,12 +1041,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "SYRE",
-   "rs": 99,
-   "price": 103.6,
    "from_high": -0.0495,
-   "r3m": 0.1873925501432665,
+   "price": 103.6,
    "r12m": 2.647887323943662,
+   "r3m": 0.1873925501432665,
+   "rs": 99,
+   "symbol": "SYRE",
    "name": "Spyre Therapeutics, Inc. Common Stock",
    "held": false,
    "card": {
@@ -1078,12 +1078,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "CBRL",
-   "rs": 99,
-   "price": 72.26,
    "from_high": -0.0579,
-   "r3m": 0.3418755803156919,
+   "price": 72.26,
    "r12m": 1.584406294706724,
+   "r3m": 0.3418755803156919,
+   "rs": 99,
+   "symbol": "CBRL",
    "name": "Cracker Barrel Old Country Store, Inc Common Stock",
    "held": false,
    "card": {
@@ -1115,12 +1115,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "SN",
-   "rs": 99,
-   "price": 257.99,
    "from_high": 0.0,
-   "r3m": 0.4724616174875864,
+   "price": 257.99,
    "r12m": 1.543527555949916,
+   "r3m": 0.4724616174875864,
+   "rs": 99,
+   "symbol": "SN",
    "name": "SharkNinja, Inc.",
    "held": false,
    "card": {
@@ -1153,12 +1153,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "IBTA",
-   "rs": 99,
-   "price": 58.45,
    "from_high": -0.0727,
-   "r3m": 0.5653454740224959,
+   "price": 58.45,
    "r12m": 1.4641652613827993,
+   "r3m": 0.5653454740224959,
+   "rs": 99,
+   "symbol": "IBTA",
    "name": "Ibotta, Inc.",
    "held": false,
    "card": {
@@ -1189,12 +1189,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "BMBL",
-   "rs": 99,
-   "price": 6.01,
    "from_high": 0.0,
-   "r3m": 1.0940766550522647,
+   "price": 6.01,
    "r12m": 0.6376021798365121,
+   "r3m": 1.0940766550522647,
+   "rs": 99,
+   "symbol": "BMBL",
    "name": "Bumble Inc. Class A Common Stock",
    "held": false,
    "card": {
@@ -1224,23 +1224,16 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "PANW",
-   "rs": 99,
-   "price": 461.91,
    "from_high": 0.0,
-   "r3m": 0.3915466650599506,
+   "price": 461.91,
    "r12m": 1.4326416684221615,
+   "r3m": 0.3915466650599506,
+   "rs": 99,
+   "symbol": "PANW",
    "name": "Palo Alto Networks, Inc. Common Stock",
    "held": false,
    "card": {
     "business": "Palo Alto Networks, Inc. (PANW) is a US-listed cybersecurity company offering security products, AI security, and cloud security, with partnerships including NVIDIA, Google Cloud, and AWS.",
-    "growth_facts": [
-     "Fiscal Q1 2026 revenue rose 39% year over year to $3.44 billion, with adjusted EPS of $1.05, both reported above analyst expectations (2026-12-02).",
-     "Price is 461.91, at its 52-week high (+0.0% from 52-week high) and +226.0% above its 52-week low.",
-     "Relative strength percentile is 99; 1-month return +31.9%, 3-month +39.2%, 6-month +65.4%, 12-month +143.3%.",
-     "Price is 25.1% above its 50-day average and 59.1% above its 200-day average.",
-     "Last 5 days traded about 1.5x normal volume; average daily dollar volume is $2,554M."
-    ],
     "catalysts": [
      "Strong fiscal Q1 2026 beat on revenue and EPS, with the stock closing at a new high on 2026-12-03/04 range.",
      "New AI agent security collaboration with NVIDIA using the NVIDIA Groq 3 LPX platform (2026-12-01).",
@@ -1248,6 +1241,14 @@
      "Post-quantum cryptography customer upgrade commitment following NSA guidance (2026-12-03).",
      "Management presenting at Barclays 2026 Global Technology Conference on December 10, 2026."
     ],
+    "growth_facts": [
+     "Fiscal Q1 2026 revenue rose 39% year over year to $3.44 billion, with adjusted EPS of $1.05, both reported above analyst expectations (2026-12-02).",
+     "Price is 461.91, at its 52-week high (+0.0% from 52-week high) and +226.0% above its 52-week low.",
+     "Relative strength percentile is 99; 1-month return +31.9%, 3-month +39.2%, 6-month +65.4%, 12-month +143.3%.",
+     "Price is 25.1% above its 50-day average and 59.1% above its 200-day average.",
+     "Last 5 days traded about 1.5x normal volume; average daily dollar volume is $2,554M."
+    ],
+    "next_earnings_date": "",
     "risks": [
      "Former executive lawsuit alleging accounting fraud (2026-11-25), a legal and accounting risk.",
      "Michael Burry publicly announced a short position in PANW (2026-12-02).",
@@ -1255,19 +1256,18 @@
      "Headlines show a PGA Tour sponsorship and conference appearances, which are not growth drivers.",
      "Analyst price targets cited in the headlines (DZ Bank, BMO, Phillip at $418) sit at or below the current price."
     ],
-    "next_earnings_date": "",
     "setup_quality": 6,
     "summary": "PANW is a top-ranked momentum leader (RS 99) at a new 52-week high after a strong fiscal Q1 with 39% revenue growth and multiple AI and sovereign cloud catalysts, with heavy volume. Offsetting this are an accounting-fraud lawsuit, a public short from Michael Burry, and an extended price after a one-"
    },
    "card_date": "2026-12-04"
   },
   {
-   "symbol": "AMPL",
-   "rs": 99,
-   "price": 19.41,
    "from_high": -0.0092,
-   "r3m": 0.43247232472324715,
+   "price": 19.41,
    "r12m": 0.8618705035971221,
+   "r3m": 0.43247232472324715,
+   "rs": 99,
+   "symbol": "AMPL",
    "name": "Amplitude, Inc. Class A Common Stock",
    "held": false,
    "card": {
@@ -1298,12 +1298,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "PRCH",
-   "rs": 99,
-   "price": 21.8,
    "from_high": -0.0202,
-   "r3m": 0.2070874861572538,
+   "price": 21.8,
    "r12m": 1.3415682062298604,
+   "r3m": 0.2070874861572538,
+   "rs": 99,
+   "symbol": "PRCH",
    "name": "Porch Group, Inc. Common Stock",
    "held": false,
    "card": {
@@ -1336,12 +1336,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "KNSA",
-   "rs": 99,
-   "price": 105.1,
    "from_high": 0.0,
-   "r3m": 0.3060767988070088,
+   "price": 105.1,
    "r12m": 1.622909907661592,
+   "r3m": 0.3060767988070088,
+   "rs": 99,
+   "symbol": "KNSA",
    "name": "Kiniksa Pharmaceuticals International, plc Class A Ordinary Shares",
    "held": false,
    "card": {
@@ -1371,12 +1371,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "BB",
-   "rs": 99,
-   "price": 10.83,
    "from_high": -0.1546,
-   "r3m": 0.40649350649350646,
+   "price": 10.83,
    "r12m": 1.6674876847290645,
+   "r3m": 0.40649350649350646,
+   "rs": 99,
+   "symbol": "BB",
    "name": "BlackBerry Limited",
    "held": false,
    "card": {
@@ -1408,12 +1408,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "HNGE",
-   "rs": 99,
-   "price": 117.14,
    "from_high": -0.0494,
-   "r3m": 0.29065667695019837,
+   "price": 117.14,
    "r12m": 1.515893470790378,
+   "r3m": 0.29065667695019837,
+   "rs": 99,
+   "symbol": "HNGE",
    "name": "Hinge Health, Inc.",
    "held": false,
    "card": {
@@ -1444,12 +1444,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "RSKD",
-   "rs": 99,
-   "price": 10.2,
    "from_high": -0.0432,
-   "r3m": 0.47186147186147176,
+   "price": 10.2,
    "r12m": 1.1030927835051547,
+   "r3m": 0.47186147186147176,
+   "rs": 99,
+   "symbol": "RSKD",
    "name": "Riskified Ltd.",
    "held": false,
    "card": {
@@ -1480,12 +1480,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "RPD",
-   "rs": 98,
-   "price": 18.14,
    "from_high": 0.0,
-   "r3m": 0.5815170008718396,
+   "price": 18.14,
    "r12m": 0.17107811491284708,
+   "r3m": 0.5815170008718396,
+   "rs": 98,
+   "symbol": "RPD",
    "name": "Rapid7, Inc. Common Stock",
    "held": false,
    "card": {
@@ -1517,12 +1517,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "SGRY",
-   "rs": 98,
-   "price": 26.45,
    "from_high": -0.0189,
-   "r3m": 0.8666196189131969,
+   "price": 26.45,
    "r12m": 0.5781622911694508,
+   "r3m": 0.8666196189131969,
+   "rs": 98,
+   "symbol": "SGRY",
    "name": "Surgery Partners, Inc. Common Stock",
    "held": false,
    "card": {
@@ -1553,16 +1553,21 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "QLYS",
-   "rs": 98,
-   "price": 243.7,
    "from_high": 0.0,
-   "r3m": 0.39776312016059645,
+   "price": 243.7,
    "r12m": 0.67135313078664,
+   "r3m": 0.39776312016059645,
+   "rs": 98,
+   "symbol": "QLYS",
    "name": "Qualys, Inc. Common Stock",
    "held": false,
    "card": {
     "business": "Qualys, Inc. (QLYS) is a US-listed provider of cloud-based security and compliance solutions; the headlines reference its Global mROC managed risk operations program, cryptographic discovery integrations with partners such as AppViewX, and a new AI-centred marketing strategy.",
+    "catalysts": [
+     "Q3 2026 results beat-and-guide style reaction with analyst price target raises (RBC to $197, Jefferies to $235 from $185).",
+     "Management to participate in the 30th Annual UBS Global Technology and AI Conference in December 2026.",
+     "New AppViewX cryptographic discovery integration (2026-10-29)."
+    ],
     "growth_facts": [
      "Q3 2026 revenue was $188.0 million, up 11% year-over-year (reported 2026-11-09).",
      "Stock is +118.5% over 6 months and +67.1% over 12 months, with RS percentile 98.",
@@ -1570,11 +1575,7 @@
      "Price is 23.3% above the 50-day average and 70.5% above the 200-day average.",
      "Last session's close of 243.70 jumped from 211.24 in the prior close in the 20-close series, a single-day gain of about 15%."
     ],
-    "catalysts": [
-     "Q3 2026 results beat-and-guide style reaction with analyst price target raises (RBC to $197, Jefferies to $235 from $185).",
-     "Management to participate in the 30th Annual UBS Global Technology and AI Conference in December 2026.",
-     "New AppViewX cryptographic discovery integration (2026-10-29)."
-    ],
+    "next_earnings_date": "",
     "risks": [
      "Next earnings date is not stated in the material; the Q3 report was on 2026-11-09, so no imminent-earnings gap is confirmed but timing is unknown.",
      "Recurring insider sales in Oct-Dec 2026 (values from $250,000 to $609,148).",
@@ -1582,19 +1583,18 @@
      "The latest session's jump of about 15% on a volume figure of 0.9x normal over 5 days is a one-day spike rather than heavy accumulation; the 5-day volume is below normal.",
      "10-day range of 23.7% indicates a fairly wide, not tight, price range."
     ],
-    "next_earnings_date": "",
     "setup_quality": 6,
     "summary": "QLYS is a high-RS leader sitting at its 52-week high after a strong 6- and 12-month run, but the setup is weakened by a wide 10-day range, a one-day jump on below-normal 5-day volume, modest 11% revenue growth without stated acceleration, recurring insider selling, and a Hold rating; the next earnin"
    },
    "card_date": "2026-12-04"
   },
   {
-   "symbol": "AMLX",
-   "rs": 98,
-   "price": 33.02,
    "from_high": -0.1674,
-   "r3m": -0.027679623085983485,
+   "price": 33.02,
    "r12m": 1.4014545454545457,
+   "r3m": -0.027679623085983485,
+   "rs": 98,
+   "symbol": "AMLX",
    "name": "Amylyx Pharmaceuticals, Inc. Common Stock",
    "held": false,
    "card": {
@@ -1624,12 +1624,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "TGTX",
-   "rs": 98,
-   "price": 70.48,
    "from_high": 0.0,
-   "r3m": 0.24281431846235235,
+   "price": 70.48,
    "r12m": 1.3010120796604636,
+   "r3m": 0.24281431846235235,
+   "rs": 98,
+   "symbol": "TGTX",
    "name": "TG Therapeutics, Inc. Common Stock",
    "held": false,
    "card": {
@@ -1661,12 +1661,12 @@
    "card_date": "2026-12-02"
   },
   {
-   "symbol": "FROG",
-   "rs": 98,
-   "price": 119.14,
    "from_high": 0.0,
-   "r3m": 0.3148659088400838,
+   "price": 119.14,
    "r12m": 0.933149440207691,
+   "r3m": 0.3148659088400838,
+   "rs": 98,
+   "symbol": "FROG",
    "name": "JFrog Ltd. Ordinary Shares",
    "held": false,
    "card": {
@@ -1698,16 +1698,21 @@
    "card_date": "2026-12-03"
   },
   {
-   "symbol": "ZS",
-   "rs": 98,
-   "price": 302.75,
    "from_high": 0.0,
-   "r3m": 0.7027559055118109,
+   "price": 302.75,
    "r12m": 0.2526895067858326,
+   "r3m": 0.7027559055118109,
+   "rs": 98,
+   "symbol": "ZS",
    "name": "Zscaler, Inc. Common Stock",
    "held": false,
    "card": {
     "business": "Zscaler, Inc. (ZS) is a US-listed cybersecurity company offering cloud-based security services, including AI security products such as Zscaler AI Guard and collaborations with AI model providers.",
+    "catalysts": [
+     "Pending all-stock acquisition by CrowdStrike valued at approximately $43.9 billion (announced 2026-11-23), which anchors the price near deal terms.",
+     "Product news: AI Guard extended to audio workflows with NVIDIA Nemotron (2026-12-01) and collaborations with Anthropic and Mistral (2026-11-20).",
+     "Inclusion in the new Bitwise AI Cyber Defense ETF (2026-11-17)."
+    ],
     "growth_facts": [
      "Fiscal Q1 2027 revenue was $949.3 million and annual recurring revenue was $3.88 billion (reported 2026-11-23).",
      "Oppenheimer projected fiscal Q1 revenue would exceed company guidance and consensus (2026-11-17).",
@@ -1715,11 +1720,7 @@
      "Stock is at its 52-week high (+0.0% from high) and 156.5% above its 52-week low; trades $737M per day.",
      "Shares are 37.2% above the 50-day average and 78.2% above the 200-day average."
     ],
-    "catalysts": [
-     "Pending all-stock acquisition by CrowdStrike valued at approximately $43.9 billion (announced 2026-11-23), which anchors the price near deal terms.",
-     "Product news: AI Guard extended to audio workflows with NVIDIA Nemotron (2026-12-01) and collaborations with Anthropic and Mistral (2026-11-20).",
-     "Inclusion in the new Bitwise AI Cyber Defense ETF (2026-11-17)."
-    ],
+    "next_earnings_date": "",
     "risks": [
      "Takeover-driven price: the stock's move is tied to the CrowdStrike deal, so it behaves like a one-off deal spike rather than an organic breakout.",
      "Company withdrew full-year financial guidance and canceled its earnings call (2026-11-30), leaving no near-term earnings visibility.",
@@ -1727,7 +1728,6 @@
      "Law firms investigating the fairness of the acquisition for public shareholders (2026-11-23).",
      "Recent 10-day range of 35.6% and a 5-day volume only 1.3 times normal show volatile, not tight, price action."
     ],
-    "next_earnings_date": "",
     "setup_quality": 3,
     "summary": "ZS is at a 52-week high with top relative strength, but the move is driven by the all-stock CrowdStrike takeover rather than an organic growth breakout. Guidance was withdrawn, the earnings call was canceled, analysts are downgrading, and shareholder-fairness probes are underway. The volatility and "
    },
@@ -1756,7 +1756,7 @@
    "api_cum": 1.6627,
    "s_qqq": 997.02,
    "s_6040": 987.88,
-   "s_equal": 973.54,
+   "s_equal": 973.16,
    "s_trend": 971.47
   },
   {
@@ -1768,7 +1768,7 @@
    "api_cum": 2.3307,
    "s_qqq": 988.04,
    "s_6040": 990.06,
-   "s_equal": 979.79,
+   "s_equal": 979.36,
    "s_trend": 975.27
   },
   {
@@ -1780,19 +1780,19 @@
    "api_cum": 2.9118,
    "s_qqq": 993.17,
    "s_6040": 987.35,
-   "s_equal": 982.63,
+   "s_equal": 982.39,
    "s_trend": 970.82
   },
   {
    "date": "2026-12-04",
-   "ai_before_costs": 985.85,
-   "ai_after_costs": 969.48,
-   "spy_after_costs": 973.75,
+   "ai_before_costs": 989.36,
+   "ai_after_costs": 972.98,
+   "spy_after_costs": 969.4,
    "fees_cum": 12.8346,
    "api_cum": 3.5431,
    "s_qqq": 971.64,
    "s_6040": 985.0,
-   "s_equal": 977.78,
+   "s_equal": 977.66,
    "s_trend": 963.29
   }
  ],
@@ -1902,32 +1902,33 @@
    },
    "drivers": [
     {
+     "effect": "hold",
      "factor": "QQQ is below both its 50- and 200-day averages, SPY is below its 50-day, and only 49% of stocks are above their 200-day: a market correction.",
      "input": "prices",
      "symbols": [
       "HAE",
       "GKOS"
-     ],
-     "effect": "hold"
+     ]
     },
     {
+     "effect": "hold",
      "factor": "Today's jobs report, a likely Fed hike on Dec 9 and CPI on Dec 10, with 10-year yields above 5% and high-yield spreads widening.",
      "input": "economy",
      "symbols": [
       "HAE",
       "GKOS"
-     ],
-     "effect": "hold"
+     ]
     },
     {
+     "effect": "raise",
      "factor": "GKOS is holding near its all-time high with a Stifel target raise to $280 and a 10-day range of about 11%.",
      "input": "news",
      "symbols": [
       "GKOS"
-     ],
-     "effect": "raise"
+     ]
     },
     {
+     "effect": "hold",
      "factor": "Most top-RS screen names are clinical-stage biotechs, takeover-pinned stocks or one-day earnings gaps (PANW, QLYS, ZS), not tight bases.",
      "input": "screen",
      "symbols": [
@@ -1935,79 +1936,78 @@
       "QLYS",
       "ZS",
       "KOD"
-     ],
-     "effect": "hold"
+     ]
     },
     {
+     "effect": "hold",
      "factor": "Small account: new entries cost about 1% round trip, and turnover has already put the account slightly behind after costs.",
      "input": "costs",
      "symbols": [
       "HAE",
       "GKOS"
-     ],
-     "effect": "hold"
+     ]
     }
    ],
    "sources": [
     {
-     "url": "https://www.tokenpost.com/news/investing/63938",
-     "title": "December 2026 US Calendar Sets Jobs, Fed and Inflation Dates"
+     "title": "December 2026 US Calendar Sets Jobs, Fed and Inflation Dates",
+     "url": "https://www.tokenpost.com/news/investing/63938"
     },
     {
-     "url": "https://www.cmcmarkets.com/en-gb/news-and-analysis/the-week-ahead-fed-meeting-us-cpi-broadcom-earnings",
-     "title": "The Week Ahead: Fed meeting, US CPI, Broadcom earnings"
+     "title": "The Week Ahead: Fed meeting, US CPI, Broadcom earnings",
+     "url": "https://www.cmcmarkets.com/en-gb/news-and-analysis/the-week-ahead-fed-meeting-us-cpi-broadcom-earnings"
     },
     {
-     "url": "https://jorgai.com/blog/stock-market-week-december-7-2026",
-     "title": "Economic Calendar This Week: Dec 7-11, 2026, Fed and CPI"
+     "title": "Economic Calendar This Week: Dec 7-11, 2026, Fed and CPI",
+     "url": "https://jorgai.com/blog/stock-market-week-december-7-2026"
     },
     {
-     "url": "https://www.marketsunpacked.com/2026/11/december-2026-economic-calendar-dates.html",
-     "title": "December 2026 economic calendar: the dates that will move markets, with live countdowns"
+     "title": "December 2026 economic calendar: the dates that will move markets, with live countdowns",
+     "url": "https://www.marketsunpacked.com/2026/11/december-2026-economic-calendar-dates.html"
     },
     {
-     "url": "https://www.alertachart.com/data/fomc-cpi-calendar",
-     "title": "FOMC, CPI & Jobs Report Dates 2026\u20132027: Next Release"
+     "title": "FOMC, CPI & Jobs Report Dates 2026\u20132027: Next Release",
+     "url": "https://www.alertachart.com/data/fomc-cpi-calendar"
     },
     {
-     "url": "https://intellectia.ai/blog/december-2026-stock-market-outlook-key-dates-fed-cpi-quad-witching",
-     "title": "December 2026 Stock Market Outlook: Key Dates to Watch"
+     "title": "December 2026 Stock Market Outlook: Key Dates to Watch",
+     "url": "https://intellectia.ai/blog/december-2026-stock-market-outlook-key-dates-fed-cpi-quad-witching"
     },
     {
-     "url": "https://wisevoter.com/world/us/2026/12/03/stocks-steady-ahead-jobs-report-fed-decision",
-     "title": "Stocks Hold Steady Ahead of Jobs Report"
+     "title": "Stocks Hold Steady Ahead of Jobs Report",
+     "url": "https://wisevoter.com/world/us/2026/12/03/stocks-steady-ahead-jobs-report-fed-decision"
     },
     {
-     "url": "https://www.uspress.news/stock-market-update-december-4-2026-930-am-et/",
-     "title": "Stock Market Update"
+     "title": "Stock Market Update",
+     "url": "https://www.uspress.news/stock-market-update-december-4-2026-930-am-et/"
     },
     {
-     "url": "https://algotradealert.substack.com/p/stock-market-update-friday-december-6a5",
-     "title": "Daily Stock Market Update"
+     "title": "Daily Stock Market Update",
+     "url": "https://algotradealert.substack.com/p/stock-market-update-friday-december-6a5"
     },
     {
-     "url": "https://www.cnn.com/markets/stocks/GKOS",
-     "title": "GKOS Stock Quote Price and Forecast"
+     "title": "GKOS Stock Quote Price and Forecast",
+     "url": "https://www.cnn.com/markets/stocks/GKOS"
     },
     {
-     "url": "https://simplywall.st/stocks/us/healthcare/nyse-gkos/glaukos",
-     "title": "Glaukos (NYSE:GKOS) - Stock Analysis - Simply Wall St"
+     "title": "Glaukos (NYSE:GKOS) - Stock Analysis - Simply Wall St",
+     "url": "https://simplywall.st/stocks/us/healthcare/nyse-gkos/glaukos"
     },
     {
-     "url": "https://investing.com/news/company-news/glaukos-corp-stock-hits-alltime-high-at-27098-usd-93CH-5061896",
-     "title": "Glaukos Corp stock hits all-time high at 270.98 USD By Investing.com"
+     "title": "Glaukos Corp stock hits all-time high at 270.98 USD By Investing.com",
+     "url": "https://investing.com/news/company-news/glaukos-corp-stock-hits-alltime-high-at-27098-usd-93CH-5061896"
     },
     {
-     "url": "https://m1.com/invest/stocks/HAE",
-     "title": "Haemonetics Corporation - HAE Stock Price Quote & News - M1"
+     "title": "Haemonetics Corporation - HAE Stock Price Quote & News - M1",
+     "url": "https://m1.com/invest/stocks/HAE"
     },
     {
-     "url": "https://public.com/stocks/gkos/news",
-     "title": "Glaukos (GKOS) Latest News & Stock Updates - Page 1"
+     "title": "Glaukos (GKOS) Latest News & Stock Updates - Page 1",
+     "url": "https://public.com/stocks/gkos/news"
     },
     {
-     "url": "https://www.cnn.com/markets/stocks/HAE",
-     "title": "HAE Stock Quote Price and Forecast"
+     "title": "HAE Stock Quote Price and Forecast",
+     "url": "https://www.cnn.com/markets/stocks/HAE"
     }
    ],
    "economy": "- US 10-year Treasury yield (%): 5.07 on 2026-12-02 (change: 1 month +0.17, 3 months +0.29)\n- US 2-year Treasury yield (%): 4.86 on 2026-12-02 (change: 1 month +0.28, 3 months +0.49)\n- 10-year minus 2-year yield spread (points): 0.22 on 2026-12-03 (change: 1 month -0.10, 3 months -0.19)\n- Fed funds rate (%): 3.88 on 2026-11-01 (change: 1 month +0.00, 3 months +0.13)\n- US inflation (CPI, 12 months to 2026-10): 4.1%\n- US unemployment rate (%): 4.00 on 2026-11-01 (change: 1 month +0.00, 3 months -0.20)\n- High-yield bond spread (%): 3.48 on 2026-12-02 (change: 1 month +0.16, 3 months +0.80)\n- VIX volatility index: 18.46 on 2026-12-03 (change: 1 month +1.85, 3 months +3.93)",
@@ -2023,9 +2023,9 @@
    },
    "stop_fills": [],
    "screen": {
+    "breadth": 0.49211009174311926,
     "liquid": 2725,
-    "passing": 396,
-    "breadth": 0.49211009174311926
+    "passing": 396
    },
    "cards_written": 3,
    "briefing": "Briefing for 2026-12-04. Three searches covered the macro calendar, the two holdings and part of the candidate list. They returned nothing on BWET, SLS, KOD, CDNA, NTSK, XERS, ETON, XNCR or SLN. Today's November jobs numbers were not out yet in what I found.\n\nMacro, Fed and rates\n- [2026-12-03] Economists expect employers added about 86,000 jobs in November with unemployment holding at 4.1%, and fed funds futures imply a roughly 92% likelihood of a quarter-point rate hike (Wisevoter) -> whole market\n- [2026-12-04] The November jobs report comes out at 8:30 a.m. ET. It is the last jobs report the Fed will see before its decision five days later (MarketsUnpacked) -> whole market\n- [2026-12-09] The Federal Reserve is expected to raise US interest rates by 25 basis points at its December meeting, pushing the federal funds target range to 4% to 4.25%. Fed funds futures suggest two to three more rate hikes in 2027 (CMC Markets) -> growth stocks, valuations\n- [2026-12-10] November CPI: headline is expected flat month over month and to rise by 3.7% year-on-year. Meanwhile, core CPI is expected to rise by 0.2% month-on-month in November, down from 0.3% in October, and by 2.9% year-on-year (CMC Markets) -> whole market\n- [2026-11-28] October core PCE inflation was up 3.3% year over year (TokenPost) -> rates\n- [2026-12-23] PCE and GDP data on Dec. 23 (TokenPost) -> whole market\n- [2026-12-03] Futures flat; S&P 500 gains 0.06% in regular trading (Wisevoter) -> market direction\n- [December 2026] The month also includes the first December Russell reconstitution, two foreign central bank meetings, quadruple witching (Intellectia) -> small and mid caps\n- [Week of 2026-12-07] Broadcom reports earnings that week (CMC Markets) -> semis/AI\n\nHoldings\n- [2026-12-02] Glaukos Corp stock reached an all-time high of $270.98. It is up about 150% over the past year (Investing.com) -> GKOS\n- [2026-11-24] Glaukos price target raised to $280 from $225 at Stifel (CNN/TipRanks) -> GKOS\n- [2026-10-30] Glaukos to replace Okta in S&P 400 at open on 11/4 (CNN/TipRanks) -> GKOS\n- [2026-11-18] Haemonetics announced CE Mark certification for the VASCADE MVP\u00ae XL venous vascular closure system (PR Newswire via M1) -> HAE\n- [2026-11-05] Haemonetics raised its fiscal 2027 revenue growth outlook after reporting double-digit organic growth in its second quarter, but lowered its operating margin expa[nsion outlook] (M1) -> HAE\n- [2026-11-16] Haemonetics price target raised to $144 from $115 at Citizens (CNN/TipRanks) -> HAE\n\nCandidates\n- [2026-12-03] Deutsche Bank analyst Emmanuel Papadakis downgraded Moderna MRNA to Sell from Hold and set a price target of $175.00 per share (GuruFocus) -> MRNA\n- [2026-12-03] Moderna stock closed at about $246 on Thursday, December 3, 2026. It is up about 734% this year (Trefis) -> MRNA\n- [2026-12-03] The stock now depends heavily on a mid-stage kidney cancer readout that could arrive around year-end. Analysts have 13 Hold ratings and 3 Sell ratings on the stock. (24/7 Wall St.) -> MRNA\n- [2026-12-04] Next earnings: the report for the quarter ended December 2026, expected in February 2027 (Trefis) -> MRNA",
@@ -2033,45 +2033,38 @@
    "searches": 3,
    "samples": [
     {
-     "status": "ok",
-     "weights": {
-      "GKOS": 0.095,
-      "HAE": 0.1
-     },
-     "stops": {
-      "GKOS": 247.0,
-      "HAE": 116.0
-     },
-     "rationale": "The market is still in a correction, with QQQ below both averages and the jobs report, Fed hike and CPI all landing within a week, so I keep about 80% in cash. I hold the two healthcare leaders that are holding near their highs, with their stops unchanged. I will add new leaders only after the macro events pass and the indexes recover their averages.",
+     "cost_usd": 0.255,
+     "detail": "",
      "drivers": [
       {
+       "effect": "hold",
        "factor": "QQQ is below both its 50- and 200-day averages, SPY is below its 50-day, and only 49% of stocks are above their 200-day average",
        "input": "prices",
        "symbols": [
         "GKOS",
         "HAE"
-       ],
-       "effect": "hold"
+       ]
       },
       {
+       "effect": "hold",
        "factor": "The November jobs report is due today, a Fed hike of about 92% odds comes Dec 9, and CPI follows Dec 10, with 10-year yields above 5%",
        "input": "news",
        "symbols": [
         "GKOS",
         "HAE"
-       ],
-       "effect": "hold"
+       ]
       },
       {
+       "effect": "hold",
        "factor": "Rising 2-year yields, a widening high-yield spread and a higher VIX point to tightening financial conditions",
        "input": "economy",
        "symbols": [
         "GKOS",
         "HAE"
-       ],
-       "effect": "hold"
+       ]
       },
       {
+       "effect": "hold",
        "factor": "Cybersecurity leaders (PANW, QLYS, OKTA, ZS) are extended after one-day jumps in wide ranges, and ZS is pinned by a takeover, so none is a tight-base entry",
        "input": "screen",
        "symbols": [
@@ -2079,61 +2072,61 @@
         "QLYS",
         "OKTA",
         "ZS"
-       ],
-       "effect": "hold"
+       ]
       },
       {
+       "effect": "hold",
        "factor": "Each order costs about 1% at this size and the two holdings are acting well, so swapping adds cost without a clear edge",
        "input": "costs",
        "symbols": [
         "GKOS",
         "HAE"
-       ],
-       "effect": "hold"
+       ]
       }
      ],
-     "cost_usd": 0.255,
-     "detail": ""
+     "rationale": "The market is still in a correction, with QQQ below both averages and the jobs report, Fed hike and CPI all landing within a week, so I keep about 80% in cash. I hold the two healthcare leaders that are holding near their highs, with their stops unchanged. I will add new leaders only after the macro events pass and the indexes recover their averages.",
+     "status": "ok",
+     "stops": {
+      "GKOS": 247.0,
+      "HAE": 116.0
+     },
+     "weights": {
+      "GKOS": 0.095,
+      "HAE": 0.1
+     }
     },
     {
-     "status": "ok",
-     "weights": {
-      "HAE": 0.1,
-      "GKOS": 0.1
-     },
-     "stops": {
-      "HAE": 116.0,
-      "GKOS": 249.0
-     },
-     "rationale": "The market is in a correction, with QQQ below both averages and the jobs report, a Fed hike and CPI all within a week, so I stay about 80% in cash. I keep the two healthcare leaders that are acting well near their highs. I lift GKOS's stop slightly and add nothing new until the indexes recover their averages.",
+     "cost_usd": 0.0384,
+     "detail": "",
      "drivers": [
       {
+       "effect": "hold",
        "factor": "QQQ is below both its 50- and 200-day averages, SPY is below its 50-day, and only 49% of stocks are above their 200-day: a market correction.",
        "input": "prices",
        "symbols": [
         "HAE",
         "GKOS"
-       ],
-       "effect": "hold"
+       ]
       },
       {
+       "effect": "hold",
        "factor": "Today's jobs report, a likely Fed hike on Dec 9 and CPI on Dec 10, with 10-year yields above 5% and high-yield spreads widening.",
        "input": "economy",
        "symbols": [
         "HAE",
         "GKOS"
-       ],
-       "effect": "hold"
+       ]
       },
       {
+       "effect": "raise",
        "factor": "GKOS is holding near its all-time high with a Stifel target raise to $280 and a 10-day range of about 11%.",
        "input": "news",
        "symbols": [
         "GKOS"
-       ],
-       "effect": "raise"
+       ]
       },
       {
+       "effect": "hold",
        "factor": "Most top-RS screen names are clinical-stage biotechs, takeover-pinned stocks or one-day earnings gaps (PANW, QLYS, ZS), not tight bases.",
        "input": "screen",
        "symbols": [
@@ -2141,59 +2134,59 @@
         "QLYS",
         "ZS",
         "KOD"
-       ],
-       "effect": "hold"
+       ]
       },
       {
+       "effect": "hold",
        "factor": "Small account: new entries cost about 1% round trip, and turnover has already put the account slightly behind after costs.",
        "input": "costs",
        "symbols": [
         "HAE",
         "GKOS"
-       ],
-       "effect": "hold"
+       ]
       }
      ],
-     "cost_usd": 0.0384,
-     "detail": ""
+     "rationale": "The market is in a correction, with QQQ below both averages and the jobs report, a Fed hike and CPI all within a week, so I stay about 80% in cash. I keep the two healthcare leaders that are acting well near their highs. I lift GKOS's stop slightly and add nothing new until the indexes recover their averages.",
+     "status": "ok",
+     "stops": {
+      "GKOS": 249.0,
+      "HAE": 116.0
+     },
+     "weights": {
+      "GKOS": 0.1,
+      "HAE": 0.1
+     }
     },
     {
-     "status": "ok",
-     "weights": {
-      "HAE": 0.1,
-      "GKOS": 0.1
-     },
-     "stops": {
-      "HAE": 117.5,
-      "GKOS": 250.0
-     },
-     "rationale": "The market is in a correction with a rate hike and key data due within a week, so I stay about 80% in cash. I keep the two healthcare leaders that are holding near their highs and raise both stops slightly to lock in tighter risk. New buys wait until the indexes reclaim their averages.",
+     "cost_usd": 0.0377,
+     "detail": "",
      "drivers": [
       {
+       "effect": "hold",
        "factor": "QQQ is below its 50- and 200-day averages, SPY is below its 50-day, and only 49% of stocks are above their 200-day average",
        "input": "prices",
        "symbols": [
         "HAE",
         "GKOS"
-       ],
-       "effect": "hold"
+       ]
       },
       {
+       "effect": "hold",
        "factor": "November jobs report today, a likely 25bp Fed hike on Dec 9 and CPI on Dec 10, with 10-year yields above 5%",
        "input": "news",
        "symbols": [
         "HAE",
         "GKOS"
-       ],
-       "effect": "hold"
+       ]
       },
       {
+       "effect": "lower",
        "factor": "Rising yields, widening high-yield spreads and a higher VIX argue against adding growth exposure now",
        "input": "economy",
-       "symbols": [],
-       "effect": "lower"
+       "symbols": []
       },
       {
+       "effect": "hold",
        "factor": "Most screen leaders are extended one-day spikes, takeover-pinned names or loss-making biotechs rather than tight bases",
        "input": "screen",
        "symbols": [
@@ -2202,34 +2195,41 @@
         "ZS",
         "KOD",
         "SLS"
-       ],
-       "effect": "hold"
+       ]
       },
       {
+       "effect": "hold",
        "factor": "Both holdings sit near their highs with tight ranges, which lets the stops move up",
        "input": "portfolio",
        "symbols": [
         "HAE",
         "GKOS"
-       ],
-       "effect": "hold"
+       ]
       },
       {
+       "effect": "hold",
        "factor": "Fixed fees per order make new small positions and churn costly",
        "input": "costs",
-       "symbols": [],
-       "effect": "hold"
+       "symbols": []
       }
      ],
-     "cost_usd": 0.0377,
-     "detail": ""
+     "rationale": "The market is in a correction with a rate hike and key data due within a week, so I stay about 80% in cash. I keep the two healthcare leaders that are holding near their highs and raise both stops slightly to lock in tighter risk. New buys wait until the indexes reclaim their averages.",
+     "status": "ok",
+     "stops": {
+      "GKOS": 250.0,
+      "HAE": 117.5
+     },
+     "weights": {
+      "GKOS": 0.1,
+      "HAE": 0.1
+     }
     }
    ],
    "cost_split": {
     "analyst": 0.00212,
+    "decisions": 0.331166,
     "research": 0.267992,
-    "searches": 0.03,
-    "decisions": 0.331166
+    "searches": 0.03
    }
   },
   {
