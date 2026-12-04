@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-04T18:49:20Z",
+ "refreshed_at": "2026-12-04T19:04:24Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -28,21 +28,21 @@
  "api_cost_usd": 0.098,
  "market_open": true,
  "account": {
-  "value_real_usd": 983.61,
-  "today_real_usd": -10.58,
-  "today_pct": -0.010645074431433033,
-  "cash_weight": 0.8070677347283527
+  "value_real_usd": 980.79,
+  "today_real_usd": -13.41,
+  "today_pct": -0.013488977887579523,
+  "cash_weight": 0.8093943409888924
  },
  "positions": [
   {
    "symbol": "GWRE",
    "qty": 134.0,
    "entry": 148.445223,
-   "price": 141.62,
+   "price": 139.51,
    "stop": 147.66,
-   "value_real_usd": 189.77,
-   "pl_real_usd": -9.15,
-   "pl_pct": -0.04598
+   "value_real_usd": 186.94,
+   "pl_real_usd": -11.97,
+   "pl_pct": -0.06019
   }
  ],
  "stats": {
@@ -168,6 +168,10 @@
   {
    "time": "2026-12-04T18:45:00Z",
    "value_real_usd": 984.13
+  },
+  {
+   "time": "2026-12-04T19:00:00Z",
+   "value_real_usd": 981.32
   }
  ],
  "curve": [
@@ -303,13 +307,13 @@
   },
   {
    "date": "2026-12-04",
-   "before": 983.61,
-   "after_a": 977.52,
-   "after_b": 983.02,
+   "before": 980.79,
+   "after_a": 974.7,
+   "after_b": 980.19,
    "rules_a": null,
    "rules_b": null,
-   "spy_a": 984.54,
-   "spy_b": 986.04,
+   "spy_a": 983.9,
+   "spy_b": 985.4,
    "fees_a_cum": 5.9906,
    "fees_b_cum": 0.4953,
    "api_cum": 0.098
@@ -318,45 +322,45 @@
  "metrics": {
   "after_a": {
    "days": 11,
-   "total_return": -0.022480000000000055,
+   "total_return": -0.02529999999999999,
    "annual_return": null,
-   "volatility": 0.07561620248237196,
-   "sharpe": -6.846618832243658,
-   "sortino": -6.542560796006187,
-   "max_drawdown": 0.022480000000000055,
+   "volatility": 0.08754131976430851,
+   "sharpe": -6.6580790005237205,
+   "sortino": -6.391949573502662,
+   "max_drawdown": 0.02529999999999999,
    "best_day": 0.0,
-   "worst_day": -0.01433843547704039,
+   "worst_day": -0.017181922681347883,
    "up_days": 0.0,
-   "beta": 0.08456563035009919,
-   "correlation": 0.4067386710148032
+   "beta": 0.09285666567006486,
+   "correlation": 0.386378793695179
   },
   "after_b": {
    "days": 11,
-   "total_return": -0.016979999999999995,
+   "total_return": -0.019809999999999994,
    "annual_return": null,
-   "volatility": 0.05735748953404455,
-   "sharpe": -6.808647619512869,
-   "sortino": -6.512396741551723,
-   "max_drawdown": 0.016979999999999995,
+   "volatility": 0.06948667282233978,
+   "sharpe": -6.558892249933759,
+   "sortino": -6.311877102418843,
+   "max_drawdown": 0.019809999999999994,
    "best_day": 0.0,
-   "worst_day": -0.010976628132765898,
+   "worst_day": -0.013823911140623535,
    "up_days": 0.0,
-   "beta": 0.06309711346973196,
-   "correlation": 0.395963890866911
+   "beta": 0.07134220103840931,
+   "correlation": 0.37014955386954834
   },
   "before": {
    "days": 11,
-   "total_return": -0.016390000000000016,
+   "total_return": -0.01921000000000006,
    "annual_return": null,
-   "volatility": 0.05555961454404631,
-   "sharpe": -6.783620336376102,
-   "sortino": -6.492468740502461,
-   "max_drawdown": 0.016390000000000016,
+   "volatility": 0.06767661324501593,
+   "sharpe": -6.529225286463426,
+   "sortino": -6.287815199777641,
+   "max_drawdown": 0.01921000000000006,
    "best_day": 0.0,
-   "worst_day": -0.010651780325890203,
+   "worst_day": -0.013488231744115953,
    "up_days": 0.0,
-   "beta": 0.06090154557589131,
-   "correlation": 0.3986626305291152
+   "beta": 0.06886788031533969,
+   "correlation": 0.3706733696894203
   },
   "rules_a": {
    "days": 10,
@@ -374,11 +378,11 @@
   },
   "spy": {
    "days": 11,
-   "total_return": -0.01546000000000003,
+   "total_return": -0.016100000000000003,
    "annual_return": null,
-   "volatility": 0.3636942523521337,
-   "sharpe": -0.8159673067596173,
-   "sortino": -1.2014652417707514,
+   "volatility": 0.36426151299897125,
+   "sharpe": -0.8550208018321985,
+   "sortino": -1.2567085221305339,
    "max_drawdown": 0.06862999999999997,
    "best_day": 0.04718855020024271,
    "worst_day": -0.03648721344037076,
@@ -624,6 +628,26 @@
  },
  "headlines": [
   {
+   "time": "2026-12-04T19:01:44Z",
+   "headline": "Docusign CFO to Present at Wells Fargo Technology Conference",
+   "summary": "Docusign announced that Chief Financial Officer Blake Grayson will present at the upcoming Wells Fargo Technology Conference on December 7, 2026.",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/pr-newswire/20261204sf11892/docusign-to-present-at-the-wells-fargo-technology-conference-on-december-7-2026",
+   "symbols": [
+    "DOCU"
+   ]
+  },
+  {
+   "time": "2026-12-04T19:01:36Z",
+   "headline": "Verisk's ISO Introduces Standardized AI-Related Insurance Endorsements",
+   "summary": "Verisk's Insurance Services Office (ISO) has developed new standardized endorsements for commercial general liability policies to address coverage risks associated with artificial intelligence.",
+   "source": "fiscal.ai",
+   "url": "https://natlawreview.com/article/ai-exclusion-wave-what-businesses-need-know-insurers-redraw-lines-coverage",
+   "symbols": [
+    "VRSK"
+   ]
+  },
+  {
    "time": "2026-12-04T14:32:37Z",
    "headline": "Analysts Adjust Price Targets for SentinelOne Following Earnings",
    "summary": "Multiple financial institutions, including Morgan Stanley, Deutsche Bank, and Wedbush, have raised their price targets for SentinelOne, Inc. following the company's recent earnings report.",
@@ -791,36 +815,6 @@
    "url": "https://www.barchart.com/press-releases/9098109/sentinelone-named-a-visionary-leader-in-frost-radar-for-endpoint-security-defending-the-ai-eras-most-important-attack-surface",
    "symbols": [
     "S"
-   ]
-  },
-  {
-   "time": "2026-12-01T19:03:42Z",
-   "headline": "Morgan Stanley Downgrades Zillow to Underweight",
-   "summary": "Morgan Stanley has downgraded Zillow Group's stock rating from Equalweight to Underweight and lowered its price target to $26 from $32.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-downgrades-zillow-to-underweight-from-equalweight-adjusts-price-target-to-26-from--ce7851dfdf8ef72d",
-   "symbols": [
-    "Z"
-   ]
-  },
-  {
-   "time": "2026-12-01T19:02:07Z",
-   "headline": "Veteran Journalist Chris Jansing to Retire from MS NOW",
-   "summary": "Longtime television journalist Chris Jansing is set to retire from the Versant-owned network MS NOW after a 28-year tenure.",
-   "source": "fiscal.ai",
-   "url": "https://www.editorandpublisher.com/stories/chris-jansing-to-retire-from-ms-now-after-28-years,264729",
-   "symbols": [
-    "VSNT"
-   ]
-  },
-  {
-   "time": "2026-12-01T19:02:05Z",
-   "headline": "The Trade Desk Launches Open Measurement Tool",
-   "summary": "The Trade Desk has introduced \"Open Measurement,\" a free, independent, third-party measurement tool designed to provide advertisers with objective performance data for their ad impressions.",
-   "source": "fiscal.ai",
-   "url": "https://www.barchart.com/press-releases/9077833/the-trade-desk-launches-open-measurement-offering-free-independent-measurement-for-every-ad-impression",
-   "symbols": [
-    "TTD"
    ]
   }
  ],
