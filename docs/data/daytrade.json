@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-04T13:41:16Z",
+ "refreshed_at": "2026-12-04T13:46:38Z",
  "settings": {
   "real_capital_usd": 1000.0,
   "max_positions": 5,
@@ -381,8 +381,33 @@
    "correlation": null
   }
  },
- "today": null,
+ "today": {
+  "date": "2026-12-04",
+  "status": "started",
+  "notes": [],
+  "candidates": [],
+  "entries": [],
+  "leftovers": [],
+  "close_orders": []
+ },
  "days": [
+  {
+   "date": "2026-12-04",
+   "status": "started",
+   "in_play": null,
+   "eligible": null,
+   "notes": [],
+   "candidates": 0,
+   "entries": 0,
+   "ai_status": null,
+   "ai_approved": null,
+   "ai_rated": null,
+   "ai_summary": "",
+   "ai_detail": "",
+   "ai_cost_usd": null,
+   "rules_only_ret": null,
+   "picks": []
+  },
   {
    "date": "2026-12-03",
    "status": "ai passed",
