@@ -1,15 +1,15 @@
 {
- "refreshed_at": "2026-12-03T20:17:16Z",
- "market_open": true,
+ "refreshed_at": "2026-12-04T08:45:54Z",
+ "market_open": false,
  "next_open": "2026-12-04T09:30:00-05:00",
- "next_close": "2026-12-03T16:00:00-05:00",
+ "next_close": "2026-12-04T16:00:00-05:00",
  "errors": [],
  "account": {
-  "value_real_usd": 985.17,
-  "today_real_usd": -1.44,
-  "today_pct": -0.0014626340423955497,
-  "cash_weight": 0.8053735241472996,
-  "open_pl_real_usd": -3.55
+  "value_real_usd": 984.59,
+  "today_real_usd": -2.02,
+  "today_pct": -0.002050694963420252,
+  "cash_weight": 0.8058481060664299,
+  "open_pl_real_usd": -4.13
  },
  "positions": [
   {
@@ -18,13 +18,13 @@
    "stop": 116.0,
    "qty": 79.0,
    "avg_entry_price": 124.32,
-   "price": 123.415,
-   "weight": 0.09987590529260751,
-   "value_real_usd": 98.39,
-   "pl_real_usd": -0.72,
-   "pl_pct": -0.00728,
-   "today_real_usd": -1.04,
-   "today_pct": -0.01046
+   "price": 122.9,
+   "weight": 0.099517740092147,
+   "value_real_usd": 97.98,
+   "pl_real_usd": -1.13,
+   "pl_pct": -0.01142,
+   "today_real_usd": 0.0,
+   "today_pct": 0.0
   },
   {
    "symbol": "GKOS",
@@ -32,13 +32,13 @@
    "stop": 247.0,
    "qty": 35.0,
    "avg_entry_price": 272.27,
-   "price": 264.27,
-   "weight": 0.09475051934055044,
-   "value_real_usd": 93.35,
-   "pl_real_usd": -2.83,
-   "pl_pct": -0.02938,
-   "today_real_usd": -0.4,
-   "today_pct": -0.0043
+   "price": 263.79,
+   "weight": 0.0946341538414231,
+   "value_real_usd": 93.18,
+   "pl_real_usd": -3.0,
+   "pl_pct": -0.03115,
+   "today_real_usd": 0.0,
+   "today_pct": 0.0
   }
  ],
  "trades": [
@@ -292,6 +292,18 @@
   {
    "time": "2026-12-03T20:15:00Z",
    "value_real_usd": 985.07
+  },
+  {
+   "time": "2026-12-03T20:30:00Z",
+   "value_real_usd": 985.18
+  },
+  {
+   "time": "2026-12-03T20:45:00Z",
+   "value_real_usd": 984.14
+  },
+  {
+   "time": "2026-12-03T21:00:00Z",
+   "value_real_usd": 984.6
   }
  ],
  "daily": [
@@ -398,56 +410,48 @@
    "spy_after_costs": 983.61,
    "fees_cum": 12.8346,
    "api_cum": 2.3307
-  },
-  {
-   "date": "2026-12-03",
-   "ai_before_costs": 985.17,
-   "ai_after_costs": 969.42,
-   "spy_after_costs": 983.09,
-   "fees_cum": 12.8346,
-   "api_cum": 2.9118
   }
  ],
  "daily_metrics": {
   "ai_after_costs": {
-   "days": 14,
-   "total_return": -0.03058000000000005,
+   "days": 13,
+   "total_return": -0.02855999999999992,
    "annual_return": null,
-   "volatility": 0.09712450609500269,
-   "sharpe": -6.138593529336694,
-   "sortino": -6.242529531253401,
-   "max_drawdown": 0.03058000000000005,
+   "volatility": 0.10108880549629416,
+   "sharpe": -5.920692486506047,
+   "sortino": -6.069042740572533,
+   "max_drawdown": 0.02855999999999992,
    "best_day": 0.007229794042001636,
    "worst_day": -0.013736430962767665,
-   "up_days": 0.42857142857142855,
-   "beta": 0.04650525207421358,
-   "correlation": 0.14655376121075564
+   "up_days": 0.46153846153846156,
+   "beta": 0.04649429961216765,
+   "correlation": 0.14651717488190544
   },
   "ai_before_costs": {
-   "days": 14,
-   "total_return": -0.01483000000000001,
+   "days": 13,
+   "total_return": -0.013390000000000013,
    "annual_return": null,
-   "volatility": 0.07711931364973505,
-   "sharpe": -3.9966934531482017,
-   "sortino": -4.416823607302114,
-   "max_drawdown": 0.01998487953365302,
+   "volatility": 0.08024534188673974,
+   "sharpe": -3.743430013046714,
+   "sortino": -4.1684867308682065,
+   "max_drawdown": 0.019756083003402147,
    "best_day": 0.007153448483148361,
    "worst_day": -0.011827785846447725,
-   "up_days": 0.5,
-   "beta": 0.046789994987100014,
-   "correlation": 0.18570073911135027
+   "up_days": 0.5384615384615384,
+   "beta": 0.04683935230005257,
+   "correlation": 0.18594433011322004
   },
   "spy_after_costs": {
-   "days": 14,
-   "total_return": -0.01690999999999998,
+   "days": 13,
+   "total_return": -0.016390000000000016,
    "annual_return": null,
-   "volatility": 0.30607213248183013,
-   "sharpe": -0.999092609583647,
-   "sortino": -1.5154331973558468,
+   "volatility": 0.31856047552176314,
+   "sharpe": -0.9914065253959841,
+   "sortino": -1.5083603432750687,
    "max_drawdown": 0.08575126954097378,
    "best_day": 0.04718029144612168,
    "worst_day": -0.03647658824270161,
-   "up_days": 0.35714285714285715,
+   "up_days": 0.38461538461538464,
    "beta": null,
    "correlation": null
   }
