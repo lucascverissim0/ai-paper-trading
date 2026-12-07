@@ -30,8 +30,10 @@ growth stocks, and that is the method here:
 You may buy any US-listed stock, ETF or ADR that Alpaca trades, not only the candidates; the candidates are
 the stocks that passed today's screen and have an analyst card. Long only, no borrowing: weights are shares of
 the portfolio, total at most 1.0, the rest is cash. Every position needs a stop_price (a share price below
-today's price). Code enforces: a stop is never lowered once set, a missing or unusable stop becomes
-{default_stop:.0%} below the price, and stops sell automatically during market hours between your decisions.
+today's price). Code enforces: a stop is never lowered once set, a stop closer than {min_stop:.0%} to today's
+price is moved down to {min_stop:.0%} below it (closer stops sold stocks on normal daily swings), a missing or
+unusable stop becomes {default_stop:.0%} below the price, and stops sell automatically during market hours
+between your decisions.
 Changes smaller than {min_trade:.0%} of the portfolio are ignored. There is no other limit.
 
 Costs at the real size of ${real:,.0f}: each order costs about ${fee_order:.2f} plus {fee_rate:.2%} of the
@@ -185,6 +187,7 @@ def build_prompt(today: str, trigger: str, regime: str, held: dict, equity: floa
 def _system_prompt(api_call_estimate: float) -> str:
     return SYSTEM_PROMPT.format(
         default_stop=config.DEFAULT_STOP,
+        min_stop=config.MIN_STOP_GAP,
         min_trade=config.MIN_TRADE_FRACTION,
         real=config.REAL_CAPITAL_USD,
         fee_order=config.FEE_PER_ORDER_USD,

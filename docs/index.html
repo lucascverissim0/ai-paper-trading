@@ -1048,7 +1048,8 @@ function DayTradingTab({ dt, bt }) {
     <${DtFoot} dt=${dt} />
   </div>`;
   const cfg = dt.settings || {}, today = dt.today || {};
-  const [dayLabel, dayCls] = DT_DAY[today.status] || [today.status || "No run yet today", ""];
+  const [dayLabel, dayCls] = dt.status === "paused" ? ["Day trading paused since 7 Dec 2026 (see README)", "bad"]
+    : DT_DAY[today.status] || [today.status || "No run yet today", ""];
   const nDays = (dt.curve || []).length;
   return html`<div>
     <div class="pills">

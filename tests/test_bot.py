@@ -279,6 +279,9 @@ class WeightsAndOrdersTest(unittest.TestCase):
     def test_small_change_skipped_and_full_exit_closes(self):
         held = {"AAA": {"qty": 100, "value": 15_000.0}}
         self.assertEqual(plan_orders({"AAA": 0.155}, held, 100_000.0, {"AAA": 150.0}), [])
+        self.assertEqual(plan_orders({"AAA": 0.175}, held, 100_000.0, {"AAA": 150.0}), [])  # under 3%: skipped
+        self.assertEqual(plan_orders({"AAA": 0.19}, held, 100_000.0, {"AAA": 150.0}),
+                         [PlannedOrder("AAA", "buy", 26)])                                   # 4%: bought
         held = {"AAA": {"qty": 100.5, "value": 15_075.0}}
         orders = plan_orders({"AAA": 0.000001}, held, 100_000.0, {"AAA": 150.0})
         self.assertTrue(orders[0].close_all)
@@ -292,10 +295,14 @@ class WeightsAndOrdersTest(unittest.TestCase):
     def test_stop_rules(self):
         self.assertEqual(choose_stop(None, 100.0, None), 92.0)            # default 8%
         self.assertEqual(choose_stop(101.0, 100.0, None), 92.0)           # above the price: unusable
+        self.assertEqual(choose_stop(100.0, 100.0, None), 92.0)           # at the price: unusable
         self.assertEqual(choose_stop(95.0, 100.0, None), 95.0)
+        self.assertEqual(choose_stop(98.0, 100.0, None), 95.0)            # closer than 5%: moved to 5% below
         self.assertEqual(choose_stop(10.0, 100.0, None), 50.0)            # at most 50% below
         self.assertEqual(choose_stop(90.0, 100.0, 94.0), 94.0)            # never lowered
-        self.assertEqual(choose_stop(97.0, 100.0, 94.0), 97.0)            # raised
+        self.assertEqual(choose_stop(97.0, 100.0, 94.0), 95.0)            # raised, but at most to 5% below
+        self.assertEqual(choose_stop(97.0, 110.0, 94.0), 97.0)            # raised
+        self.assertEqual(choose_stop(96.0, 100.0, 96.5), 96.5)            # an older, closer stop is kept
 
 
 class EnsembleTest(unittest.TestCase):
@@ -462,8 +469,8 @@ class DailyRunTest(TempFilesMixin, unittest.TestCase):
 
     def test_price_through_the_stop_sells_now(self):
         broker = FakeBroker()
-        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}, stops={"AAA": 145.0}), None)
-        broker.prices["AAA"] = 144.0          # fell through the stop while no order was live
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}, stops={"AAA": 142.0}), None)
+        broker.prices["AAA"] = 141.0          # fell through the stop while no order was live
         broker.day = "2026-11-17"
         state, _ = run.run_once(broker, ai_says({"AAA": 0.3}, stops={"AAA": 140.0}), state)
         self.assertNotIn("AAA", broker.shares)

@@ -16,6 +16,8 @@ Claude's part (bot/dt_ai.py): right after the scan it reads each candidate's num
 down and orders the rest. Without an answer the rules alone choose that day. At the close, the same rules
 without Claude are replayed on the day's minute prices, so the dashboard shows what Claude added or cost.
 
+Paused since 2026-12-07 (config.DT_TRADING): see paused_tick.
+
 Run with:  python -m bot.daytrade   (started every 15 minutes during US market hours, see README)
 Each run looks at the time and does what is due; running it twice never trades twice.
 """
@@ -621,6 +623,25 @@ def run_tick(broker, state: dict | None, env: Env, save: Callable[[dict], None])
     return state, "; ".join(messages) or "Nothing due now."
 
 
+def paused_tick(broker, state: dict | None, env: Env, save: Callable[[dict], None]) -> str:
+    """Day trading paused (config.DT_TRADING off): no scan, no Claude call, no purchase. Shares still held on
+    this account are sold while the market is open, so nothing is kept by mistake."""
+    held = _held(broker)
+    if not held:
+        return "Day trading paused: nothing held, nothing to do."
+    if state is None:  # never traded here: these shares are not ours to sell
+        return "Day trading paused: this account holds shares it never bought, left untouched."
+    clock = broker.clock()
+    if not clock.get("is_open"):
+        return "Day trading paused: positions held, sold when the market is open."
+    rec = day_record(state, ny_date(parse_ts(clock["timestamp"])))
+    symbols = sorted(held)
+    rec["leftovers"] += _sell_all(broker, env, symbols)
+    rec["notes"].append("day trading paused: sold " + ", ".join(symbols))
+    save(state)
+    return f"Day trading paused: sold {len(symbols)} position(s)."
+
+
 # --- what the dashboard shows ------------------------------------------------------------------
 def trades_from_fills(orders: list[dict], state: dict) -> tuple[list[dict], dict, dict]:
     """Every round trip since the start, first in first out, with both fee models at real size.
@@ -774,7 +795,7 @@ def settings_view() -> dict:
 def build_view(broker, state: dict | None, now: datetime) -> dict:
     """Everything the dashboard's day-trading section shows. Each part is fetched on its own."""
     payload = {"refreshed_at": iso_utc(now), "settings": settings_view(), "errors": [],
-               "status": "running" if state else "waiting"}
+               "status": ("running" if config.DT_TRADING else "paused") if state else "waiting"}
     if not state:
         return payload
     from . import live  # shares the benchmark download with the stock side
@@ -1023,6 +1044,11 @@ def main() -> None:
     config.check()
     env = Env(now=now, sleep=time.sleep, publish=publish, review=review_candidates)
     env.started = now()
+    if not config.DT_TRADING:
+        state = load_state()
+        print(paused_tick(broker, state, env, save_state))
+        write_view(build_view(broker, state, now()))
+        return
     deadline = env.started + timedelta(minutes=config.DT_MAX_RUN_MIN)
     state = load_state()
     for _ in range(12):  # each pass does what is due, then waits for the next step of the day

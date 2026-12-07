@@ -55,12 +55,14 @@ is late (see *Day trading side*).
    about in the news).
 5. **Orders and stop-losses.** Sells first, then buys in whole shares with the cash available (never
    borrows). Then every position gets a stop-loss order at Alpaca that sells it automatically during
-   market hours, between runs: Claude's price if usable, otherwise 8% below the price. **A stop is never
-   lowered**, only raised.
+   market hours, between runs: Claude's price if usable, otherwise 8% below the price. A stop closer than
+   5% to the price is moved down to 5% below it (since 2026-12-07: stops about 2% below the price sold ANDG
+   and HNGE the day they were bought). **A stop is never lowered**, only raised.
 6. The ledger (`state/ledger.json`), `report.md` and the dashboard data are saved in the repository.
 
-Rules enforced by code: long only, no borrowing, no shorting, changes under 1% of the portfolio
-ignored, a stop-loss under every position. Lucas chose **no loss limit on the whole test and no cap
+Rules enforced by code: long only, no borrowing, no shorting, changes under 3% of the portfolio
+ignored (1% until 2026-12-07: at $1 + 0.1% per order a small change costs more than it can bring), a
+stop-loss at least 5% below the price under every position. Lucas chose **no loss limit on the whole test and no cap
 per stock**. Stopped if the API budget is reached (then positions and stops simply stay).
 
 ## Money: what it costs and how it is counted
@@ -139,7 +141,15 @@ never trades). GitHub's timer can run a few minutes late.
 Or open `report.md` in the repository. The line that matters: **"the AI is AHEAD of / BEHIND
 buy-and-hold by $X after all costs"**.
 
-## Day trading side (since 2026-11-19)
+## Day trading side (2026-11-19 to 2026-12-07, now paused)
+
+**Paused on 2026-12-07 (Lucas's choice).** Its own test on past prices (2024 to November 2026) loses 95% with
+the fees above and 28% even with a no-commission broker; before any cost it made +45% against +53% for SPY.
+Its first 3 live trades all lost (-$18.89 at $1,000). While paused (`DT_TRADING = False` in
+[bot/config.py](bot/config.py)), each run makes no scan, no Claude call and no purchase; it sells anything
+still held on its account while the market is open, and still starts the stock-picking run when GitHub's
+timer is late, so keep the outside timer on. The dashboard keeps its history. The text below describes how
+it traded.
 
 A second, separate test on its **own paper account**: buy stocks that break out in the morning, sell
 everything before the close, never hold overnight. **Claude picks, rules trade**: at 9:35 Claude reads the

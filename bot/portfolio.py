@@ -74,12 +74,14 @@ def fit_buys_to_cash(buys: list[PlannedOrder], cash: float, prices: dict[str, fl
 
 
 def choose_stop(proposed: float | None, price: float, old: float | None) -> float:
-    """The stop-loss to keep: the AI's if usable, else 8% below the price; never lower than before."""
+    """The stop-loss to keep: the AI's if usable, else 8% below the price; never lower than before.
+    A usable stop closer than MIN_STOP_GAP (5%) to the price is moved down to that distance, so normal daily
+    swings do not sell a stock the day it is bought."""
     low, high = price * (1 - config.MAX_STOP_GAP), price * (1 - config.MIN_STOP_GAP)
-    if proposed is None or not math.isfinite(proposed) or proposed >= high or proposed <= 0:
+    if proposed is None or not math.isfinite(proposed) or proposed >= price or proposed <= 0:
         stop = price * (1 - config.DEFAULT_STOP)
     else:
-        stop = max(proposed, low)
+        stop = min(max(proposed, low), high)
     if old is not None and old > stop:
         stop = old
     return round(stop, 2)
