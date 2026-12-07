@@ -1,0 +1,25 @@
+name: tests
+
+# Offline unit tests on every pull request. No secrets, no broker, no Claude call: nothing here can trade.
+on:
+  pull_request: {}
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Claude client
+        run: pip install -q -r requirements.txt
+
+      - name: Offline tests
+        run: python -m unittest tests.test_bot tests.test_daytrade

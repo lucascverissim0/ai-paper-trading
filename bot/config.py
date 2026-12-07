@@ -44,9 +44,11 @@ LEVERAGED_WORDS = ("2x", "3x", "-1x", "-2x", "-3x", "ultrapro", "ultrashort", "p
                    "inverse", "daily target")
 
 # --- Risk rules enforced by code, whatever the AI says --------------------------
-MIN_TRADE_FRACTION = 0.01  # ignore changes smaller than 1% of the portfolio
+# 2026-12-07 (Lucas's choice): orders under 3% and stops under 5% removed. At $1 + 0.1% per order a small
+# change costs more than it can bring, and stops 2% below the price sold ANDG and HNGE the day they were bought.
+MIN_TRADE_FRACTION = 0.03  # ignore changes smaller than 3% of the portfolio
 DEFAULT_STOP = 0.08        # stop-loss 8% below the price when the AI gives none or an unusable one
-MIN_STOP_GAP = 0.005       # a stop must sit at least 0.5% below the current price
+MIN_STOP_GAP = 0.05        # a stop must sit at least 5% below the current price (a closer one is moved down to 5%)
 MAX_STOP_GAP = 0.50        # and at most 50% below it
 # No loss limit on the whole test and no cap per stock (Lucas's choice, 2026-11-13).
 
@@ -112,6 +114,11 @@ LIVE_DATA_PATH = os.environ.get("LIVE_DATA_PATH") or "docs/data/live.json"
 # Opening-range breakout on "stocks in play" (Zarattini, Barbon & Aziz, 2024), long only, no borrowing.
 # At 9:35 Claude reads each candidate's numbers and headlines and says which ones the rules may buy, best
 # first; the rules do the buying, the stop-loss and the selling. Every position is sold before the close.
+# Paused since 2026-12-07 (Lucas's choice): its own test on 2024-2026 prices loses 95% with Lucas's fees and
+# 28% even with a no-commission broker, and the first 3 live trades all lost. While paused, a run makes no
+# scan, no Claude call and no purchase; it still sells anything left on the account and still starts the
+# stock-picking run when GitHub's timer is late. Set to True to trade again.
+DT_TRADING = False
 DT_REAL_CAPITAL_USD = _float("DT_REAL_CAPITAL_USD", 1000.0)  # results restated at this size
 DT_MIN_PRICE = 5.0                 # the first 5-minute bar must open at $5 or more
 DT_MIN_AVG_VOLUME = 1_000_000      # shares a day, average of the last 14 days

@@ -509,6 +509,44 @@ class DayTest(unittest.TestCase):
         self.assertIn("BBB", r.broker.pos)
         self.assertEqual([o for o in r.broker.orders.values() if o["side"] == "sell"], [])
 
+    def test_paused_buys_nothing_and_sells_what_is_left(self):
+        r = new_run("09:00")
+        r.tick(ny("09:00"))  # a normal day, then a position left overnight on Monday's account
+        monday = "2026-11-23"
+        r.broker._fill("AAA", "buy", 10, 51.0, "market")
+        env = Env(now=r.clock.now, sleep=r.clock.sleep, pause=0)
+        r.clock.t = ny("09:00", monday).astimezone(timezone.utc)
+        self.assertIn("sold when the market is open", daytrade.paused_tick(r.broker, r.state, env, lambda s: None))
+        self.assertIn("AAA", r.broker.pos)
+        r.clock.t = ny("09:31", monday).astimezone(timezone.utc)
+        bought = sum(1 for o in r.broker.orders.values() if o["side"] == "buy")
+        msg = daytrade.paused_tick(r.broker, r.state, env, lambda s: None)
+        self.assertIn("sold 1 position", msg)
+        self.assertEqual(r.broker.pos, {})
+        self.assertEqual(sum(1 for o in r.broker.orders.values() if o["side"] == "buy"), bought)
+        self.assertEqual([x["symbol"] for x in r.day(monday)["leftovers"]], ["AAA"])
+        self.assertFalse(r.day(monday).get("scanned_at"))
+        self.assertIn("nothing to do", daytrade.paused_tick(r.broker, r.state, env, lambda s: None))
+
+    def test_paused_never_sells_shares_it_did_not_buy(self):
+        r = new_run("10:00")
+        r.broker._fill("BBB", "buy", 10, 40.0, "market")
+        env = Env(now=r.clock.now, sleep=r.clock.sleep, pause=0)
+        self.assertIn("left untouched", daytrade.paused_tick(r.broker, None, env, lambda s: None))
+        self.assertIn("BBB", r.broker.pos)
+
+    def test_paused_view_says_paused(self):
+        r = new_run("09:00")
+        r.tick(ny("09:00"))
+        old = config.DT_TRADING
+        try:
+            config.DT_TRADING = False
+            self.assertEqual(daytrade.build_view(r.broker, r.state, r.clock.now())["status"], "paused")
+            config.DT_TRADING = True
+            self.assertEqual(daytrade.build_view(r.broker, r.state, r.clock.now())["status"], "running")
+        finally:
+            config.DT_TRADING = old
+
     def test_holiday_and_too_early(self):
         r = new_run("09:00")
         r.broker.holidays.add(DAY)
