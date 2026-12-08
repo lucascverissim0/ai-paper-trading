@@ -262,6 +262,23 @@ class ScreenTest(unittest.TestCase):
     def test_too_short_history_is_skipped(self):
         self.assertIsNone(screener.stats_for("NEW", series("2026-11-16", 10, 20, 1e6, n=100)))
 
+    def test_closes_at_or_below_zero_in_the_last_year_are_skipped(self):
+        # Dividend-adjusted closes of a fund paying out more than its price: 3, 6 and 9 months ago below zero,
+        # under a year of history. This crashed the screen with a division by zero on 2026-12-08.
+        bars = series("2026-11-16", 10, 20, 1e6, n=230)
+        for i in (-64, -127, -190):
+            bars[i] = (bars[i][0], -0.5, bars[i][2])
+        self.assertIsNone(screener.stats_for("PAY", bars))
+        result = screener.screen({**self.bars, "PAY": bars}, {**self.names, "PAY": "Big Payout ETF"})
+        self.assertNotIn("PAY", result.stats)
+        self.assertEqual(len(result.stats), len(self.result.stats))
+        bars = series("2026-11-16", 10, 20, 1e6)
+        bars[-253] = (bars[-253][0], 0.0, bars[-253][2])       # the 12-month return's base
+        self.assertIsNone(screener.stats_for("PAY", bars))
+        bars[-253] = (bars[-253][0], 10.0, bars[-253][2])
+        bars[-254] = (bars[-254][0], -0.5, bars[-254][2])      # older than any close used: still screened
+        self.assertIsNotNone(screener.stats_for("PAY", bars))
+
 
 class WeightsAndOrdersTest(unittest.TestCase):
     def test_bad_values_dropped_no_cap_total_at_most_one(self):
