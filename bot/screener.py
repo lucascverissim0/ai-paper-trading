@@ -67,9 +67,11 @@ def stats_for(symbol: str, bars: Bars) -> Stats | None:
         return None
     closes = [c for _, c, _ in bars]
     volumes = [v for _, _, v in bars]
-    last = closes[-1]
-    if last <= 0:
+    # Every close used below must be above zero. Dividend-adjusted prices of funds that pay out more than
+    # their price over the years (some option-income ETFs) fall to zero or below in the past: skip those.
+    if not all(c > 0 for c in closes[-253:]):
         return None
+    last = closes[-1]
     year = closes[-252:]
     v50 = _mean(volumes[-50:])
     parts = [(_ret(closes, 63), 2), (_ret(closes, 126), 1), (_ret(closes, 189), 1), (_ret(closes, 252), 1)]
