@@ -27,7 +27,8 @@ Alpaca's paper-trading address and cannot place a real trade.
 ## How it works (version 3, since 2026-11-13)
 
 Every US trading day the **keeper** starts the run 30 minutes after the open (10:00 New York time), and once
-more 45 minutes later if that day's run saved nothing. A run never decides twice a day.
+more 45 minutes later if that day's run saved nothing. A run never decides twice a day. It starts the strategy
+orchestrator the same way one hour after the open (see *Strategy orchestrator*).
 
 Why a keeper (since 2026-12-08): GitHub's own timer started this project's runs 8 to 12 hours late, after the
 US close, so from 13 November to 4 December the run decided on only 5 of 16 trading days. The keeper
@@ -147,6 +148,43 @@ year), downtrend (below the 200-day average), pullback (above the 200-day, below
 
 Run it: *Actions* > *strategy-backtest* > *Run workflow* (a few minutes, no cost). It writes
 `docs/data/strategy_backtest.json`.
+
+**First run (2026-12-08)**, test period 2022-01-03 to 2026-12-07 at $1,000 after fees: kept are the
+Nasdaq-100 x2 trend (+73.9%, worst fall -41.7%), the Nasdaq-100 trend (+63.5%, -19.9%), defensive (a
+downtrend specialist) and the S&P 500 x2 trend (a calm-uptrend specialist); SPY held made +60.9% (-24.5%).
+The published S&P 500 trend rules did not beat SPY, so the two all-round winners carry the hindsight
+warning above. The regime switcher over all 10 made +102.2% but fell 51.0% at worst: it fails the gate.
+Full table on pull request #3.
+
+## Strategy orchestrator: Claude picks among the kept strategies (paper account 2, since 2026-12-08)
+
+[bot/orchestrator.py](bot/orchestrator.py), workflow `orchestrator-run`, started by the keeper one hour after
+the open of each trading day (after the stock-picking run, whose news briefing it reuses at no extra cost).
+
+- **What Claude decides:** how to split account 2 among the strategies the lab kept (weights in steps of 10%,
+  the rest in cash). Each strategy then runs its own rule exactly as in the lab: the code computes what it
+  holds each day, and the account trades when those holdings change and on the first trading day of each
+  month, as in the lab (whole shares, sells first, no borrowing, changes under 3% skipped, no stop-loss
+  orders: the rules are the exits).
+- **When:** the first trading day of each week, and when the market condition changes, at most 3 times a
+  week; between those days the split stays. Three independent answers, median weights, as on the stock side.
+  Claude sees each strategy's rule, its lab record by market condition, its live record, the market figures,
+  the economy and the day's news briefing.
+- **Without a usable answer:** Claude's last split stays; before its first split, the rule switcher's choice.
+  Weights must be fractions (0.3 for 30%): an answer in percent is not used.
+- **Measured against, on the same prices and fees:** each kept strategy alone, SPY held, and the rule switcher
+  over the same kept strategies (in each condition, the one that did best in it from 2017 to 2021). Claude
+  cannot be tested on past prices, so this live comparison is the only test of its added value. Alpaca's
+  paper accounts pay no dividends, so these lines leave dividends out too (the strategies still decide on
+  dividend-adjusted prices, exactly as in the lab). T-bills (BIL) pay their whole yield as dividends: while a
+  strategy parks in BIL, both the account and these lines show about 0% instead of about 4% a year.
+- **Cost:** about $0.30-0.60 per question to Claude, 1-3 questions a week; own budget **$20**
+  (`ORCH_API_BUDGET_USD`), checked at the worst case before every question. $60 + $15 + $20 stays within
+  the $200 credit.
+- **Safety:** it uses only paper account 2 (`DT_ALPACA_*` keys) and stops if those keys open the stock-picking
+  account, or if account 2 holds any share it did not buy itself.
+- **Real money:** these are US-listed ETFs (QQQ, QLD, SSO, IEF, GLD, BIL), which EU private investors usually
+  cannot buy; a real version would need European (UCITS) equivalents, and the 2x funds behave differently.
 
 ## History
 
@@ -321,4 +359,5 @@ python3 -m unittest tests.test_bot
 python3 -m unittest tests.test_daytrade
 python3 -m unittest tests.test_keeper
 python3 -m unittest tests.test_strategies
+python3 -m unittest tests.test_orchestrator
 ```

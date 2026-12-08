@@ -1,0 +1,62 @@
+name: orchestrator-run
+
+# The strategy orchestrator on paper account 2 (bot/orchestrator.py): Claude splits the account among the
+# strategies the strategy lab kept. Started by the keeper an hour after the open of each trading day; can be
+# started by hand too (it never decides twice a day, and does nothing while the market is closed).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: orchestrator-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    # Up to 2 answers that time out (3 tries of 5 minutes each) before the run gives up on Claude.
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The latest ledger, not the one from when the run was queued: an earlier run may have decided.
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Offline tests (stop if anything is broken)
+        run: python -m unittest tests.test_orchestrator
+
+      - name: Orchestrator on paper account 2
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DT_ALPACA_KEY_ID: ${{ secrets.DT_ALPACA_KEY_ID }}
+          DT_ALPACA_SECRET_KEY: ${{ secrets.DT_ALPACA_SECRET_KEY }}
+          # Only to check that account 2 is not the stock-picking account.
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -m bot.orchestrator
+
+      - name: Save the ledger and dashboard data
+        if: always()
+        run: |
+          git config user.name "orchestrator-run"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/orchestrator.json 2>/dev/null || true
+          git add docs/data/orchestrator.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Orchestrator $(date -u +%F)"
+            # Other runs may push at the same moment: replay on top of them and retry.
+            for i in 1 2 3 4 5; do
+              git pull -q --rebase -X theirs && git push -q && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
+          fi

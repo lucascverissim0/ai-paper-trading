@@ -7,8 +7,9 @@ run sleeps until something is due, starts it, and after about 5.5 hours queues t
 takes over (GitHub stops a job at 6 hours). The workflow's concurrency group keeps one keeper at a time.
 
 What it starts, as GitHub workflow runs:
-- daily-run 30 minutes after the open of each trading day, and once more 45 minutes later if that day's run
-  is still not saved (daily-run itself never decides twice a day);
+- daily-run (stock picking, account 1) 30 minutes after the open of each trading day, and orchestrator-run
+  (strategy orchestrator, account 2) 60 minutes after it; each once more 45 minutes later if its ledger still
+  has no entry for that day (neither run ever decides twice a day);
 - live-refresh every 15 minutes while the market is open, and once 5 minutes after the close.
 
 It reads the market calendar from Alpaca, places no order and calls no AI.
@@ -20,11 +21,24 @@ import json
 import os
 import subprocess
 import time
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Callable
 
 from . import config
 from .daytrade import Session, ny_date, parse_ts, sessions_between
+
+
+@dataclass(frozen=True)
+class Job:
+    """A run started once each trading day, and once more if its day is still not saved."""
+    workflow: str          # the GitHub workflow file
+    state_path: str        # its ledger on main: an entry for the day means the day is done
+    after_open_min: int    # first start this long after the open
+
+
+JOBS = (Job("daily-run.yml", config.STATE_PATH, config.KEEPER_DAILY_RUN_AFTER_OPEN_MIN),
+        Job("orchestrator-run.yml", config.ORCH_STATE_PATH, config.KEEPER_ORCH_RUN_AFTER_OPEN_MIN))
 
 
 # --- what is due (pure functions) --------------------------------------------------------------
@@ -34,20 +48,23 @@ def session_on(sessions: list[Session], now: datetime) -> Session | None:
     return next((s for s in sessions if s.day == day), None)
 
 
-def daily_run_window(now: datetime, session: Session | None) -> bool:
-    """True while the stock-picking run may be started today."""
+def daily_run_window(now: datetime, session: Session | None,
+                     after_open_min: int = config.KEEPER_DAILY_RUN_AFTER_OPEN_MIN) -> bool:
+    """True while a daily run may be started today: from `after_open_min` after the open until 45 minutes
+    before the close."""
     if session is None:
         return False
-    first = session.open + timedelta(minutes=config.KEEPER_DAILY_RUN_AFTER_OPEN_MIN)
+    first = session.open + timedelta(minutes=after_open_min)
     last = session.close - timedelta(minutes=config.KEEPER_DAILY_RUN_LAST_BEFORE_CLOSE_MIN)
     return first <= now < last
 
 
-def daily_run_due(now: datetime, session: Session | None, starts: list[datetime]) -> bool:
-    """Start the stock-picking run now? `starts`: when daily-run runs were created since today's open, by
-    anyone. At most KEEPER_DAILY_RUN_MAX_STARTS a day, KEEPER_DAILY_RUN_RETRY_MIN apart. The caller checks
-    first that today's run is not already saved."""
-    if not daily_run_window(now, session):
+def daily_run_due(now: datetime, session: Session | None, starts: list[datetime],
+                  after_open_min: int = config.KEEPER_DAILY_RUN_AFTER_OPEN_MIN) -> bool:
+    """Start a daily run now? `starts`: when runs of that workflow were created, by anyone (those before
+    today's open are ignored). At most KEEPER_DAILY_RUN_MAX_STARTS a day, KEEPER_DAILY_RUN_RETRY_MIN apart.
+    The caller checks first that today's run is not already saved."""
+    if not daily_run_window(now, session, after_open_min):
         return False
     today = [t for t in starts if t >= session.open]
     if len(today) >= config.KEEPER_DAILY_RUN_MAX_STARTS:
@@ -81,7 +98,7 @@ def refresh_due(now: datetime, session: Session | None, last: datetime | None) -
 
 
 def ran_on(ledger: dict | None, day: str) -> bool:
-    """True if the stock-picking run already saved this New York day (whatever it decided)."""
+    """True if a run's ledger already has this New York day (whatever it decided)."""
     return bool(ledger) and any(d.get("date") == day for d in ledger.get("days", []))
 
 
@@ -94,10 +111,11 @@ def merge_starts(own: list[datetime], listed: list[datetime]) -> list[datetime]:
 
 
 def keep(now: Callable[[], datetime], sleep: Callable[[float], None], sessions: list[Session],
-         ledger: Callable[[], dict | None], starts: Callable[[], list[datetime]],
+         ledger: Callable[[str], dict | None], starts: Callable[[str], list[datetime]],
          dispatch: Callable[[str], str], until: datetime,
-         say: Callable[[str], None] = lambda line: print(line, flush=True)) -> list[str]:
-    """Waits until `until`, starting what is due. Returns the log it also says. A failed start never raises."""
+         say: Callable[[str], None] = lambda line: print(line, flush=True), jobs: tuple = JOBS) -> list[str]:
+    """Waits until `until`, starting what is due. `ledger(path)` reads a ledger on main, `starts(workflow)`
+    lists when GitHub created that workflow's runs. Returns the log it also says. A failed start never raises."""
     log: list[str] = []
 
     def note(line: str) -> None:
@@ -105,9 +123,9 @@ def keep(now: Callable[[], datetime], sleep: Callable[[float], None], sessions: 
         say(line)
 
     last_refresh: datetime | None = None
-    saved_days: set[str] = set()
-    started: list[datetime] = []    # daily-run starts this run made (accepted by GitHub)
-    next_check = None               # GitHub is asked again only after this time
+    saved_days: dict[str, set[str]] = {j.workflow: set() for j in jobs}
+    started: dict[str, list[datetime]] = {j.workflow: [] for j in jobs}  # starts this run made (accepted)
+    next_check: dict[str, datetime | None] = {j.workflow: None for j in jobs}  # GitHub asked again after this
     while True:
         t = now()
         if t >= until:
@@ -116,20 +134,24 @@ def keep(now: Callable[[], datetime], sleep: Callable[[float], None], sessions: 
         if refresh_due(t, session, last_refresh):
             note(f"{t:%H:%M}Z live-refresh: {dispatch('live-refresh.yml')}")
             last_refresh = t
-        if (session is not None and session.day not in saved_days and daily_run_due(t, session, started)
-                and (next_check is None or t >= next_check)):
-            if ran_on(ledger(), session.day):
-                saved_days.add(session.day)
-                note(f"{t:%H:%M}Z daily-run: already saved for {session.day}")
-            elif daily_run_due(t, session, merge_starts(started, starts())):
-                result = dispatch("daily-run.yml")
-                note(f"{t:%H:%M}Z daily-run: {result}")
+        for job in jobs:
+            w, name = job.workflow, job.workflow.removesuffix(".yml")
+            if (session is None or session.day in saved_days[w]
+                    or not daily_run_due(t, session, started[w], job.after_open_min)
+                    or (next_check[w] is not None and t < next_check[w])):
+                continue
+            if ran_on(ledger(job.state_path), session.day):
+                saved_days[w].add(session.day)
+                note(f"{t:%H:%M}Z {name}: already saved for {session.day}")
+            elif daily_run_due(t, session, merge_starts(started[w], starts(w)), job.after_open_min):
+                result = dispatch(w)
+                note(f"{t:%H:%M}Z {name}: {result}")
                 if result == "started":
-                    started.append(t)
+                    started[w].append(t)
                 else:  # GitHub refused or did not answer: try again a little later
-                    next_check = t + timedelta(minutes=config.KEEPER_RECHECK_MIN)
+                    next_check[w] = t + timedelta(minutes=config.KEEPER_RECHECK_MIN)
             else:  # started by another run a moment ago, or twice already today
-                next_check = t + timedelta(minutes=config.KEEPER_RECHECK_MIN)
+                next_check[w] = t + timedelta(minutes=config.KEEPER_RECHECK_MIN)
         sleep(max(1.0, min(config.KEEPER_CHECK_SECONDS, (until - now()).total_seconds())))
     return log
 
@@ -144,21 +166,21 @@ def gh_dispatch(workflow: str) -> str:
     return "started"
 
 
-def gh_daily_run_starts() -> list[datetime]:
-    """When the latest daily-run runs were created (any trigger)."""
+def gh_run_starts(workflow: str) -> list[datetime]:
+    """When the latest runs of a workflow were created (any trigger)."""
     try:
-        out = subprocess.run(["gh", "run", "list", "--workflow", "daily-run.yml", "--limit", "20",
+        out = subprocess.run(["gh", "run", "list", "--workflow", workflow, "--limit", "20",
                               "--json", "createdAt"], check=True, capture_output=True, text=True, timeout=60)
         return [parse_ts(r["createdAt"]) for r in json.loads(out.stdout)]
     except Exception:
         return []
 
 
-def main_ledger() -> dict | None:
-    """The stock-picking ledger as it is now on GitHub (other runs push it during the day)."""
+def main_ledger(path: str = config.STATE_PATH) -> dict | None:
+    """A ledger as it is now on GitHub (other runs push it during the day)."""
     try:
         subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True, capture_output=True, timeout=120)
-        out = subprocess.run(["git", "show", f"origin/main:{config.STATE_PATH}"], check=True,
+        out = subprocess.run(["git", "show", f"origin/main:{path}"], check=True,
                              capture_output=True, text=True, timeout=60)
         return json.loads(out.stdout)
     except Exception:
@@ -166,7 +188,7 @@ def main_ledger() -> dict | None:
 
 
 def link(now: Callable[[], datetime], sleep: Callable[[float], None], broker,
-         ledger: Callable[[], dict | None], starts: Callable[[], list[datetime]],
+         ledger: Callable[[str], dict | None], starts: Callable[[str], list[datetime]],
          dispatch: Callable[[str], str], say: Callable[[str], None] = lambda line: print(line, flush=True)) -> None:
     """One keeper run: read the market calendar, keep until the hand-over time, then queue the next keeper run.
     The run fails (GitHub emails the owner) if Alpaca refuses the keys, or if the calendar stayed unreadable
@@ -214,7 +236,7 @@ def main() -> None:
         print("The keeper runs on GitHub only: nothing to do here.")
         return
     broker = AlpacaPaper(os.environ.get("ALPACA_KEY_ID", ""), os.environ.get("ALPACA_SECRET_KEY", ""))
-    link(lambda: datetime.now(timezone.utc), time.sleep, broker, main_ledger, gh_daily_run_starts, gh_dispatch)
+    link(lambda: datetime.now(timezone.utc), time.sleep, broker, main_ledger, gh_run_starts, gh_dispatch)
 
 
 if __name__ == "__main__":

@@ -285,12 +285,13 @@ def evaluate(table: Table, series: list, bounds: tuple[int, int], capital: float
 
 
 def switcher_map(design: dict[str, dict]) -> dict[str, str]:
-    """Regime -> strategy with the best design-period return in that regime (seen at least MIN_REGIME_DAYS);
-    the best design-period strategy overall for a regime seen less."""
-    overall = max(sorted(STRATEGIES), key=lambda k: design[k]["metrics"]["total_return"])
+    """Regime -> the strategy of `design` (key -> design-period result) with the best return in that regime
+    (seen at least MIN_REGIME_DAYS); the best design-period strategy overall for a regime seen less."""
+    keys = sorted(design)
+    overall = max(keys, key=lambda k: design[k]["metrics"]["total_return"])
     mapping = {}
     for r in regime.REGIMES:
-        rows = [(design[k]["by_regime"][r]["return"], k) for k in sorted(STRATEGIES)
+        rows = [(design[k]["by_regime"][r]["return"], k) for k in keys
                 if design[k]["by_regime"].get(r, {}).get("days", 0) >= MIN_REGIME_DAYS]
         mapping[r] = max(rows)[1] if rows else overall
     return mapping
@@ -428,16 +429,17 @@ def _count(labels: list) -> dict:
 
 
 # --- running it on GitHub --------------------------------------------------------------------------------
-def fetch_bars(broker, symbols: list[str], start: str, end: str) -> tuple[dict, str]:
+def fetch_bars(broker, symbols: list[str], start: str, end: str, adjustment: str = "all") -> tuple[dict, str]:
+    """Daily bars; adjustment "all" (splits and dividends, as an investor earns) or "split" (no dividends)."""
     from .alpaca import AlpacaError
 
     feed = config.BARS_FEED
     try:
-        return broker.bars(symbols, "1Day", start, end, feed, adjustment="all"), feed
+        return broker.bars(symbols, "1Day", start, end, feed, adjustment=adjustment), feed
     except AlpacaError as e:
         if feed == "iex" or not any(k in str(e) for k in ("403", "subscription", "permit")):
             raise
-        return broker.bars(symbols, "1Day", start, end, "iex", adjustment="all"), "iex"
+        return broker.bars(symbols, "1Day", start, end, "iex", adjustment=adjustment), "iex"
 
 
 def main() -> None:

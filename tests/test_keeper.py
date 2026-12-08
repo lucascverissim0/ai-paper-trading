@@ -39,29 +39,34 @@ class FakeClock:
         self.t += timedelta(seconds=seconds)
 
 
+DAILY, ORCH = "daily-run.yml", "orchestrator-run.yml"
+LEDGERS = {config.STATE_PATH: DAILY, config.ORCH_STATE_PATH: ORCH}
+
+
 class FakeGitHub:
-    """Records starts; a started daily-run saves its day in the ledger after `saves_after` minutes."""
+    """Records starts; a started daily run saves its day in its ledger after `saves_after` minutes."""
 
     def __init__(self, clock: FakeClock, saves_after: float | None = 15, fail: bool = False):
         self.clock, self.saves_after, self.fail = clock, saves_after, fail
         self.calls: list[tuple[datetime, str]] = []
-        self.other_starts: list[datetime] = []   # daily-run runs started by someone else
-        self.saved_at: datetime | None = None
+        self.other_starts: dict[str, list[datetime]] = {DAILY: [], ORCH: []}   # runs started by someone else
+        self.saved_at: dict[str, datetime | None] = {DAILY: None, ORCH: None}
 
     def dispatch(self, workflow: str) -> str:
         self.calls.append((self.clock.now(), workflow))
-        if workflow == "daily-run.yml" and self.saves_after is not None and self.saved_at is None:
-            self.saved_at = self.clock.now() + timedelta(minutes=self.saves_after)
+        if workflow in self.saved_at and self.saves_after is not None and self.saved_at[workflow] is None:
+            self.saved_at[workflow] = self.clock.now() + timedelta(minutes=self.saves_after)
         return "not started (CalledProcessError)" if self.fail else "started"
 
-    def starts(self) -> list[datetime]:
+    def starts(self, workflow: str) -> list[datetime]:
         """As GitHub lists them: a run is stamped a few seconds after it was asked for; refused ones are absent."""
-        own = [t + timedelta(seconds=7) for t, w in self.calls if w == "daily-run.yml" and not self.fail]
-        return own + [t for t in self.other_starts if t <= self.clock.now()]
+        own = [t + timedelta(seconds=7) for t, w in self.calls if w == workflow and not self.fail]
+        return own + [t for t in self.other_starts.get(workflow, []) if t <= self.clock.now()]
 
-    def ledger(self) -> dict:
-        if self.saved_at is not None and self.clock.now() >= self.saved_at:
-            return {"days": [{"date": FRIDAY, "decision_status": "ok"}]}
+    def ledger(self, path: str) -> dict:
+        saved = self.saved_at[LEDGERS[path]]
+        if saved is not None and self.clock.now() >= saved:
+            return {"days": [{"date": FRIDAY, "status": "ok"}]}
         return {"days": [{"date": "2026-11-19"}]}
 
     def runs(self, workflow: str) -> list[datetime]:
@@ -90,6 +95,8 @@ class PureRulesTest(unittest.TestCase):
         self.assertTrue(keeper.daily_run_window(ny("12:14", HALF_DAY), half))
         self.assertFalse(keeper.daily_run_window(ny("12:15", HALF_DAY), half))
         self.assertFalse(keeper.daily_run_window(ny("10:00"), None))
+        self.assertFalse(keeper.daily_run_window(ny("10:29"), s, 60))     # the orchestrator: an hour after the open
+        self.assertTrue(keeper.daily_run_window(ny("10:30"), s, 60))
 
     def test_daily_run_due(self):
         s = session()
@@ -130,6 +137,7 @@ class ChainTest(unittest.TestCase):
         gh = FakeGitHub(clock)
         log = run_day(gh, clock, ny("18:00"))
         self.assertEqual(gh.runs("daily-run.yml"), [ny("10:00")])
+        self.assertEqual(gh.runs("orchestrator-run.yml"), [ny("10:30")])
         refreshes = gh.runs("live-refresh.yml")
         self.assertEqual(len(refreshes), 27)
         self.assertEqual(refreshes[0], ny("09:45"))
@@ -142,26 +150,28 @@ class ChainTest(unittest.TestCase):
         gh = FakeGitHub(clock, saves_after=None)
         run_day(gh, clock, ny("18:00"))
         self.assertEqual(gh.runs("daily-run.yml"), [ny("10:00"), ny("10:45")])
+        self.assertEqual(gh.runs("orchestrator-run.yml"), [ny("10:30"), ny("11:15")])
 
     def test_already_saved_starts_nothing(self):
         clock = FakeClock(ny("08:00"))
         gh = FakeGitHub(clock)
-        gh.saved_at = ny("07:00")
+        gh.saved_at[DAILY] = ny("07:00")
         run_day(gh, clock, ny("18:00"))
         self.assertEqual(gh.runs("daily-run.yml"), [])
+        self.assertEqual(gh.runs("orchestrator-run.yml"), [ny("10:30")])   # each run has its own ledger
 
     def test_started_by_someone_else(self):
         clock = FakeClock(ny("08:00"))
         gh = FakeGitHub(clock)
-        gh.other_starts = [ny("09:58")]       # e.g. GitHub's own timer, for once on time
-        gh.saved_at = ny("10:20")
+        gh.other_starts[DAILY] = [ny("09:58")]       # e.g. GitHub's own timer, for once on time
+        gh.saved_at[DAILY] = ny("10:20")
         run_day(gh, clock, ny("18:00"))
         self.assertEqual(gh.runs("daily-run.yml"), [])
 
     def test_a_link_starting_mid_day_after_the_first_start(self):
         clock = FakeClock(ny("10:20"))
         gh = FakeGitHub(clock, saves_after=None)
-        gh.other_starts = [ny("10:00")]       # made by the previous keeper run, nothing saved
+        gh.other_starts[DAILY] = [ny("10:00")]       # made by the previous keeper run, nothing saved
         run_day(gh, clock, ny("12:00"))
         self.assertEqual(gh.runs("daily-run.yml"), [ny("10:45")])
 
@@ -176,6 +186,7 @@ class ChainTest(unittest.TestCase):
         gh = FakeGitHub(clock, saves_after=None, fail=True)
         log = run_day(gh, clock, ny("12:00"))
         self.assertEqual(gh.runs("daily-run.yml"), [ny("10:00") + timedelta(minutes=5 * k) for k in range(24)])
+        self.assertEqual(gh.runs("orchestrator-run.yml"), [ny("10:30") + timedelta(minutes=5 * k) for k in range(18)])
         self.assertTrue(any("not started" in line for line in log))
 
     def test_merge_starts(self):
@@ -188,9 +199,10 @@ class ChainTest(unittest.TestCase):
         monday = "2026-11-23"
         clock = FakeClock(ny("20:00"))
         gh = FakeGitHub(clock)
-        gh.saved_at = ny("10:20")             # Friday already saved
+        gh.saved_at = {DAILY: ny("10:20"), ORCH: ny("10:50")}   # Friday already saved
         run_day(gh, clock, ny("10:01", monday), sessions=[session(), session(monday)])
         self.assertEqual(gh.runs("daily-run.yml"), [ny("10:00", monday)])
+        self.assertEqual(gh.runs("orchestrator-run.yml"), [])              # not due before 10:30
 
 
 class FakeCalendarBroker:
@@ -266,6 +278,9 @@ class MainTest(unittest.TestCase):
         timeout = int(re.search(r"timeout-minutes:\s*(\d+)", workflow.read_text()).group(1))
         self.assertLessEqual(config.KEEPER_LINK_MIN + 10, timeout)  # time left to queue the next run
         self.assertGreater(config.KEEPER_LINK_MIN, config.KEEPER_MIN_LIFE_FOR_HANDOVER_MIN)
+        for job in keeper.JOBS:   # every run the keeper starts exists and can be started by hand
+            text = (workflow.parent / job.workflow).read_text()
+            self.assertIn("workflow_dispatch", text, job.workflow)
 
 
 if __name__ == "__main__":
