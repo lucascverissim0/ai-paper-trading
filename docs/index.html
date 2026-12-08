@@ -1072,6 +1072,125 @@ function DayTradingTab({ dt, bt }) {
   </div>`;
 }
 
+// --- strategies tab: Claude splits paper account 2 among the strategies the lab kept ----------------
+const stName = (o, k) => ((o && o.names) || {})[k] || k;
+const mixText = (o, mix) => {
+  const parts = Object.entries(mix || {}).filter(([, w]) => w > 0).sort((a, b) => b[1] - a[1]);
+  return parts.length ? parts.map(([k, w]) => stName(o, k) + " " + Math.round(w * 100) + "%").join(", ") : "all cash";
+};
+const ST_ROLE = (r) => r.kind === "benchmark" ? "reference" : r.kind === "mix" ? "reference"
+  : r.kind === "switcher" ? (r.kept ? "rule switcher · passes" : "rule switcher · fails the gate")
+  : r.kept ? "kept · " + (r.as || "") : "dropped";
+const ST_ORDER = (r) => (r.kind === "strategy" ? (r.kept ? 0 : 1) : 2);
+const DECISION_TEXT = { ok: "answered", no_consensus: "no usable answer", budget_reached: "budget used up" };
+
+function LabTable({ o }) {
+  const lab = o.lab || {}, regimes = o.regimes || [], labels = o.regime_labels || {};
+  const rows = [...(lab.rows || [])].sort((a, b) => ST_ORDER(a) - ST_ORDER(b) || (b.return || 0) - (a.return || 0));
+  if (!rows.length) return html`<p class="sub">The strategy lab has not run yet.</p>`;
+  return html`<div class="table"><table>
+    <thead><tr><th>Strategy</th><th>Lab verdict</th><th class="num hl">Test return</th><th class="num">Worst fall</th>
+      ${regimes.map((g) => html`<th key=${g} class="num">${labels[g] || g}</th>`)}</tr></thead>
+    <tbody>${rows.map((r) => html`<tr key=${r.key}>
+      <td title=${r.rule || ""}><b>${r.label}</b>${r.why && html`<div class="sub small">${r.why}</div>`}</td>
+      <td>${ST_ROLE(r)}</td>
+      <td class=${"num hl " + tone(r.return)}>${pct(r.return, 1)}</td>
+      <td class="num">${pct(isNum(r.max_fall) ? -r.max_fall : null, 1)}</td>
+      ${regimes.map((g) => html`<td key=${g} class=${"num " + tone((r.by_regime || {})[g])}>${pct((r.by_regime || {})[g], 1)}</td>`)}
+    </tr>`)}</tbody></table></div>`;
+}
+
+function StrategiesTab({ o }) {
+  const [allDays, setAllDays] = useState(false);
+  const intro = html`<p class="sub">Paper account 2. Fixed-rule ETF strategies were tested on past prices (the strategy lab, below); a strategy is kept if its worst fall stayed within 50% and it beat both SPY and T-bills after fees on 2022-2026, overall or in a market condition it is meant for. Claude splits the account among them on the first trading day of each week and when the market condition changes; each strategy then follows its own rule. A rule switcher (in each market condition, the kept strategy that did best in it in 2017-2021) runs beside it on the same prices and fees: Claude is worth its cost only if it beats the switcher and SPY.</p>`;
+  if (!o || !o.started) return html`<div>
+    <div class="pills"><span class="pill"><i></i>Strategies · not started yet</span></div>
+    <section id="st-overview" class="card hero"><h2>Claude picks among tested strategies · not started yet</h2>${intro}
+      <p class="sub small mt">It starts one hour after the open of the next trading day.</p></section>
+    <h2 class="sect" id="st-today">Today</h2><div class="card"><p class="sub">Appears after the first run.</p></div>
+    <h2 class="sect" id="st-lab">Strategy lab</h2><div class="card">${o && o.lab ? html`<${LabTable} o=${o} />` : html`<p class="sub">Appears with the first run.</p>`}</div>
+    <h2 class="sect" id="st-days">Days</h2><div class="card"><p class="sub">Appears after the first run.</p></div>
+  </div>`;
+  const a = o.account || {}, cap = a.real_capital || 1000, kept = o.kept || [];
+  const curve = (o.curve || []).map((p) => ({ ...p, label: p.date }));
+  const last = curve[curve.length - 1] || {};
+  const value = isNum(a.value_now) ? a.value_now : last.account;
+  const gain = isNum(value) ? value - cap : null;
+  const vs = (k) => (isNum(last[k]) ? last[k] - cap : null);
+  const lines = [{ key: "account", label: "Claude's split, after all costs", color: "var(--good)" },
+    { key: "switcher", label: "Rule switcher", color: "var(--gold)" },
+    { key: "spy_hold", label: "SPY held", color: "var(--spy)" }]
+    .concat(kept.map((k, i) => ({ key: k, label: stName(o, k) + " alone", color: PALETTE[(i + 3) % PALETTE.length], thin: true })));
+  const ask = o.last_ask, choice = o.last_choice, f = o.features || {}, figures = o.figures || {};
+  const targets = Object.entries(o.targets || {}).sort((x, y) => y[1] - x[1]);
+  const cash = Math.max(0, 1 - targets.reduce((t, [, w]) => t + w, 0));
+  const days = [...(o.days || [])].reverse();
+  const shownDays = allDays ? days : days.slice(0, 10);
+
+  return html`<div>
+    <div class="pills">
+      <span class="pill good"><i></i>Running on paper account 2</span>
+      <span class="pill">Paper money · Claude splits, rules trade</span>
+      <span class="pill">Since ${shortDate(o.start_date)} · ${(o.days || []).length} trading day${(o.days || []).length === 1 ? "" : "s"} · Claude ${usd(a.api_cost || 0)} of ${usd(a.api_budget || 0)}</span>
+    </div>
+    <section id="st-overview" class="card hero">
+      <div class="herohead">
+        <div>
+          <div class="eyebrow">Account value · after every cost · on ${usd(cap).replace(".00", "")} · at the run of ${o.updated_at}</div>
+          <div class="big mono">${isNum(value) ? usd(value) : NA}</div>
+          <div class="delta"><span class=${tone(gain)}>${usd(gain, true)} (${pct(isNum(gain) ? gain / cap : null)}) <em>since start</em></span></div>
+        </div>
+        <div class="versus">
+          <div><div class="k"><i style=${{ background: "var(--good)" }}></i>Claude's split</div><div class=${"n mono " + tone(vs("account"))}>${pct(isNum(vs("account")) ? vs("account") / cap : null)}</div><div class="meta">at the last close</div></div>
+          <div><div class="k"><i style=${{ background: "var(--gold)" }}></i>Rule switcher</div><div class=${"n mono " + tone(vs("switcher"))}>${pct(isNum(vs("switcher")) ? vs("switcher") / cap : null)}</div><div class="meta">same strategies</div></div>
+          <div><div class="k"><i style=${{ background: "var(--spy)" }}></i>SPY held</div><div class=${"n mono " + tone(vs("spy_hold"))}>${pct(isNum(vs("spy_hold")) ? vs("spy_hold") / cap : null)}</div><div class="meta">same fees</div></div>
+        </div>
+      </div>
+      ${curve.length === 0 ? html`<p class="sub mt">The comparison lines start after the first completed trading day.</p>`
+        : html`<${LineChart} points=${curve} lines=${lines} baseline=${cap} format=${(v) => usd(v)} aria="Claude's split against the rule switcher, SPY and each kept strategy" />`}
+      <p class="sub small">Values at each close, as if ${usd(cap).replace(".00", "")} were invested, after the owner's fees ($1 + 0.1% per order) and, for Claude, its API cost. Lines other than Claude's are simulated from the first day at the open, on the same prices, without dividends (the paper account receives none).</p>
+    </section>
+
+    <h2 class="sect" id="st-today">Today · ${o.today}</h2>
+    <div class="two">
+      <div class="card">
+        <h2>Market condition · ${o.regime_label || "unknown"}</h2>
+        ${Object.entries(figures).map(([k, label]) => html`<div key=${k} class="row"><span>${label}</span><b class=${"mono " + (k === "spy_vol_20d" ? "" : tone(f[k]))}>${pct(f[k], 1, k !== "spy_vol_20d")}</b></div>`)}
+        <p class="sub small mt">Read from SPY after the close of ${f.date || "the last trading day"}. First match wins: crisis (20-day volatility above 30%), downtrend (below the 200-day average), pullback (below the 50-day average), nervous uptrend (volatility above 15%), calm uptrend.</p>
+      </div>
+      <div class="card">
+        <h2>The split · ${o.mix_source || ""}</h2>
+        <div class="row"><span><b>${mixText(o, o.mix)}</b></span><span></span></div>
+        ${targets.map(([sym, w]) => html`<div key=${sym} class="hold"><div class="row flat"><span><b>${sym}</b></span><span class="mono">${(w * 100).toFixed(1)}%</span></div>
+          <div class="barwrap"><div style=${{ width: Math.min(100, w * 100) + "%", background: "var(--ai)" }}></div></div></div>`)}
+        <div class="row flat"><span class="sub">Cash</span><span class="mono">${(cash * 100).toFixed(1)}%</span></div>
+        ${choice && html`<p class="sub small mt">Claude, ${choice.date}: ${choice.rationale}</p>`}
+        <p class="sub small">Rule switcher today: ${o.switcher ? stName(o, o.switcher) : "nothing"}.${ask ? " Last question to Claude: " + ask.date + " (" + ask.why + "), " + (DECISION_TEXT[ask.decision_status] || ask.decision_status) + ", " + usd(ask.api_cost_usd || 0) + "." : ""}</p>
+      </div>
+    </div>
+
+    <h2 class="sect" id="st-lab">Strategy lab · rules tested on past prices</h2>
+    <div class="card">
+      <p class="sub small mb">Design period ${((o.lab || {}).periods || {}).design ? o.lab.periods.design.join(" to ") : "?"}, test period ${((o.lab || {}).periods || {}).test ? o.lab.periods.test.join(" to ") : "?"}, $1,000 after the owner's fees and 0.05% slippage; returns by market condition are over the test period. The Nasdaq-100 versions were chosen after a decade in which the Nasdaq-100 led: their results may be flattered by that choice. Hover a name for its rule.</p>
+      <${LabTable} o=${o} />
+    </div>
+
+    <h2 class="sect" id="st-days">Days</h2>
+    <div class="card">
+      <div class="table"><table>
+        <thead><tr><th>Date</th><th>Condition</th><th>Claude</th><th>Split</th><th class="num">Orders</th><th class="num">API</th></tr></thead>
+        <tbody>${shownDays.map((d) => html`<tr key=${d.date}><td>${d.date}</td><td>${(o.regime_labels || {})[d.regime] || d.regime || d.status}</td>
+          <td>${d.asked ? (DECISION_TEXT[d.decision_status] || d.decision_status) + " (" + d.why + ")"
+            : d.decision_status === "budget_reached" ? "not asked: API budget used up (" + d.why + ")"
+            : d.why ? (d.why.includes("not asked") ? d.why : "not asked (" + d.why + ")") : "-"}</td>
+          <td>${d.status === "ok" ? mixText(o, d.mix) : d.status}</td><td class="num">${(d.orders || []).length}</td><td class="num">${usd(d.api_cost_usd || 0)}</td></tr>`)}</tbody>
+      </table></div>
+      <${More} total=${days.length} shown=${10} open=${allDays} setOpen=${setAllDays} what="days" />
+    </div>
+    <p class="foot">Paper money only. Claude cannot be tested on past prices (it knows how they ended), so its added value shows only here, live, and needs months. Dividends are included in the lab, left out live. These US-listed ETFs are usually not available to EU private investors. Last update ${o.updated_at}.</p>
+  </div>`;
+}
+
 // --- investments tab -------------------------------------------------------------------------------
 function stockNow(d, live) {
   const cap = d.settings.real_capital_usd, curve = dailyCurve(d, live), last = curve[curve.length - 1] || {};
@@ -1172,28 +1291,28 @@ function InvestmentsTab({ d, live }) {
 }
 
 // --- the page: one header, both results side by side, then one tab at a time ----------------------
-function BothStrip({ stock, dt, tab, choose }) {
-  const cap = dt && dt.settings ? dt.settings.real_capital_usd : null;
-  const curve = (dt && dt.curve) || [];
-  const last = curve[curve.length - 1];
-  if (!cap || !last || !isNum(last.after_a)) return null;
-  const total = stock.value + last.after_a, both = stock.cap + cap;
+function BothStrip({ stock, o, tab, choose }) {
+  const a = (o && o.started && o.account) || {};
+  const cap = a.real_capital, value = a.value_now, ready = isNum(cap) && isNum(value);
+  const total = ready ? stock.value + value : null, both = ready ? stock.cap + cap : null;
   return html`<div class="stats both">
     <${Stat} label="Investments · Claude picks stocks" value=${usd(stock.value)} cls=${tone(stock.value - stock.cap)} note=${pct(stock.value / stock.cap - 1) + " after all costs"} active=${tab === "invest"} onClick=${() => choose("invest")} />
-    <${Stat} label="Day trading · Claude + rules" value=${usd(last.after_a)} cls=${tone(last.after_a - cap)} note=${pct(last.after_a / cap - 1) + " after your fees"} active=${tab === "day"} onClick=${() => choose("day")} />
-    <${Stat} label=${"Both, on " + usd(both).replace(".00", "")} value=${usd(total)} cls=${tone(total - both)} note=${usd(total - both, true) + " (" + pct(total / both - 1) + ")"} />
+    <${Stat} label="Strategies · Claude splits, rules trade" value=${ready ? usd(value) : NA} cls=${ready ? tone(value - cap) : ""} note=${ready ? pct(value / cap - 1) + " after all costs, at its run of " + o.updated_at : "starts at the next trading day's run"} active=${tab === "strat"} onClick=${() => choose("strat")} />
+    ${ready && html`<${Stat} label=${"Both, on " + usd(both).replace(".00", "")} value=${usd(total)} cls=${tone(total - both)} note=${usd(total - both, true) + " (" + pct(total / both - 1) + ")"} />`}
   </div>`;
 }
 
-const TABS = [["invest", "Investments"], ["day", "Day trading"]];
+const TABS = [["invest", "Investments"], ["strat", "Strategies"], ["day", "Day trading (retired)"]];
 const SECTIONS = {
   invest: [["overview", "Overview"], ["positions", "Positions"], ["performance", "Performance"], ["news", "Decisions & news"]],
+  strat: [["st-overview", "Overview"], ["st-today", "Today"], ["st-lab", "Strategy lab"], ["st-days", "Days"]],
   day: [["dt-overview", "Overview"], ["dt-positions", "Positions"], ["dt-performance", "Performance"], ["dt-news", "Decisions & news"]],
 };
-const TAB_HASH = { invest: "investments", day: "day-trading" };
+const TAB_HASH = { invest: "investments", strat: "strategies", day: "day-trading" };
 const tabOfHash = (hash) => {
   const h = (hash || "").replace(/^#/, "");
   if (h === "day-trading" || h === "daytrading" || h.startsWith("dt-")) return "day";
+  if (h === "strategies" || h.startsWith("st-")) return "strat";
   if (h === "investments" || SECTIONS.invest.some(([k]) => k === h)) return "invest";
   return null;
 };
@@ -1201,8 +1320,8 @@ const savedTab = () => { try { return localStorage.getItem("dashboard-tab"); } c
 
 const RANGES = [["1D", 0], ["1W", 5], ["1M", 21], ["3M", 63], ["ALL", Infinity]];
 
-function Dashboard({ d, live, dt, bt }) {
-  const [tab, setTab] = useState(() => tabOfHash(location.hash) || (savedTab() === "day" ? "day" : "invest"));
+function Dashboard({ d, live, dt, bt, o }) {
+  const [tab, setTab] = useState(() => tabOfHash(location.hash) || (TAB_HASH[savedTab()] ? savedTab() : "invest"));
   useEffect(() => {
     const onHash = () => { const t = tabOfHash(location.hash); if (t) setTab(t); };
     window.addEventListener("hashchange", onHash);
@@ -1212,7 +1331,7 @@ function Dashboard({ d, live, dt, bt }) {
   }, []);
   useEffect(() => {
     try { localStorage.setItem("dashboard-tab", tab); } catch (e) { /* private window: not remembered */ }
-    document.title = "AI Trading Desk · " + (tab === "day" ? "Day trading" : "Investments");
+    document.title = "AI Trading Desk · " + ({ day: "Day trading", strat: "Strategies" }[tab] || "Investments");
   }, [tab]);
   const choose = (t) => {
     if (t !== tab) {
@@ -1225,14 +1344,15 @@ function Dashboard({ d, live, dt, bt }) {
 
   return html`<div>
     <header class="top"><div class="topin">
-      <div class="brand"><span class="logo"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 10 L5 6 L8 8 L13 2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h1>AI TRADING DESK <small>· ${tab === "day" ? "Claude + rules, in and out each day" : "Claude vs S&P 500"}</small></h1></div>
+      <div class="brand"><span class="logo"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 10 L5 6 L8 8 L13 2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h1>AI TRADING DESK <small>· ${{ day: "Claude + rules, in and out each day (retired)", strat: "Claude picks among tested strategies" }[tab] || "Claude vs S&P 500"}</small></h1></div>
       <div class="tabs" role="tablist" aria-label="Dashboard">${TABS.map(([k, label]) => html`<button key=${k} role="tab" aria-selected=${tab === k}
         class=${tab === k ? "on" : ""} onClick=${() => choose(k)}>${label}</button>`)}</div>
       <nav class="nav">${SECTIONS[tab].map(([k, label]) => html`<a key=${k} href=${"#" + k}>${label}</a>`)}</nav>
     </div></header>
 
-    <${BothStrip} stock=${stock} dt=${dt} tab=${tab} choose=${choose} />
+    <${BothStrip} stock=${stock} o=${o} tab=${tab} choose=${choose} />
     <div role="tabpanel" hidden=${tab !== "invest"}><${InvestmentsTab} d=${d} live=${live} /></div>
+    <div role="tabpanel" hidden=${tab !== "strat"}><${StrategiesTab} o=${o} /></div>
     <div role="tabpanel" hidden=${tab !== "day"}><${DayTradingTab} dt=${dt} bt=${bt} /></div>
   </div>`;
 }
@@ -1244,15 +1364,16 @@ function App() {
     const getJson = (url) => fetch(url + "?t=" + Date.now(), { cache: "no-store" })
       .then((r) => (r.status === 404 ? null : r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))));
     const load = () => Promise.all([getJson("data/dashboard.json"), getJson("data/live.json").catch(() => null),
-      getJson("data/daytrade.json").catch(() => null), getJson("data/daytrade_backtest.json").catch(() => null)])
-      .then(([data, live, dt, bt]) => alive && setState({ data, live, dt, bt }))
+      getJson("data/daytrade.json").catch(() => null), getJson("data/daytrade_backtest.json").catch(() => null),
+      getJson("data/orchestrator.json").catch(() => null)])
+      .then(([data, live, dt, bt, o]) => alive && setState({ data, live, dt, bt, o }))
       .catch((e) => alive && setState((prev) => ({ ...prev, loading: false, error: e.message })));
     load();
     const id = setInterval(load, REFRESH_MS);
     return () => { alive = false; clearInterval(id); };
   }, []);
 
-  if (state.data) return html`<${Dashboard} d=${state.data} live=${state.live} dt=${state.dt} bt=${state.bt} />`;
+  if (state.data) return html`<${Dashboard} d=${state.data} live=${state.live} dt=${state.dt} bt=${state.bt} o=${state.o} />`;
   if (state.loading) return html`<p class="sub">Loading...</p>`;
   if (state.error) return html`<div><h1>AI trading test</h1><p class="bad">Could not load the data (${state.error}). It will retry in 5 minutes.</p></div>`;
   return html`<div><h1>AI trading test</h1><p class="sub">No results yet. The first decision happens at the next run during US market hours (during US market hours on trading days).</p></div>`;
