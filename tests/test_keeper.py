@@ -1,0 +1,208 @@
+"""Offline tests of the keeper (bot/keeper.py): a fake clock, no network, no GitHub.
+
+Run with:  python3 -m unittest tests.test_keeper
+"""
+from __future__ import annotations
+
+import os
+import unittest
+from datetime import datetime, timedelta, timezone
+from unittest import mock
+
+from bot import config, keeper
+from bot.daytrade import Session, at_ny
+
+FRIDAY = "2026-11-20"     # New York winter time (UTC-5): the open 9:30 is 14:30 UTC
+HALF_DAY = "2026-11-27"   # day after Thanksgiving: closes at 13:00
+
+
+def ny(hhmm: str, day: str = FRIDAY) -> datetime:
+    return at_ny(day, hhmm).astimezone(timezone.utc)
+
+
+def session(day: str = FRIDAY, close: str = "16:00") -> Session:
+    return Session(day, at_ny(day, "09:30"), at_ny(day, close))
+
+
+class FakeClock:
+    def __init__(self, start: datetime):
+        self.t = start
+
+    def now(self) -> datetime:
+        return self.t
+
+    def sleep(self, seconds: float) -> None:
+        self.t += timedelta(seconds=seconds)
+
+
+class FakeGitHub:
+    """Records starts; a started daily-run saves its day in the ledger after `saves_after` minutes."""
+
+    def __init__(self, clock: FakeClock, saves_after: float | None = 15, fail: bool = False):
+        self.clock, self.saves_after, self.fail = clock, saves_after, fail
+        self.calls: list[tuple[datetime, str]] = []
+        self.other_starts: list[datetime] = []   # daily-run runs started by someone else
+        self.saved_at: datetime | None = None
+
+    def dispatch(self, workflow: str) -> str:
+        self.calls.append((self.clock.now(), workflow))
+        if workflow == "daily-run.yml" and self.saves_after is not None and self.saved_at is None:
+            self.saved_at = self.clock.now() + timedelta(minutes=self.saves_after)
+        return "not started (CalledProcessError)" if self.fail else "started"
+
+    def starts(self) -> list[datetime]:
+        return [t for t, w in self.calls if w == "daily-run.yml"] + [t for t in self.other_starts
+                                                                      if t <= self.clock.now()]
+
+    def ledger(self) -> dict:
+        if self.saved_at is not None and self.clock.now() >= self.saved_at:
+            return {"days": [{"date": FRIDAY, "decision_status": "ok"}]}
+        return {"days": [{"date": "2026-11-19"}]}
+
+    def runs(self, workflow: str) -> list[datetime]:
+        return [t for t, w in self.calls if w == workflow]
+
+
+def run_day(gh: FakeGitHub, clock: FakeClock, until: datetime, sessions=None) -> list[str]:
+    return keeper.keep(clock.now, clock.sleep, [session()] if sessions is None else sessions, gh.ledger,
+                       gh.starts, gh.dispatch, until)
+
+
+class PureRulesTest(unittest.TestCase):
+    def test_session_on(self):
+        s = session()
+        self.assertIs(keeper.session_on([s], ny("08:00")), s)
+        self.assertIs(keeper.session_on([s], ny("23:30")), s)          # still Friday in New York
+        self.assertIsNone(keeper.session_on([s], ny("09:00", "2026-11-21")))
+
+    def test_daily_run_window(self):
+        s = session()
+        self.assertFalse(keeper.daily_run_window(ny("09:59"), s))
+        self.assertTrue(keeper.daily_run_window(ny("10:00"), s))
+        self.assertTrue(keeper.daily_run_window(ny("15:14"), s))
+        self.assertFalse(keeper.daily_run_window(ny("15:15"), s))       # last 45 minutes
+        half = session(HALF_DAY, "13:00")
+        self.assertTrue(keeper.daily_run_window(ny("12:14", HALF_DAY), half))
+        self.assertFalse(keeper.daily_run_window(ny("12:15", HALF_DAY), half))
+        self.assertFalse(keeper.daily_run_window(ny("10:00"), None))
+
+    def test_daily_run_due(self):
+        s = session()
+        self.assertTrue(keeper.daily_run_due(ny("10:00"), s, []))
+        self.assertTrue(keeper.daily_run_due(ny("10:00"), s, [ny("09:00")]))         # before the open: ignored
+        self.assertFalse(keeper.daily_run_due(ny("10:30"), s, [ny("10:00")]))
+        self.assertTrue(keeper.daily_run_due(ny("10:45"), s, [ny("10:00")]))         # retry 45 minutes later
+        self.assertFalse(keeper.daily_run_due(ny("13:00"), s, [ny("10:00"), ny("10:45")]))  # twice already
+        self.assertFalse(keeper.daily_run_due(ny("09:45"), s, []))
+
+    def test_refresh_slots(self):
+        slots = keeper.refresh_slots(session())
+        self.assertEqual(slots[0], ny("09:45"))
+        self.assertEqual(slots[-2], ny("16:00"))
+        self.assertEqual(slots[-1], ny("16:05"))
+        self.assertEqual(len(slots), 27)
+
+    def test_refresh_due(self):
+        s = session()
+        self.assertFalse(keeper.refresh_due(ny("09:44"), s, None))
+        self.assertTrue(keeper.refresh_due(ny("09:45"), s, None))
+        self.assertFalse(keeper.refresh_due(ny("09:50"), s, ny("09:45")))
+        self.assertTrue(keeper.refresh_due(ny("10:01"), s, ny("09:45")))
+        self.assertTrue(keeper.refresh_due(ny("16:06"), s, ny("16:00")))   # once after the close
+        self.assertFalse(keeper.refresh_due(ny("16:21"), s, ny("16:06")))
+        self.assertFalse(keeper.refresh_due(ny("16:21"), s, None))         # slot missed by over 15 min: skipped
+        self.assertFalse(keeper.refresh_due(ny("10:00"), None, None))
+
+    def test_ran_on(self):
+        self.assertTrue(keeper.ran_on({"days": [{"date": FRIDAY, "decision_status": "no_data"}]}, FRIDAY))
+        self.assertFalse(keeper.ran_on({"days": [{"date": "2026-11-19"}]}, FRIDAY))
+        self.assertFalse(keeper.ran_on(None, FRIDAY))
+
+
+class ChainTest(unittest.TestCase):
+    def test_a_normal_day(self):
+        clock = FakeClock(ny("08:00"))
+        gh = FakeGitHub(clock)
+        log = run_day(gh, clock, ny("18:00"))
+        self.assertEqual(gh.runs("daily-run.yml"), [ny("10:00")])
+        refreshes = gh.runs("live-refresh.yml")
+        self.assertEqual(len(refreshes), 27)
+        self.assertEqual(refreshes[0], ny("09:45"))
+        self.assertEqual(refreshes[-1], ny("16:05"))
+        self.assertTrue(any("already saved" in line for line in log))
+        self.assertEqual(clock.now(), ny("18:00"))
+
+    def test_retry_once_when_the_run_saves_nothing(self):
+        clock = FakeClock(ny("08:00"))
+        gh = FakeGitHub(clock, saves_after=None)
+        run_day(gh, clock, ny("18:00"))
+        self.assertEqual(gh.runs("daily-run.yml"), [ny("10:00"), ny("10:45")])
+
+    def test_already_saved_starts_nothing(self):
+        clock = FakeClock(ny("08:00"))
+        gh = FakeGitHub(clock)
+        gh.saved_at = ny("07:00")
+        run_day(gh, clock, ny("18:00"))
+        self.assertEqual(gh.runs("daily-run.yml"), [])
+
+    def test_started_by_someone_else(self):
+        clock = FakeClock(ny("08:00"))
+        gh = FakeGitHub(clock)
+        gh.other_starts = [ny("09:58")]       # e.g. GitHub's own timer, for once on time
+        gh.saved_at = ny("10:20")
+        run_day(gh, clock, ny("18:00"))
+        self.assertEqual(gh.runs("daily-run.yml"), [])
+
+    def test_a_link_starting_mid_day_after_the_first_start(self):
+        clock = FakeClock(ny("10:20"))
+        gh = FakeGitHub(clock, saves_after=None)
+        gh.other_starts = [ny("10:00")]       # made by the previous keeper run, nothing saved
+        run_day(gh, clock, ny("12:00"))
+        self.assertEqual(gh.runs("daily-run.yml"), [ny("10:45")])
+
+    def test_weekend_starts_nothing(self):
+        clock = FakeClock(ny("08:00", "2026-11-21"))
+        gh = FakeGitHub(clock)
+        run_day(gh, clock, ny("18:00", "2026-11-21"))
+        self.assertEqual(gh.calls, [])
+
+    def test_failed_starts_do_not_raise(self):
+        clock = FakeClock(ny("08:00"))
+        gh = FakeGitHub(clock, saves_after=None, fail=True)
+        log = run_day(gh, clock, ny("12:00"))
+        self.assertEqual(len(gh.runs("daily-run.yml")), 2)
+        self.assertTrue(any("not started" in line for line in log))
+
+    def test_crosses_midnight_into_the_next_session(self):
+        monday = "2026-11-23"
+        clock = FakeClock(ny("20:00"))
+        gh = FakeGitHub(clock)
+        gh.saved_at = ny("10:20")             # Friday already saved
+        run_day(gh, clock, ny("10:01", monday), sessions=[session(), session(monday)])
+        self.assertEqual(gh.runs("daily-run.yml"), [ny("10:00", monday)])
+
+
+class MainTest(unittest.TestCase):
+    def test_does_nothing_off_github(self):
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "", "GH_TOKEN": ""}), \
+                mock.patch.object(keeper, "gh_dispatch") as dispatch:
+            keeper.main()
+        dispatch.assert_not_called()
+
+    def test_an_early_failure_queues_no_next_run(self):
+        def no_keys(*args):
+            raise SystemExit("Alpaca paper keys are missing")
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true", "GH_TOKEN": "x"}), \
+                mock.patch("bot.alpaca.AlpacaPaper", side_effect=no_keys), \
+                mock.patch.object(keeper, "gh_dispatch") as dispatch:
+            with self.assertRaises(SystemExit):
+                keeper.main()
+        dispatch.assert_not_called()
+
+    def test_settings_hold_together(self):
+        self.assertLess(config.KEEPER_LINK_MIN + 10, 350)   # the workflow's timeout-minutes
+        self.assertGreater(config.KEEPER_LINK_MIN, config.KEEPER_MIN_LIFE_FOR_HANDOVER_MIN)
+
+
+if __name__ == "__main__":
+    unittest.main()

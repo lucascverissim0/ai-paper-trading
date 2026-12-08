@@ -26,12 +26,20 @@ Alpaca's paper-trading address and cannot place a real trade.
 
 ## How it works (version 3, since 2026-11-13)
 
-Every US trading day GitHub starts the run during market hours. GitHub often starts scheduled runs hours
-late, so there are four tries (14:50, 16:30, 18:10 and 19:40 UTC); the first that finds the market open
-decides and the others stop at no cost:
+Every US trading day the **keeper** starts the run 30 minutes after the open (10:00 New York time), and once
+more 45 minutes later if that day's run saved nothing. A run never decides twice a day.
 
-Since 2026-11-19 the day-trading timer also starts this run during market hours when GitHub's own timer
-is late (see *Day trading side*).
+Why a keeper (since 2026-12-08): GitHub's own timer started this project's runs 8 to 12 hours late, after the
+US close, so from 13 November to 4 December the run decided on only 5 of 16 trading days. The keeper
+([bot/keeper.py](bot/keeper.py), workflow `keeper`) is a chain of GitHub runs that wait: each one sleeps until
+something is due, starts it at the right minute, and after 5.5 hours queues the next keeper run, which takes
+over (GitHub stops a job at 6 hours). One keeper runs at a time. It reads the market calendar only: no order,
+no AI call, no cost (GitHub does not charge Actions minutes on a public repository). GitHub's own timers stay
+as spares: `daily-run` keeps its four tries (14:50, 16:30, 18:10 and 19:40 UTC) and `keeper` restarts itself
+every 3 hours if the chain ever breaks. A keeper run that fails within 30 minutes queues no next run, so a
+broken keeper can never start runs in a loop; GitHub emails the failure.
+
+What one run does:
 
 1. **Screen (code, free).** Every active, tradable US-listed stock, ETF and ADR (foreign companies
    listed in the US) on NYSE, Nasdaq, NYSE Arca, NYSE American and Cboe, about 8,000 symbols. It keeps
@@ -134,22 +142,21 @@ Live dashboard: https://lucascverissim0.github.io/ai-paper-trading/
   sold, the news Claude read with its sources, the economic data, the facts that drove it, and its three
   answers. Plus the latest free headlines on the stocks held.
 
-Decision data updates after the daily run; live positions, P&L and headlines about every 15 minutes
-while the US market is open (a separate free workflow, `live-refresh`, that reads the account and
-never trades). GitHub's timer can run a few minutes late.
+Decision data updates after the daily run; live positions, P&L and headlines every 15 minutes while the
+US market is open and once 5 minutes after the close (a separate free workflow, `live-refresh`, started by the
+keeper, that reads the account and never trades).
 
 Or open `report.md` in the repository. The line that matters: **"the AI is AHEAD of / BEHIND
 buy-and-hold by $X after all costs"**.
 
-## Day trading side (2026-11-19 to 2026-12-07, now paused)
+## Day trading side (2026-11-19 to 2026-12-07, retired)
 
-**Paused on 2026-12-07 (Lucas's choice).** Its own test on past prices (2024 to November 2026) loses 95% with
-the fees above and 28% even with a no-commission broker; before any cost it made +45% against +53% for SPY.
-Its first 3 live trades all lost (-$18.89 at $1,000). While paused (`DT_TRADING = False` in
-[bot/config.py](bot/config.py)), each run makes no scan, no Claude call and no purchase; it sells anything
-still held on its account while the market is open, and still starts the stock-picking run when GitHub's
-timer is late, so keep the outside timer on. The dashboard keeps its history. The text below describes how
-it traded.
+**Paused on 2026-12-07 and retired on 2026-12-08 (Lucas's choice).** Its own test on past prices (2024 to
+November 2026) loses 95% with the fees above and 28% even with a no-commission broker; before any cost it made
++45% against +53% for SPY. Its first 3 live trades all lost (-$18.89 at $1,000). Its workflow (`day-trade`)
+is removed, so nothing trades on its paper account any more; that account was left with no shares. The code
+([bot/daytrade.py](bot/daytrade.py), `DT_TRADING = False`) and the dashboard history stay for the record.
+The text below describes how it traded.
 
 A second, separate test on its **own paper account**: buy stocks that break out in the morning, sell
 everything before the close, never hold overnight. **Claude picks, rules trade**: at 9:35 Claude reads the
@@ -206,21 +213,15 @@ Code: [bot/daytrade.py](bot/daytrade.py) and [bot/dt_ai.py](bot/dt_ai.py). Setti
    already holds shares, never buys the same stock twice a day, and sells at the next open anything a missed
    closing run left overnight (shown on the dashboard).
 
-### The timer (why an outside service)
+### The timer (until 2026-12-07)
 
-GitHub's own timer starts this project's runs hours late or not at all (in November 2026 the 15-minute
-refresh ran about once a day, and from 13 to 18 November the stock-picking run always started after the
-close, so it decided only once).
-Day trading needs the right minute, so a free outside timer, **cron-job.org** (a website: it works with
-this Mac switched off), asks GitHub to start the `day-trade` workflow on weekdays at 8:20, 8:50, 9:20, 9:50,
-14:20 and 14:50 New York time. One start is enough for the whole day: a run prepares and waits for 9:35,
-watches for breakouts until 12:00, then waits for 15:50 and sells; before GitHub's 6-hour limit it queues the
-next run itself, which carries on. The other starts are spares: if one comes while a run is going, it waits
-in line and finds nothing left to do (it shows as cancelled or as a one-minute run under Actions). The same
-runs also start the stock-picking run if it has not run yet that day (at most twice a day), and refresh the
-dashboard every 15 minutes. GitHub's timer stays as a backup.
+A free outside timer, **cron-job.org**, was meant to start the `day-trade` workflow on weekdays at 8:20, 8:50,
+9:20, 9:50, 14:20 and 14:50 New York time. GitHub's run history shows it never started one (every start was
+made by GitHub itself). The keeper replaces it (see *How it works*). A run prepared and waited for 9:35,
+watched for breakouts until 12:00, then waited for 15:50 and sold; before GitHub's 6-hour limit it queued the
+next run itself.
 
-### Setup (about 20 minutes, once)
+### Setup (as it was done; steps 3 and 4 are now an optional spare for the keeper)
 
 1. **A second Alpaca paper account.** Log in at https://app.alpaca.markets, click the account number at
    the top left, choose **Open New Paper Account**. Keep the starting balance at $100,000 (at least $25,000:
@@ -231,17 +232,18 @@ dashboard every 15 minutes. GitHub's timer stays as a backup.
    secret*: `DT_ALPACA_KEY_ID` and `DT_ALPACA_SECRET_KEY`. Claude uses the `ANTHROPIC_API_KEY` secret the
    stock side already has.
 3. **A GitHub token for the timer.** Open https://github.com/settings/personal-access-tokens/new. Name:
-   `day-trade timer`. Expiration: the longest offered. Repository access: *Only select repositories* >
+   `keeper timer`. Expiration: the longest offered. Repository access: *Only select repositories* >
    `ai-paper-trading`. Permissions > Repository permissions > **Actions: Read and write** (nothing else).
    Generate and copy it.
 4. **The timer.** Create a free account at https://console.cron-job.org/signup and confirm the email. Then
    *Create cronjob*:
-   - URL: `https://api.github.com/repos/lucascverissim0/ai-paper-trading/actions/workflows/day-trade.yml/dispatches`
-   - Schedule: custom, crontab `20,50 8,9,14 * * 1-5`, time zone **America/New_York**.
+   - URL: `https://api.github.com/repos/lucascverissim0/ai-paper-trading/actions/workflows/keeper.yml/dispatches`
+   - Schedule: custom, crontab `20 9 * * 1-5`, time zone **America/New_York** (restarts the keeper chain
+     before the open if it ever broke; when a keeper is running, the start waits in line and is dropped).
    - Advanced: request method **POST**; request body `{"ref":"main"}`; three headers:
      `Accept: application/vnd.github+json`, `Authorization: Bearer <the token>`,
      `X-GitHub-Api-Version: 2022-11-28`.
-   - Save, then *Test run*: the answer should be **204**, and a `day-trade` run appears under *Actions*.
+   - Save, then *Test run*: the answer should be **204**, and a `keeper` run appears under *Actions*.
    The token can only start or stop this repository's workflows; it cannot change the code or read secrets.
 
 ### Reading the results
@@ -265,4 +267,5 @@ the test on past prices with its results year by year. The strip at the top adds
 ```bash
 python3 -m unittest tests.test_bot
 python3 -m unittest tests.test_daytrade
+python3 -m unittest tests.test_keeper
 ```
