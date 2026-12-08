@@ -156,6 +156,20 @@ DT_AI_NEWS_DAYS = 3                # headlines from the last 3 days
 DT_AI_NEWS_PER_STOCK = 5
 DT_API_BUDGET_USD = _float("DT_API_BUDGET_USD", 15.0)  # what day trading may spend on Claude in total
 
+# --- Keeper: starts the runs at the right minute (bot/keeper.py, since 2026-12-07) --------------------
+# GitHub's own timer starts this project's runs 8 to 12 hours late; a chain of waiting keeper runs does it.
+KEEPER_LINK_MIN = 330                     # one keeper run hands over to the next after this long (GitHub: 6 h)
+KEEPER_MIN_LIFE_FOR_HANDOVER_MIN = 30     # a run that ends sooner (a crash) queues no next one: no tight loop
+KEEPER_CHECK_SECONDS = 60                 # how often it looks at the time
+KEEPER_DAILY_RUN_AFTER_OPEN_MIN = 30      # the stock-picking run starts 30 minutes after the open
+KEEPER_DAILY_RUN_RETRY_MIN = 45           # and once more 45 minutes later if that day's run is not saved
+KEEPER_DAILY_RUN_MAX_STARTS = 2           # starts a day, by anyone
+KEEPER_DAILY_RUN_LAST_BEFORE_CLOSE_MIN = 45  # no start in the last 45 minutes of the session
+KEEPER_RECHECK_MIN = 5                    # GitHub asked again at most this often when a start is not due
+KEEPER_START_MATCH_MIN = 3                # a run GitHub lists this close to an own start is that start
+KEEPER_REFRESH_EVERY_MIN = 15             # live view refreshed this often while the market is open
+KEEPER_REFRESH_AFTER_CLOSE_MIN = 5        # and once this long after the close
+
 # --- Dashboard ------------------------------------------------------------------
 HEADLINES_LIMIT = 40          # free headlines shown between decisions
 MIN_DAYS_FOR_RATIOS = 5       # daily returns needed before Sharpe / Sortino / beta are shown

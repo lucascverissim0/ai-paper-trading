@@ -1,0 +1,40 @@
+name: keeper
+
+# Starts this project's runs at the right minute (bot/keeper.py). GitHub's own timer starts them 8 to 12
+# hours late, so a chain of keeper runs waits instead: each run sleeps until something is due, starts it
+# (daily-run after the open, live-refresh every 15 minutes while the market is open) and, after 5.5 hours,
+# queues the next keeper run. No order, no Claude call: it reads the market calendar and starts workflows.
+on:
+  workflow_dispatch: {}
+  schedule:
+    # Spare only: restarts the chain if a hand-over ever failed. While a keeper runs, this start waits in
+    # line and is dropped when the running keeper queues its own successor.
+    - cron: "17 */3 * * *"
+
+permissions:
+  contents: read   # to read the stock-picking ledger (did today's run happen?)
+  actions: write   # to start daily-run, live-refresh and the next keeper run
+
+concurrency:
+  group: keeper
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Wait and start what is due
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -m bot.keeper
