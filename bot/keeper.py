@@ -88,13 +88,14 @@ def ran_on(ledger: dict | None, day: str) -> bool:
 # --- the chain ----------------------------------------------------------------------------------
 def keep(now: Callable[[], datetime], sleep: Callable[[float], None], sessions: list[Session],
          ledger: Callable[[], dict | None], starts: Callable[[], list[datetime]],
-         dispatch: Callable[[str], str], until: datetime) -> list[str]:
-    """Waits until `until`, starting what is due. Returns the log it also prints. A failed start never raises."""
+         dispatch: Callable[[str], str], until: datetime,
+         say: Callable[[str], None] = lambda line: print(line, flush=True)) -> list[str]:
+    """Waits until `until`, starting what is due. Returns the log it also says. A failed start never raises."""
     log: list[str] = []
 
     def note(line: str) -> None:
         log.append(line)
-        print(line, flush=True)
+        say(line)
 
     last_refresh: datetime | None = None
     saved_days: set[str] = set()

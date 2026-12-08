@@ -65,7 +65,7 @@ class FakeGitHub:
 
 def run_day(gh: FakeGitHub, clock: FakeClock, until: datetime, sessions=None) -> list[str]:
     return keeper.keep(clock.now, clock.sleep, [session()] if sessions is None else sessions, gh.ledger,
-                       gh.starts, gh.dispatch, until)
+                       gh.starts, gh.dispatch, until, say=lambda line: None)
 
 
 class PureRulesTest(unittest.TestCase):
