@@ -287,7 +287,7 @@ class RunTest(unittest.TestCase):
         self.assertAlmostEqual(sum(day["targets"].values()), 1.0)
         self.assertEqual({o["symbol"] for o in broker.placed}, set(day["targets"]))
         self.assertEqual(state["own_symbols"], sorted(day["targets"]))
-        self.assertEqual(state["traded"], {"date": DAYS[MONDAY], "targets": day["targets"]})
+        self.assertEqual(state["traded"], {"date": DAYS[MONDAY], "targets": day["targets"], "complete": True})
         self.assertGreaterEqual(broker.cash_, 0)
         self.assertAlmostEqual(state["api_cost_usd"], 0.30)
         self.assertEqual(state["ask_dates"], [DAYS[MONDAY]])
@@ -324,15 +324,40 @@ class RunTest(unittest.TestCase):
         self.assertAlmostEqual(day["account_value"], round(expected_value, 2))
         self.assertIn("defensive", day["shadows"])                     # day 1 is now a completed day
         self.assertEqual(set(day["shadows"]), set(KEPT) | {"spy_hold", "switcher"})
-        # SPY held from day 1's open to its close, on prices without dividends (the paper account gets none)
-        nodiv = backtest.load_table({s: rows[:MONDAY + 1] for s, rows in NO_DIV.items()})
-        spy = backtest.current_targets(strategies.BENCHMARKS["spy_hold"],
-                                       backtest.load_table({s: rows[:MONDAY + 1] for s, rows in RAW.items()}))
-        expected = backtest.simulate(nodiv, spy, MONDAY, MONDAY, config.REAL_CAPITAL_USD).values[-1]
-        self.assertAlmostEqual(day["shadows"]["spy_hold"], round(expected, 2))
+        # SPY held from day 1's open to day 2's close, on prices without dividends (the paper account gets none)
+        state, _, _ = self.next_day(broker, state)
+        nodiv = backtest.load_table({s: rows[:MONDAY + 2] for s, rows in NO_DIV.items()})
+        adjusted = backtest.load_table({s: rows[:MONDAY + 2] for s, rows in RAW.items()})
+        spy = backtest.current_targets(strategies.BENCHMARKS["spy_hold"], adjusted)
+        expected = backtest.simulate(nodiv, spy, MONDAY, MONDAY + 1, config.REAL_CAPITAL_USD).values[-1]
+        with_dividends = backtest.simulate(adjusted, spy, MONDAY, MONDAY + 1, config.REAL_CAPITAL_USD).values[-1]
+        self.assertNotAlmostEqual(round(expected, 2), round(with_dividends, 2))   # the check can tell them apart
+        self.assertAlmostEqual(state["days"][-1]["shadows"]["spy_hold"], round(expected, 2))
         # a new month: back to the targets, as the lab does
         state, _, _ = self.next_day(broker, state, *[ok({"defensive": 1.0})] * 3, day=DAYS.index("2026-04-01"))
         self.assertIn(state["days"][-1]["trade"], ("new month", "targets changed"))
+
+    def test_an_incomplete_trade_is_redone_the_next_day(self, _label):
+        state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
+        state["traded"]["complete"] = False                             # e.g. a partial fill yesterday
+        state, _, _ = self.next_day(broker, state)
+        self.assertEqual(state["days"][-1]["trade"], "the last trade did not fully fill")
+        self.assertTrue(state["traded"]["complete"])
+
+    def test_no_comparison_prices_still_trades(self, _label):
+        state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
+        real_bars = broker.bars
+
+        def bars(symbols, timeframe, start, end, feed, adjustment="raw"):
+            if adjustment == "split":
+                raise RuntimeError("Alpaca error")
+            return real_bars(symbols, timeframe, start, end, feed, adjustment)
+        broker.bars = bars
+        state, message, _ = self.next_day(broker, state, *[ok({"defensive": 1.0})] * 3, day=DAYS.index("2026-04-01"))
+        day = state["days"][-1]
+        self.assertEqual((day["status"], day["shadows"]), ("ok", {}))
+        self.assertIn("RuntimeError", day["shadows_missing"])
+        self.assertEqual(day["trade"], "new month")
 
     def test_a_failed_buy_is_retried_the_next_day(self, _label):
         state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
@@ -394,13 +419,19 @@ class RunTest(unittest.TestCase):
 
     def test_the_budget_is_checked_before_each_answer(self, _label):
         state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
-        state["api_cost_usd"] = config.ORCH_API_BUDGET_USD - 3.0      # room for exactly one timed-out answer
         with mock.patch.object(brain, "worst_case_cost", return_value=1.0):
-            state, _, ai = self.next_day(broker, state, *[ok({"defensive": 0.5})] * 3, day=MONDAY + 5)
+            # less than room for 2 answers, the 2nd at its timed-out worst case (1 + 3): not asked at all
+            state["api_cost_usd"] = config.ORCH_API_BUDGET_USD - 3.99
+            state, _, ai = self.next_day(broker, state, day=MONDAY + 5)
+            self.assertEqual((len(ai.calls), state["days"][-1]["decision_status"]), (0, "budget_reached"))
+            # room for 2 answers costing 0.6: the 3rd is not started, the 2 make a decision
+            state["api_cost_usd"] = config.ORCH_API_BUDGET_USD - 4.0
+            state["ask_dates"] = []
+            state, _, ai = self.next_day(broker, state, *[ok({"defensive": 0.5}, cost=0.6)] * 3, day=MONDAY + 10)
         day = state["days"][-1]
-        self.assertEqual(len(ai.calls), 1)
+        self.assertEqual(len(ai.calls), 2)
         self.assertIn("budget", day["stopped"])
-        self.assertEqual(day["decision_status"], "no_consensus")
+        self.assertEqual(day["decision_status"], "ok")
         self.assertLessEqual(state["api_cost_usd"], config.ORCH_API_BUDGET_USD)
 
     def test_a_dropped_strategy_is_sold_and_claude_asked(self, _label):

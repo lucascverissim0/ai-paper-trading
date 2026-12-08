@@ -106,13 +106,16 @@ def trade_due(traded: dict | None, target: Targets, today: str, held: dict, equi
               prices: dict[str, float]) -> str | None:
     """Why the account trades today, or None. As the lab's simulation: when the targets differ from the last
     ones traded, and on the first trading day of a month (back to the targets after a month's drift); also
-    when a share is held outside the targets, or a target big enough to buy is not held (an order failed)."""
+    when the last trade did not fully fill, a share is held outside the targets, or a target big enough to buy
+    is not held (an order failed, or someone traded the account)."""
     if not traded:
         return "first trade"
     if target != traded["targets"]:
         return "targets changed"
     if today[:7] != traded["date"][:7]:
         return "new month"
+    if not traded.get("complete", True):
+        return "the last trade did not fully fill"
     floor = config.MIN_TRADE_FRACTION * equity
     missing = [s for s, w in target.items() if s not in held and prices.get(s) and w * equity >= max(floor, prices[s])]
     if set(held) - set(target) or missing:
@@ -406,8 +409,14 @@ def run_once(broker, ai, state: dict | None, lab: dict, save=lambda s: None,
     start = (first - timedelta(days=config.ORCH_HISTORY_CALENDAR_DAYS)).isoformat() + "T00:00:00Z"
     raw, feed = backtest.fetch_bars(broker, all_symbols(), start, today + "T00:00:00Z")
     raw = {s: [b for b in rows if b["t"][:10] < today] for s, rows in raw.items()}
-    no_div, _ = backtest.fetch_bars(broker, all_symbols(), start, today + "T00:00:00Z", adjustment="split")
-    no_div = {s: [b for b in rows if b["t"][:10] < today] for s, rows in no_div.items()}
+    try:  # only the comparison lines use them: an error here must not stop the day's trade
+        no_div, _ = backtest.fetch_bars(broker, all_symbols(), start, today + "T00:00:00Z", adjustment="split")
+        no_div = {s: [b for b in rows if b["t"][:10] < today] for s, rows in no_div.items()}
+    except Exception as e:
+        no_div = {}
+        day_note = f"prices without dividends: {type(e).__name__}"
+    else:
+        day_note = None
     day = {"date": today, "equity": equity, "orders": [], "api_cost_usd": 0.0, "feed": feed, "asked": False}
 
     def finish(status: str, message: str) -> tuple[dict, str]:
@@ -431,7 +440,7 @@ def run_once(broker, ai, state: dict | None, lab: dict, save=lambda s: None,
     prices = backtest.load_table(no_div) if no_div.get("SPY") else None
     if prices is None or prices.dates != table.dates:
         shadows = {}
-        day["shadows_missing"] = "prices without dividends unavailable or not on the same days"
+        day["shadows_missing"] = day_note or "prices without dividends unavailable or not on the same days"
     else:
         shadows = shadow_values(prices, series, labels, mapping, kept, state["start_date"])
     costs_before = state["fees_real_usd"] + state["api_cost_usd"]
@@ -455,7 +464,10 @@ def run_once(broker, ai, state: dict | None, lab: dict, save=lambda s: None,
         system = system_prompt(lab)
         prompt = build_prompt(today, why, features, lab, kept, targets, state, pick, mapping, briefing, economy)
         worst = brain.worst_case_cost(system, prompt, config.ORCH_MODEL, config.ORCH_MAX_TOKENS)
-        if state["api_cost_usd"] + config.ENSEMBLE_SIZE * worst > config.ORCH_API_BUDGET_USD:
+        # Room for the answers a decision needs (a timed-out one is booked at 3 times its worst case), else
+        # an answer could be paid that can never be used.
+        needed = max(config.ENSEMBLE_SIZE, config.ENSEMBLE_MIN_VALID - 1 + 3) * worst
+        if state["api_cost_usd"] + needed > config.ORCH_API_BUDGET_USD:
             day["decision_status"] = "budget_reached"
         else:
             day["asked"] = True
@@ -500,7 +512,8 @@ def run_once(broker, ai, state: dict | None, lab: dict, save=lambda s: None,
         save(state)  # before any order: a share bought is never taken for someone else's
         day["orders"], fees = execute(broker, orders, equity, prices)
         state["fees_real_usd"] += fees
-        state["traded"] = {"date": today, "targets": target}
+        state["traded"] = {"date": today, "targets": target,
+                           "complete": all(r["status"] == "filled" for r in day["orders"])}
     day["trade"] = why_trade or f"targets unchanged since {traded['date']}: no trade (as in the lab)"
     asked = f"asked Claude ({why}): {day['decision_status']}" if day["asked"] else (
         f"not asked ({day['why']}{'; API budget reached' if day.get('decision_status') == 'budget_reached' else ''})"
