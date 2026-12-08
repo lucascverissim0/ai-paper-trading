@@ -86,6 +86,13 @@ def ran_on(ledger: dict | None, day: str) -> bool:
 
 
 # --- the chain ----------------------------------------------------------------------------------
+def merge_starts(own: list[datetime], listed: list[datetime]) -> list[datetime]:
+    """This run's own starts plus the runs GitHub lists. GitHub stamps a run a few seconds after the keeper
+    asked for it: a listed run created within KEEPER_START_MATCH_MIN of an own start is that same start."""
+    tolerance = timedelta(minutes=config.KEEPER_START_MATCH_MIN)
+    return own + [t for t in listed if not any(abs(t - o) <= tolerance for o in own)]
+
+
 def keep(now: Callable[[], datetime], sleep: Callable[[float], None], sessions: list[Session],
          ledger: Callable[[], dict | None], starts: Callable[[], list[datetime]],
          dispatch: Callable[[str], str], until: datetime,
@@ -99,7 +106,7 @@ def keep(now: Callable[[], datetime], sleep: Callable[[float], None], sessions: 
 
     last_refresh: datetime | None = None
     saved_days: set[str] = set()
-    started: list[datetime] = []    # daily-run starts made by this run
+    started: list[datetime] = []    # daily-run starts this run made (accepted by GitHub)
     next_check = None               # GitHub is asked again only after this time
     while True:
         t = now()
@@ -114,10 +121,14 @@ def keep(now: Callable[[], datetime], sleep: Callable[[float], None], sessions: 
             if ran_on(ledger(), session.day):
                 saved_days.add(session.day)
                 note(f"{t:%H:%M}Z daily-run: already saved for {session.day}")
-            elif daily_run_due(t, session, started + [s for s in starts() if s not in started]):
-                note(f"{t:%H:%M}Z daily-run: {dispatch('daily-run.yml')}")
-                started.append(t)
-            else:  # started by someone else a moment ago, or twice already today
+            elif daily_run_due(t, session, merge_starts(started, starts())):
+                result = dispatch("daily-run.yml")
+                note(f"{t:%H:%M}Z daily-run: {result}")
+                if result == "started":
+                    started.append(t)
+                else:  # GitHub refused or did not answer: try again a little later
+                    next_check = t + timedelta(minutes=config.KEEPER_RECHECK_MIN)
+            else:  # started by another run a moment ago, or twice already today
                 next_check = t + timedelta(minutes=config.KEEPER_RECHECK_MIN)
         sleep(max(1.0, min(config.KEEPER_CHECK_SECONDS, (until - now()).total_seconds())))
     return log
@@ -154,37 +165,56 @@ def main_ledger() -> dict | None:
         return None  # unknown: the start is made, and daily-run itself refuses a second decision
 
 
+def link(now: Callable[[], datetime], sleep: Callable[[float], None], broker,
+         ledger: Callable[[], dict | None], starts: Callable[[], list[datetime]],
+         dispatch: Callable[[str], str], say: Callable[[str], None] = lambda line: print(line, flush=True)) -> None:
+    """One keeper run: read the market calendar, keep until the hand-over time, then queue the next keeper run.
+    The run fails (GitHub emails the owner) if Alpaca refuses the keys, or if the calendar stayed unreadable
+    for the whole run; in the second case the next keeper run is still queued, to try again."""
+    started_at = now()
+    until = started_at + timedelta(minutes=config.KEEPER_LINK_MIN)
+    hand_over, problem = True, None
+    try:
+        today = ny_date(started_at)
+        end = (started_at + timedelta(days=10)).date().isoformat()
+        sessions = None
+        while sessions is None and now() < until:
+            try:
+                sessions = sessions_between(broker, today, end)
+            except Exception as e:
+                if any(f"failed with {code}" in str(e) for code in (401, 403)):
+                    raise SystemExit(f"Alpaca refused the keys: {e}") from None
+                say(f"Market calendar unavailable ({type(e).__name__}): trying again in 5 minutes.")
+                sleep(300)
+        if sessions is None:
+            problem = "The market calendar stayed unavailable for the whole run: nothing was started."
+        say(f"Keeper until {until:%Y-%m-%d %H:%M}Z; trading days ahead: "
+            + (", ".join(s.day for s in (sessions or [])[:5]) or "none"))
+        keep(now, sleep, sessions or [], ledger, starts, dispatch, until, say)
+    except KeyboardInterrupt:
+        hand_over = False  # the run was cancelled by hand: cancelling a keeper run stops the chain
+        raise
+    finally:
+        if not hand_over:
+            say("Keeper cancelled: no next run queued.")
+        elif now() - started_at >= timedelta(minutes=config.KEEPER_MIN_LIFE_FOR_HANDOVER_MIN):
+            say(f"Next keeper run: {dispatch('keeper.yml')}.")
+        else:
+            # Failing at once again and again would start runs in a tight loop: stop the chain instead.
+            # GitHub emails the failure; the workflow's own schedule tries again a few hours later.
+            say("Keeper stopped early: no next run queued (the schedule restarts it).")
+    if problem:
+        raise SystemExit(problem)
+
+
 def main() -> None:
     from .alpaca import AlpacaPaper
 
     if os.environ.get("GITHUB_ACTIONS") != "true" or not os.environ.get("GH_TOKEN"):
         print("The keeper runs on GitHub only: nothing to do here.")
         return
-    started_at = datetime.now(timezone.utc)
-    until = started_at + timedelta(minutes=config.KEEPER_LINK_MIN)
-    try:
-        broker = AlpacaPaper(os.environ.get("ALPACA_KEY_ID", ""), os.environ.get("ALPACA_SECRET_KEY", ""))
-        today = ny_date(started_at)
-        end = (started_at + timedelta(days=10)).date().isoformat()
-        sessions = None
-        while sessions is None and datetime.now(timezone.utc) < until:
-            try:
-                sessions = sessions_between(broker, today, end)
-            except Exception as e:  # Alpaca briefly unreachable: try again rather than break the chain
-                print(f"Market calendar unavailable ({type(e).__name__}): trying again in 5 minutes.")
-                time.sleep(300)
-        print(f"Keeper until {until:%Y-%m-%d %H:%M}Z; trading days ahead: "
-              + (", ".join(s.day for s in (sessions or [])[:5]) or "none"))
-        keep(lambda: datetime.now(timezone.utc), time.sleep, sessions or [], main_ledger, gh_daily_run_starts,
-             gh_dispatch, until)
-    finally:
-        lived = datetime.now(timezone.utc) - started_at
-        if lived >= timedelta(minutes=config.KEEPER_MIN_LIFE_FOR_HANDOVER_MIN):
-            print(f"Next keeper run: {gh_dispatch('keeper.yml')}.")
-        else:
-            # Failing at once again and again would start runs in a tight loop: stop the chain instead.
-            # GitHub emails the failure; the workflow's own schedule tries again a few hours later.
-            print("Keeper stopped early: no next run queued (the schedule restarts it).")
+    broker = AlpacaPaper(os.environ.get("ALPACA_KEY_ID", ""), os.environ.get("ALPACA_SECRET_KEY", ""))
+    link(lambda: datetime.now(timezone.utc), time.sleep, broker, main_ledger, gh_daily_run_starts, gh_dispatch)
 
 
 if __name__ == "__main__":

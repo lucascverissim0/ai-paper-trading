@@ -166,6 +166,7 @@ KEEPER_DAILY_RUN_RETRY_MIN = 45           # and once more 45 minutes later if th
 KEEPER_DAILY_RUN_MAX_STARTS = 2           # starts a day, by anyone
 KEEPER_DAILY_RUN_LAST_BEFORE_CLOSE_MIN = 45  # no start in the last 45 minutes of the session
 KEEPER_RECHECK_MIN = 5                    # GitHub asked again at most this often when a start is not due
+KEEPER_START_MATCH_MIN = 3                # a run GitHub lists this close to an own start is that start
 KEEPER_REFRESH_EVERY_MIN = 15             # live view refreshed this often while the market is open
 KEEPER_REFRESH_AFTER_CLOSE_MIN = 5        # and once this long after the close
 

@@ -37,7 +37,9 @@ over (GitHub stops a job at 6 hours). One keeper runs at a time. It reads the ma
 no AI call, no cost (GitHub does not charge Actions minutes on a public repository). GitHub's own timers stay
 as spares: `daily-run` keeps its four tries (14:50, 16:30, 18:10 and 19:40 UTC) and `keeper` restarts itself
 every 3 hours if the chain ever breaks. A keeper run that fails within 30 minutes queues no next run, so a
-broken keeper can never start runs in a loop; GitHub emails the failure.
+broken keeper can never start runs in a loop; GitHub emails the failure (also when Alpaca refuses the keys, or
+its calendar stays unreadable for a whole keeper run). To stop the keeper, cancel its running run under
+*Actions* (or disable the `keeper` workflow).
 
 What one run does:
 

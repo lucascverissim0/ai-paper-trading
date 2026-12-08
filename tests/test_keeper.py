@@ -5,11 +5,15 @@ Run with:  python3 -m unittest tests.test_keeper
 from __future__ import annotations
 
 import os
+import re
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 
+from pathlib import Path
+
 from bot import config, keeper
+from bot.alpaca import AlpacaError
 from bot.daytrade import Session, at_ny
 
 FRIDAY = "2026-11-20"     # New York winter time (UTC-5): the open 9:30 is 14:30 UTC
@@ -51,8 +55,9 @@ class FakeGitHub:
         return "not started (CalledProcessError)" if self.fail else "started"
 
     def starts(self) -> list[datetime]:
-        return [t for t, w in self.calls if w == "daily-run.yml"] + [t for t in self.other_starts
-                                                                      if t <= self.clock.now()]
+        """As GitHub lists them: a run is stamped a few seconds after it was asked for; refused ones are absent."""
+        own = [t + timedelta(seconds=7) for t, w in self.calls if w == "daily-run.yml" and not self.fail]
+        return own + [t for t in self.other_starts if t <= self.clock.now()]
 
     def ledger(self) -> dict:
         if self.saved_at is not None and self.clock.now() >= self.saved_at:
@@ -166,12 +171,18 @@ class ChainTest(unittest.TestCase):
         run_day(gh, clock, ny("18:00", "2026-11-21"))
         self.assertEqual(gh.calls, [])
 
-    def test_failed_starts_do_not_raise(self):
+    def test_refused_starts_are_tried_again_every_5_minutes(self):
         clock = FakeClock(ny("08:00"))
         gh = FakeGitHub(clock, saves_after=None, fail=True)
         log = run_day(gh, clock, ny("12:00"))
-        self.assertEqual(len(gh.runs("daily-run.yml")), 2)
+        self.assertEqual(gh.runs("daily-run.yml"), [ny("10:00") + timedelta(minutes=5 * k) for k in range(24)])
         self.assertTrue(any("not started" in line for line in log))
+
+    def test_merge_starts(self):
+        own = [ny("10:00")]
+        self.assertEqual(keeper.merge_starts(own, [ny("10:00") + timedelta(seconds=7)]), own)  # the same run
+        self.assertEqual(keeper.merge_starts(own, [ny("09:40")]), own + [ny("09:40")])
+        self.assertEqual(keeper.merge_starts([], [ny("09:40")]), [ny("09:40")])
 
     def test_crosses_midnight_into_the_next_session(self):
         monday = "2026-11-23"
@@ -180,6 +191,57 @@ class ChainTest(unittest.TestCase):
         gh.saved_at = ny("10:20")             # Friday already saved
         run_day(gh, clock, ny("10:01", monday), sessions=[session(), session(monday)])
         self.assertEqual(gh.runs("daily-run.yml"), [ny("10:00", monday)])
+
+
+class FakeCalendarBroker:
+    def __init__(self, error: Exception | None = None):
+        self.error = error
+
+    def calendar(self, start: str, end: str) -> list[dict]:
+        if self.error:
+            raise self.error
+        return [{"date": FRIDAY, "open": "09:30", "close": "16:00"}]
+
+
+class LinkTest(unittest.TestCase):
+    def link(self, broker, clock, gh, sleep=None):
+        keeper.link(clock.now, sleep or clock.sleep, broker, gh.ledger, gh.starts, gh.dispatch,
+                    say=lambda line: None)
+
+    def test_a_run_hands_over_at_the_end(self):
+        clock = FakeClock(ny("08:00"))
+        gh = FakeGitHub(clock)
+        self.link(FakeCalendarBroker(), clock, gh)
+        self.assertEqual(gh.runs("daily-run.yml"), [ny("10:00")])
+        self.assertEqual(gh.runs("keeper.yml"), [ny("08:00") + timedelta(minutes=config.KEEPER_LINK_MIN)])
+
+    def test_refused_keys_stop_the_chain_at_once(self):
+        clock = FakeClock(ny("08:00"))
+        gh = FakeGitHub(clock)
+        refused = AlpacaError("GET https://paper-api.alpaca.markets/v2/calendar failed with 401: unauthorized")
+        with self.assertRaises(SystemExit):
+            self.link(FakeCalendarBroker(refused), clock, gh)
+        self.assertEqual(gh.calls, [])
+
+    def test_calendar_down_all_run_fails_but_hands_over(self):
+        clock = FakeClock(ny("08:00"))
+        gh = FakeGitHub(clock)
+        with self.assertRaises(SystemExit):
+            self.link(FakeCalendarBroker(AlpacaError("GET .../v2/calendar failed with 503: busy")), clock, gh)
+        self.assertEqual([w for _, w in gh.calls], ["keeper.yml"])
+
+    def test_a_cancelled_run_queues_no_next_one(self):
+        clock = FakeClock(ny("08:00"))
+        gh = FakeGitHub(clock)
+
+        def sleep(seconds: float) -> None:
+            clock.sleep(seconds)
+            if clock.now() >= ny("11:00"):
+                raise KeyboardInterrupt  # GitHub cancels a run with an interrupt
+        with self.assertRaises(KeyboardInterrupt):
+            self.link(FakeCalendarBroker(), clock, gh, sleep)
+        self.assertEqual(gh.runs("keeper.yml"), [])
+        self.assertEqual(gh.runs("daily-run.yml"), [ny("10:00")])
 
 
 class MainTest(unittest.TestCase):
@@ -200,7 +262,9 @@ class MainTest(unittest.TestCase):
         dispatch.assert_not_called()
 
     def test_settings_hold_together(self):
-        self.assertLess(config.KEEPER_LINK_MIN + 10, 350)   # the workflow's timeout-minutes
+        workflow = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "keeper.yml"
+        timeout = int(re.search(r"timeout-minutes:\s*(\d+)", workflow.read_text()).group(1))
+        self.assertLessEqual(config.KEEPER_LINK_MIN + 10, timeout)  # time left to queue the next run
         self.assertGreater(config.KEEPER_LINK_MIN, config.KEEPER_MIN_LIFE_FOR_HANDOVER_MIN)
 
 
