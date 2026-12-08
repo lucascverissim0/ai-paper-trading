@@ -98,6 +98,56 @@ On the same days, prices and fees, the code also runs four portfolios that need 
 QQQ (tech); 60% SPY / 40% IEF; equal weight in 8 ETFs, rebalanced monthly; and a trend rule over those
 8 ETFs. If Claude cannot beat rules anyone could follow for free, it adds nothing.
 
+## Strategy lab: fixed rules tested on past prices (since 2026-12-08)
+
+Goal (Lucas, 2026-12-07): a set of strategies that each do well in some market condition, and an AI that
+picks among them according to the conditions. Claude cannot be tested on past prices (it already knows how
+those days ended), but fixed rules can. So the rules are tested here first; the AI orchestrator that will
+choose among the strategies that pass is measured live, next to a rule-based switcher.
+
+**The candidates** ([bot/strategies.py](bot/strategies.py)), each a published rule with its published
+settings, nothing tuned on results, ETFs only:
+
+| Strategy | Rule | Meant for | Source |
+|---|---|---|---|
+| S&P 500 trend | SPY above its 200-day average, else T-bills (BIL); monthly | uptrends | Faber 2007 |
+| Nasdaq-100 trend | QQQ above its 200-day average, else T-bills (BIL); monthly | uptrends | Faber 2007, on the Nasdaq-100 (see below) |
+| Dual momentum | SPY or EFA, whichever rose more over 12 months, if SPY beat T-bills; else bonds (AGG); monthly | uptrends, downtrends | Antonacci 2014 |
+| Sector rotation | 3 strongest over 6 months of 9 sector ETFs, gold and long bonds, a third each; a third below its 200-day average goes to T-bills; monthly | nervous uptrends, pullbacks | Faber 2010 (gold and bonds added) |
+| Short dips (RSI 2) | SPY / QQQ after a sharp 1-2 day dip in an uptrend, sold on the first close above the 5-day average | pullbacks | Connors and Alvarez 2008 |
+| Defensive | Treasuries (IEF) and gold, each only above its 200-day average, else T-bills; monthly | downtrends, crises | Faber 2007 |
+| S&P 500 x2 / x3 trend | SSO / UPRO while SPY is above its 200-day average, else T-bills; daily | calm uptrends | Gayed and Bilello 2016 |
+| Nasdaq-100 x2 / x3 trend | QLD / TQQQ while QQQ is above its 200-day average, else T-bills; daily | calm uptrends | Gayed and Bilello 2016, on the Nasdaq-100 (see below) |
+
+The published trend rules use the S&P 500. The Nasdaq-100 versions are tested too (Lucas asked for QLD and
+TQQQ), but that index was picked in 2026, after a decade in which it led: their results may be flattered by
+that choice, so they are reported next to the S&P 500 versions, never alone.
+
+**Market conditions** ([bot/regime.py](bot/regime.py)), from SPY alone: crisis (20-day volatility above 30% a
+year), downtrend (below the 200-day average), pullback (above the 200-day, below the 50-day), nervous uptrend
+(above both, volatility above 15%), calm uptrend (the rest).
+
+**Protocol, fixed before the first run** ([bot/backtest.py](bot/backtest.py)):
+- Alpaca daily prices adjusted for splits and dividends, from 2016. A decision uses closes up to the day
+  before and trades at that day's open. Fees: $1 per order + 0.1% + 0.05% slippage, shown at $1,000 and
+  $10,000; changes under 3% of the portfolio skipped, as live.
+- Design period: from the first day every rule can decide (one year after the first prices) to the end of 2021. Test period: 2022
+  to the last day (the 2022 bear market, the 2023-2024 rise, the April 2025 crash). One look at it.
+- The **regime switcher** holds, in each condition, the strategy that did best in that condition in the design
+  period; the condition is read every Monday (first trading day of the week).
+- **Gates** for Lucas's goal (highest return after costs, falls up to 50% accepted), test period at $1,000: a
+  strategy is kept if its worst fall stays within 50% and its return beats both SPY's and T-bills' (BIL held),
+  or beats both in a condition it is meant for (a specialist; beating SPY in a downtrend is no merit, T-bills
+  do it). The switcher must beat the best kept strategy and an equal mix of them.
+- Honest limits: 10 strategies were tried, and the best of 10 always looks better than its future. Four years
+  of test can still be luck. The live test ignores dividends while these prices include them (on both sides
+  of every comparison). Momentum stocks are not tested here: past prices of individual stocks miss every
+  company delisted since, which makes such a test look far better than it was; Claude's stock picking keeps
+  running live instead.
+
+Run it: *Actions* > *strategy-backtest* > *Run workflow* (a few minutes, no cost). It writes
+`docs/data/strategy_backtest.json`.
+
 ## History
 
 - Version 1-2 (2026-11-13): Claude chose weights among 8 ETFs. Replaced the same day by version 3 at
@@ -270,4 +320,5 @@ the test on past prices with its results year by year. The strip at the top adds
 python3 -m unittest tests.test_bot
 python3 -m unittest tests.test_daytrade
 python3 -m unittest tests.test_keeper
+python3 -m unittest tests.test_strategies
 ```
