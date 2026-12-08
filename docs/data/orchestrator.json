@@ -1,0 +1,447 @@
+{
+ "updated_at": "2026-12-08 15:31 UTC",
+ "names": {
+  "sp500_trend": "S&P 500 trend",
+  "nasdaq_trend": "Nasdaq-100 trend",
+  "dual_momentum": "Dual momentum",
+  "sector_rotation": "Sector rotation",
+  "mean_reversion": "Short dips (RSI 2)",
+  "defensive": "Defensive",
+  "sp500_x2": "S&P 500 x2 trend",
+  "sp500_x3": "S&P 500 x3 trend",
+  "nasdaq_x2": "Nasdaq-100 x2 trend",
+  "nasdaq_x3": "Nasdaq-100 x3 trend",
+  "switcher": "Rule switcher",
+  "spy_hold": "Buy and hold SPY"
+ },
+ "regimes": [
+  "bull_calm",
+  "bull_volatile",
+  "correction",
+  "bear",
+  "crisis"
+ ],
+ "regime_labels": {
+  "bull_calm": "Calm uptrend",
+  "bull_volatile": "Nervous uptrend",
+  "correction": "Pullback in an uptrend",
+  "bear": "Downtrend",
+  "crisis": "Crisis (wild daily moves)"
+ },
+ "figures": {
+  "spy_vs_50d": "SPY vs its 50-day average",
+  "spy_vs_200d": "SPY vs its 200-day average",
+  "spy_vol_20d": "SPY volatility over 20 days (yearly)",
+  "spy_from_52w_high": "SPY from its 52-week high",
+  "spy_3m": "SPY over 3 months",
+  "qqq_vs_200d": "QQQ vs its 200-day average",
+  "bonds_3m": "7-10 year Treasuries (IEF) over 3 months",
+  "gold_3m": "gold (GLD) over 3 months"
+ },
+ "lab": {
+  "generated_at": "2026-12-08 07:50 UTC",
+  "periods": {
+   "design": [
+    "2017-01-04",
+    "2021-12-31"
+   ],
+   "test": [
+    "2022-01-03",
+    "2026-12-07"
+   ]
+  },
+  "rows": [
+   {
+    "key": "sp500_trend",
+    "label": "S&P 500 trend",
+    "kind": "strategy",
+    "rule": "SPY while it closes above its 200-day average, else T-bills (BIL). Checked monthly.",
+    "kept": false,
+    "as": null,
+    "why": "+11.5% against SPY +60.9% and T-bills +20.2%, and not above both in the conditions it is meant for",
+    "return": 0.1146,
+    "max_fall": 0.2705,
+    "by_regime": {
+     "bull_volatile": -0.0706,
+     "correction": 0.0016,
+     "bear": -0.0325,
+     "crisis": 0.0122,
+     "bull_calm": 0.2226
+    }
+   },
+   {
+    "key": "nasdaq_trend",
+    "label": "Nasdaq-100 trend",
+    "kind": "strategy",
+    "rule": "QQQ while it closes above its 200-day average, else T-bills (BIL). Checked monthly.",
+    "kept": true,
+    "as": "all-round",
+    "why": "+63.5% against SPY +60.9% and T-bills +20.2% after fees, worst fall -19.9%",
+    "return": 0.6349,
+    "max_fall": 0.199,
+    "by_regime": {
+     "bull_volatile": -0.0222,
+     "correction": 0.1599,
+     "bear": 0.1247,
+     "crisis": 0.0164,
+     "bull_calm": 0.261
+    }
+   },
+   {
+    "key": "dual_momentum",
+    "label": "Dual momentum",
+    "kind": "strategy",
+    "rule": "SPY or EFA, whichever rose more over 12 months, if SPY beat T-bills over 12 months; else US bonds (AGG). Checked monthly.",
+    "kept": false,
+    "as": null,
+    "why": "+27.9% against SPY +60.9% and T-bills +20.2%, and not above both in the conditions it is meant for",
+    "return": 0.2792,
+    "max_fall": 0.2307,
+    "by_regime": {
+     "bull_volatile": 0.0406,
+     "correction": -0.0647,
+     "bear": -0.0756,
+     "crisis": 0.2123,
+     "bull_calm": 0.1727
+    }
+   },
+   {
+    "key": "sector_rotation",
+    "label": "Sector rotation",
+    "kind": "strategy",
+    "rule": "The 3 strongest over 6 months of 9 sector ETFs, gold (GLD) and long bonds (TLT), a third each; a third whose ETF is below its 200-day average goes to T-bills. Monthly.",
+    "kept": false,
+    "as": null,
+    "why": "+4.0% against SPY +60.9% and T-bills +20.2%, and not above both in the conditions it is meant for",
+    "return": 0.0395,
+    "max_fall": 0.2177,
+    "by_regime": {
+     "bull_volatile": -0.0504,
+     "correction": -0.0486,
+     "bear": -0.1109,
+     "crisis": 0.1405,
+     "bull_calm": 0.1348
+    }
+   },
+   {
+    "key": "mean_reversion",
+    "label": "Short dips (RSI 2)",
+    "kind": "strategy",
+    "rule": "Half in SPY and half in QQQ, each bought after a close with a 2-day RSI under 10 above its 200-day average, sold after the first close above its 5-day average.",
+    "kept": false,
+    "as": null,
+    "why": "-13.5% against SPY +60.9% and T-bills +20.2%, and not above both in the conditions it is meant for",
+    "return": -0.1346,
+    "max_fall": 0.1522,
+    "by_regime": {
+     "bull_volatile": 0.0026,
+     "correction": -0.052,
+     "bear": 0.0392,
+     "crisis": -0.0068,
+     "bull_calm": -0.1178
+    }
+   },
+   {
+    "key": "defensive",
+    "label": "Defensive",
+    "kind": "strategy",
+    "rule": "Half in 7-10 year Treasuries (IEF), half in gold (GLD), each only while above its 200-day average, else T-bills. Monthly.",
+    "kept": true,
+    "as": "specialist",
+    "why": "beats SPY and T-bills in downtrend (+3.8% against SPY +0.7%, T-bills +2.1%)",
+    "return": 0.3418,
+    "max_fall": 0.1502,
+    "by_regime": {
+     "bull_volatile": 0.0155,
+     "correction": -0.0098,
+     "bear": 0.0383,
+     "crisis": 0.0316,
+     "bull_calm": 0.2457
+    }
+   },
+   {
+    "key": "sp500_x2",
+    "label": "S&P 500 x2 trend",
+    "kind": "strategy",
+    "rule": "SSO (twice the daily move of the S&P 500) while SPY closes above its 200-day average, else T-bills. Checked daily.",
+    "kept": true,
+    "as": "specialist",
+    "why": "beats SPY and T-bills in calm uptrend (+32.9% against SPY +25.6%, T-bills +11.2%)",
+    "return": 0.2041,
+    "max_fall": 0.4225,
+    "by_regime": {
+     "bull_volatile": 0.0617,
+     "correction": 0.0053,
+     "bear": -0.1331,
+     "crisis": -0.0207,
+     "bull_calm": 0.3288
+    }
+   },
+   {
+    "key": "sp500_x3",
+    "label": "S&P 500 x3 trend",
+    "kind": "strategy",
+    "rule": "UPRO (three times the daily move of the S&P 500) while SPY closes above its 200-day average, else T-bills. Checked daily.",
+    "kept": false,
+    "as": null,
+    "why": "worst fall -54.9%, beyond the 50% accepted",
+    "return": 0.1773,
+    "max_fall": 0.5492,
+    "by_regime": {
+     "bull_volatile": 0.0806,
+     "correction": -0.0181,
+     "bear": -0.1674,
+     "crisis": -0.0321,
+     "bull_calm": 0.3767
+    }
+   },
+   {
+    "key": "nasdaq_x2",
+    "label": "Nasdaq-100 x2 trend",
+    "kind": "strategy",
+    "rule": "QLD (twice the daily move of the Nasdaq-100) while QQQ closes above its 200-day average, else T-bills. Checked daily.",
+    "kept": true,
+    "as": "all-round",
+    "why": "+73.9% against SPY +60.9% and T-bills +20.2% after fees, worst fall -41.7%",
+    "return": 0.7387,
+    "max_fall": 0.4174,
+    "by_regime": {
+     "bull_volatile": -0.019,
+     "correction": 0.1982,
+     "bear": 0.1211,
+     "crisis": 0.0057,
+     "bull_calm": 0.312
+    }
+   },
+   {
+    "key": "nasdaq_x3",
+    "label": "Nasdaq-100 x3 trend",
+    "kind": "strategy",
+    "rule": "TQQQ (three times the daily move of the Nasdaq-100) while QQQ closes above its 200-day average, else T-bills. Checked daily.",
+    "kept": false,
+    "as": null,
+    "why": "worst fall -55.5%, beyond the 50% accepted",
+    "return": 0.8069,
+    "max_fall": 0.5547,
+    "by_regime": {
+     "bull_volatile": -0.0409,
+     "correction": 0.233,
+     "bear": 0.1791,
+     "crisis": 0.0057,
+     "bull_calm": 0.2885
+    }
+   },
+   {
+    "key": "spy_hold",
+    "label": "Buy and hold SPY",
+    "kind": "benchmark",
+    "rule": "SPY bought on the first day and held.",
+    "kept": false,
+    "as": null,
+    "why": "",
+    "return": 0.6092,
+    "max_fall": 0.245,
+    "by_regime": {
+     "bull_volatile": 0.07,
+     "correction": 0.0298,
+     "bear": 0.0065,
+     "crisis": 0.155,
+     "bull_calm": 0.2564
+    }
+   },
+   {
+    "key": "qqq_hold",
+    "label": "Buy and hold QQQ",
+    "kind": "benchmark",
+    "rule": "QQQ bought on the first day and held.",
+    "kept": false,
+    "as": null,
+    "why": "",
+    "return": 0.6599,
+    "max_fall": 0.3471,
+    "by_regime": {
+     "bull_volatile": 0.0653,
+     "correction": 0.0772,
+     "bear": -0.0449,
+     "crisis": 0.1878,
+     "bull_calm": 0.275
+    }
+   },
+   {
+    "key": "bills_hold",
+    "label": "T-bills (BIL) held",
+    "kind": "benchmark",
+    "rule": "BIL bought on the first day and held: what cash earned.",
+    "kept": false,
+    "as": null,
+    "why": "",
+    "return": 0.2025,
+    "max_fall": 0.0028,
+    "by_regime": {
+     "bull_volatile": 0.0224,
+     "correction": 0.0304,
+     "bear": 0.021,
+     "crisis": 0.0057,
+     "bull_calm": 0.1117
+    }
+   },
+   {
+    "key": "mix",
+    "label": "Equal mix",
+    "kind": "mix",
+    "rule": "Equal mix of: Nasdaq-100 trend, Defensive, S&P 500 x2 trend, Nasdaq-100 x2 trend",
+    "kept": false,
+    "as": null,
+    "why": "",
+    "return": 0.3184,
+    "max_fall": 0.3074,
+    "by_regime": {
+     "bull_volatile": -0.0218,
+     "correction": 0.0483,
+     "bear": -0.0103,
+     "crisis": 0.0061,
+     "bull_calm": 0.2912
+    }
+   },
+   {
+    "key": "switcher",
+    "label": "Regime switcher",
+    "kind": "switcher",
+    "rule": "In each market condition, the strategy that did best in it in the design period; the condition is read on the first trading day of each week.",
+    "kept": false,
+    "as": null,
+    "why": "switcher +102.2% (worst fall -51.0%) against Nasdaq-100 x2 trend +73.9%, Equal mix +31.8%",
+    "return": 1.022,
+    "max_fall": 0.5103,
+    "by_regime": {
+     "bull_volatile": 0.0978,
+     "correction": 0.2007,
+     "bear": 0.1229,
+     "crisis": 0.0357,
+     "bull_calm": 0.319
+    }
+   }
+  ]
+ },
+ "started": true,
+ "start_date": "2026-12-08",
+ "today": "2026-12-08",
+ "regime": "bear",
+ "regime_label": "Downtrend",
+ "features": {
+  "date": "2026-12-07",
+  "regime": "bear",
+  "spy_vs_50d": -0.0422,
+  "spy_vs_200d": -0.0156,
+  "spy_vol_20d": 0.2794,
+  "spy_from_52w_high": -0.0744,
+  "spy_3m": -0.0562,
+  "qqq_vs_200d": -0.059,
+  "bonds_3m": -0.0028,
+  "gold_3m": -0.1334
+ },
+ "kept": [
+  "nasdaq_trend",
+  "defensive",
+  "sp500_x2",
+  "nasdaq_x2"
+ ],
+ "switcher": "nasdaq_trend",
+ "mix": {
+  "nasdaq_trend": 0.4,
+  "nasdaq_x2": 0.6
+ },
+ "mix_source": "Claude",
+ "last_choice": {
+  "date": "2026-12-08",
+  "regime": "bear",
+  "mix": {
+   "nasdaq_trend": 0.4,
+   "nasdaq_x2": 0.6
+  },
+  "rationale": "SPY and QQQ are both below their 200-day averages, so every strategy is in T-bills today; holding strategies rather than cash at least earns the T-bill rate instead of nothing. nasdaq_x2 had the best test-period return, held up in downtrends (+12.1%) and stayed within the 50% fall limit; because it checks daily, it re-enters quickly if QQQ recovers. nasdaq_trend (the switcher's choice) adds a steadier, lower-fee leg, while defensive is left out because gold and Treasuries are weak with yields rising."
+ },
+ "last_ask": {
+  "date": "2026-12-08",
+  "why": "first split",
+  "decision_status": "ok",
+  "samples": [
+   {
+    "status": "ok",
+    "weights": {
+     "nasdaq_x2": 0.7,
+     "nasdaq_trend": 0.3
+    },
+    "stops": {},
+    "rationale": "SPY and QQQ are both below their 200-day averages, so every strategy is parked in T-bills today, and the choice is about how the account re-enters when the trend turns. Nasdaq_x2 checks daily and had the best total return in both periods; in past downtrends it did about as well as the switcher's nasdaq_trend, and its worst fall stayed within the accepted 50%. The 30% in nasdaq_trend checks only monthly, which damps losses from whipsaws, the frequent in-and-out trades a daily rule makes when the market keeps crossing its 200-day average during a choppy, high-volatility downtrend.",
+    "drivers": [],
+    "cost_usd": 0.0303,
+    "detail": ""
+   },
+   {
+    "status": "ok",
+    "weights": {
+     "nasdaq_x2": 0.6,
+     "nasdaq_trend": 0.4
+    },
+    "stops": {},
+    "rationale": "SPY and QQQ are both below their 200-day averages, so every strategy is in T-bills today; holding strategies rather than cash at least earns the T-bill rate instead of nothing. nasdaq_x2 had the best test-period return, held up in downtrends (+12.1%) and stayed within the 50% fall limit; because it checks daily, it re-enters quickly if QQQ recovers. nasdaq_trend (the switcher's choice) adds a steadier, lower-fee leg, while defensive is left out because gold and Treasuries are weak with yields rising.",
+    "drivers": [],
+    "cost_usd": 0.0151,
+    "detail": ""
+   },
+   {
+    "status": "ok",
+    "weights": {
+     "nasdaq_x2": 0.6,
+     "nasdaq_trend": 0.4
+    },
+    "stops": {},
+    "rationale": "Every strategy currently sits in T-bills because SPY and QQQ are below their 200-day averages, so today's split mainly decides how the account re-enters stocks when the trend turns. nasdaq_x2 had the best test-period return after fees (+73.9%, worst fall -41.7%, within the 50% limit), and nasdaq_trend adds steadier, lower-drawdown exposure to the same index; both earned T-bill-like or better results in downtrends. I keep the account fully allocated rather than in uninvested cash, and plan to hold this split across market conditions to avoid paying fees on frequent changes, unlike the weekly-switching rule.",
+    "drivers": [],
+    "cost_usd": 0.0139,
+    "detail": ""
+   }
+  ],
+  "rationale": "SPY and QQQ are both below their 200-day averages, so every strategy is in T-bills today; holding strategies rather than cash at least earns the T-bill rate instead of nothing. nasdaq_x2 had the best test-period return, held up in downtrends (+12.1%) and stayed within the 50% fall limit; because it checks daily, it re-enters quickly if QQQ recovers. nasdaq_trend (the switcher's choice) adds a steadier, lower-fee leg, while defensive is left out because gold and Treasuries are weak with yields rising.",
+  "api_cost_usd": 0.0593486
+ },
+ "targets": {
+  "BIL": 1.0
+ },
+ "account": {
+  "value_now": 997.9,
+  "real_capital": 1000.0,
+  "fees": 1.99,
+  "api_cost": 0.0593,
+  "api_budget": 20.0
+ },
+ "curve": [],
+ "days": [
+  {
+   "date": "2026-12-08",
+   "status": "ok",
+   "regime": "bear",
+   "asked": true,
+   "why": "first split",
+   "decision_status": "ok",
+   "mix": {
+    "nasdaq_trend": 0.4,
+    "nasdaq_x2": 0.6
+   },
+   "mix_source": "Claude",
+   "orders": [
+    {
+     "symbol": "BIL",
+     "side": "buy",
+     "requested": 1062,
+     "filled_usd": 97130.52,
+     "status": "filled",
+     "fee_real_usd": 1.99,
+     "order_id": "25f7380e-a460-4929-a049-def151abf690"
+    }
+   ],
+   "api_cost_usd": 0.0593486
+  }
+ ]
+}
