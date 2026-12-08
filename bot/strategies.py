@@ -115,15 +115,27 @@ def _trend_or_cash(hist: History, signal: str, hold: str) -> Targets | None:
     return {hold: 1.0} if up else {CASH_ETF: 1.0}
 
 
-def index_trend(hist: History) -> Targets | None:
+def sp500_trend(hist: History) -> Targets | None:
+    return _trend_or_cash(hist, "SPY", "SPY")
+
+
+def sp500_x2(hist: History) -> Targets | None:
+    return _trend_or_cash(hist, "SPY", "SSO")
+
+
+def sp500_x3(hist: History) -> Targets | None:
+    return _trend_or_cash(hist, "SPY", "UPRO")
+
+
+def nasdaq_trend(hist: History) -> Targets | None:
     return _trend_or_cash(hist, "QQQ", "QQQ")
 
 
-def lev2_trend(hist: History) -> Targets | None:
+def nasdaq_x2(hist: History) -> Targets | None:
     return _trend_or_cash(hist, "QQQ", "QLD")
 
 
-def lev3_trend(hist: History) -> Targets | None:
+def nasdaq_x3(hist: History) -> Targets | None:
     return _trend_or_cash(hist, "QQQ", "TQQQ")
 
 
@@ -142,20 +154,20 @@ ROTATION = SECTORS + ("GLD", "TLT")
 
 
 def sector_rotation(hist: History) -> Targets | None:
-    """The 3 strongest of 11 sector, gold and bond ETFs over 6 months, each a third, only if above its 200-day
-    average; an empty slot goes to T-bills."""
+    """The 3 strongest of 11 sector, gold and bond ETFs over 6 months, a third each; a third whose ETF is
+    below its 200-day average goes to T-bills instead (ranked first, then filtered, as in Faber 2010)."""
     ranked = []
     for s in ROTATION:
         closes = hist.closes(s)
         r6, up = ret(closes, 126), above_trend(closes)
         if r6 is None or up is None:
             return None  # every candidate needs its full history: the choice is never made among a few
-        if up:
-            ranked.append((r6, s))
+        ranked.append((r6, s, up))
     ranked.sort(reverse=True)
-    out = {s: 1 / 3 for _, s in ranked[:3]}
-    if len(out) < 3:
-        out[CASH_ETF] = (3 - len(out)) / 3
+    out: Targets = {}
+    for _, s, up in ranked[:3]:
+        key = s if up else CASH_ETF
+        out[key] = out.get(key, 0.0) + 1 / 3
     return out
 
 
@@ -203,16 +215,23 @@ def defensive(hist: History) -> Targets | None:
 
 
 FABER = "Faber, A Quantitative Approach to Tactical Asset Allocation (2007): hold while above the 10-month (about 200-day) average, else T-bills"
+GAYED = "Gayed and Bilello, Leverage for the Long Run (2016): leveraged S&P 500 while the index is above its 200-day average, checked daily"
+HINDSIGHT = (" The Nasdaq-100 version was chosen in 2026, after a decade in which the Nasdaq-100 led: its results may be"
+             " flattered by that choice; the S&P 500 version is the published one.")
 STRATEGIES: dict[str, Strategy] = {s.key: s for s in (
-    Strategy("index_trend", "Nasdaq-100 trend", "QQQ while it closes above its 200-day average, else T-bills (BIL).",
-             FABER, ("bull_calm", "bull_volatile"), "monthly", ("QQQ", CASH_ETF), index_trend, 201),
+    Strategy("sp500_trend", "S&P 500 trend", "SPY while it closes above its 200-day average, else T-bills (BIL). "
+             "Checked monthly.", FABER, ("bull_calm", "bull_volatile"), "monthly", ("SPY", CASH_ETF), sp500_trend, 201),
+    Strategy("nasdaq_trend", "Nasdaq-100 trend", "QQQ while it closes above its 200-day average, else T-bills (BIL). "
+             "Checked monthly.", FABER + "." + HINDSIGHT, ("bull_calm", "bull_volatile"), "monthly", ("QQQ", CASH_ETF),
+             nasdaq_trend, 201),
     Strategy("dual_momentum", "Dual momentum", "SPY or EFA, whichever rose more over 12 months, if SPY beat T-bills "
              "over 12 months; else US bonds (AGG). Checked monthly.",
              "Antonacci, Dual Momentum Investing (2014), Global Equities Momentum",
              ("bull_calm", "bull_volatile", "bear"), "monthly", ("SPY", "EFA", "AGG", CASH_ETF), dual_momentum, 253),
     Strategy("sector_rotation", "Sector rotation", "The 3 strongest over 6 months of 9 sector ETFs, gold (GLD) and "
-             "long bonds (TLT), a third each, only if above their 200-day average; else T-bills. Monthly.",
-             "Faber, Relative Strength Strategies for Investing (2010), with his 10-month trend filter",
+             "long bonds (TLT), a third each; a third whose ETF is below its 200-day average goes to T-bills. Monthly.",
+             "Faber, Relative Strength Strategies for Investing (2010), top 3 sectors with his 10-month trend filter; "
+             "gold and long bonds added to the sectors (not in the paper)",
              ("bull_volatile", "correction"), "monthly", ROTATION + (CASH_ETF,), sector_rotation, 201),
     Strategy("mean_reversion", "Short dips (RSI 2)", "Half in SPY and half in QQQ, each bought after a close with a "
              "2-day RSI under 10 above its 200-day average, sold after the first close above its 5-day average.",
@@ -221,14 +240,20 @@ STRATEGIES: dict[str, Strategy] = {s.key: s for s in (
     Strategy("defensive", "Defensive", "Half in 7-10 year Treasuries (IEF), half in gold (GLD), each only while above "
              "its 200-day average, else T-bills. Monthly.", FABER, ("bear", "crisis"), "monthly",
              ("IEF", "GLD", CASH_ETF), defensive, 201),
-    Strategy("lev2_trend", "Nasdaq-100 x2 trend", "QLD (twice the daily move of the Nasdaq-100) while QQQ closes above "
+    Strategy("sp500_x2", "S&P 500 x2 trend", "SSO (twice the daily move of the S&P 500) while SPY closes above "
+             "its 200-day average, else T-bills. Checked daily.", GAYED, ("bull_calm",), "daily",
+             ("SPY", "SSO", CASH_ETF), sp500_x2, 201),
+    Strategy("sp500_x3", "S&P 500 x3 trend", "UPRO (three times the daily move of the S&P 500) while SPY closes above "
+             "its 200-day average, else T-bills. Checked daily.", GAYED, ("bull_calm",), "daily",
+             ("SPY", "UPRO", CASH_ETF), sp500_x3, 201),
+    Strategy("nasdaq_x2", "Nasdaq-100 x2 trend", "QLD (twice the daily move of the Nasdaq-100) while QQQ closes above "
              "its 200-day average, else T-bills. Checked daily.",
-             "Gayed and Bilello, Leverage for the Long Run (2016): leveraged index above its 200-day average, daily",
-             ("bull_calm",), "daily", ("QQQ", "QLD", CASH_ETF), lev2_trend, 201),
-    Strategy("lev3_trend", "Nasdaq-100 x3 trend", "TQQQ (three times the daily move of the Nasdaq-100) while QQQ closes "
+             GAYED + "." + HINDSIGHT,
+             ("bull_calm",), "daily", ("QQQ", "QLD", CASH_ETF), nasdaq_x2, 201),
+    Strategy("nasdaq_x3", "Nasdaq-100 x3 trend", "TQQQ (three times the daily move of the Nasdaq-100) while QQQ closes "
              "above its 200-day average, else T-bills. Checked daily.",
-             "Gayed and Bilello, Leverage for the Long Run (2016): leveraged index above its 200-day average, daily",
-             ("bull_calm",), "daily", ("QQQ", "TQQQ", CASH_ETF), lev3_trend, 201),
+             GAYED + "." + HINDSIGHT,
+             ("bull_calm",), "daily", ("QQQ", "TQQQ", CASH_ETF), nasdaq_x3, 201),
 )}
 
 # Benchmarks shown next to the strategies, never chosen by the orchestrator.
@@ -237,6 +262,8 @@ BENCHMARKS: dict[str, Strategy] = {s.key: s for s in (
              (), "monthly", ("SPY",), lambda hist: {"SPY": 1.0}, 0),
     Strategy("qqq_hold", "Buy and hold QQQ", "QQQ bought on the first day and held.", "Reference",
              (), "monthly", ("QQQ",), lambda hist: {"QQQ": 1.0}, 0),
+    Strategy("bills_hold", "T-bills (BIL) held", "BIL bought on the first day and held: what cash earned.", "Reference",
+             (), "monthly", (CASH_ETF,), lambda hist: {CASH_ETF: 1.0}, 0),
 )}
 
 

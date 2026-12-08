@@ -45,8 +45,9 @@ ORDERS_SHOWN = 12           # first and last orders of each test run, for checki
 # --- prices ----------------------------------------------------------------------------------------
 @dataclass
 class Table:
-    """Daily opens and closes on SPY's calendar. A day a symbol did not trade repeats its last close (open =
-    close, so nothing trades on it); None before its first bar."""
+    """Daily opens and closes on SPY's calendar. A day a symbol did not trade repeats its last close as both
+    its open and its close (a trade that day would use that stale price; with all-exchange data these ETFs
+    trade every day); None before its first bar."""
     dates: list[str]
     opens: dict[str, list[float | None]]
     closes: dict[str, list[float | None]]
@@ -117,15 +118,21 @@ def mix_series(series: list[list[Targets | None]]) -> list[Targets | None]:
     return out
 
 
-def switcher_series(current: dict[str, list[Targets | None]], labels: list[str | None], dates: list[str],
-                    mapping: dict[str, str]) -> list[Targets | None]:
-    """The regime switcher: the strategy mapped to the regime read on the first trading day of each week."""
+def switcher_choices(labels: list[str | None], dates: list[str], mapping: dict[str, str]) -> list[str | None]:
+    """The strategy the regime switcher follows each day: the one mapped to the regime read on the first
+    trading day of each week (or on the first day a regime is known)."""
     out, chosen = [], None
     for i in range(len(dates)):
         if chosen is None or week_start(dates, i):
             chosen = mapping.get(labels[i]) if labels[i] else None
-        out.append(current[chosen][i] if chosen else None)
+        out.append(chosen)
     return out
+
+
+def switcher_series(current: dict[str, list[Targets | None]], labels: list[str | None], dates: list[str],
+                    mapping: dict[str, str]) -> list[Targets | None]:
+    """The regime switcher's targets: those of the strategy it follows that day."""
+    return [current[k][i] if k else None for i, k in enumerate(switcher_choices(labels, dates, mapping))]
 
 
 # --- the simulator --------------------------------------------------------------------------------
@@ -293,26 +300,33 @@ def _pct(x: float) -> str:
     return f"{x * 100:+.1f}%"
 
 
-def verdict(key: str, test: dict, spy: dict) -> dict:
-    """The gate for one strategy, on the test period at $1,000."""
-    m, sm = test["metrics"], spy["metrics"]
+def verdict(key: str, test: dict, spy: dict, bills: dict) -> dict:
+    """The gate for one strategy, on the test period at $1,000: a worst fall within 50%, and a total return
+    above both SPY's and T-bills' (all-round), or above both in a market condition it is meant for, seen at
+    least MIN_REGIME_DAYS days (specialist). Beating SPY alone in a downtrend is no merit: T-bills do."""
+    m = test["metrics"]
     if m["max_fall"] > MAX_FALL:
         return {"kept": False, "as": None, "why": f"worst fall {_pct(-m['max_fall'])}, beyond the 50% accepted"}
-    if m["total_return"] > sm["total_return"]:
+    spy_total, bills_total = spy["metrics"]["total_return"], bills["metrics"]["total_return"]
+    if m["total_return"] > max(spy_total, bills_total):
         return {"kept": True, "as": "all-round",
-                "why": f"{_pct(m['total_return'])} against SPY {_pct(sm['total_return'])} after fees, "
-                       f"worst fall {_pct(-m['max_fall'])}"}
+                "why": f"{_pct(m['total_return'])} against SPY {_pct(spy_total)} and T-bills {_pct(bills_total)} "
+                       f"after fees, worst fall {_pct(-m['max_fall'])}"}
+
+    def in_regime(result: dict, r: str) -> float:
+        return result["by_regime"].get(r, {}).get("return", -math.inf)
+
     wins = [r for r in STRATEGIES[key].regimes
             if test["by_regime"].get(r, {}).get("days", 0) >= MIN_REGIME_DAYS
-            and test["by_regime"][r]["return"] > spy["by_regime"].get(r, {}).get("return", -math.inf)]
+            and in_regime(test, r) > max(in_regime(spy, r), in_regime(bills, r))]
     if wins:
         return {"kept": True, "as": "specialist", "regimes": wins,
-                "why": "beats SPY in " + ", ".join(
-                    f"{regime.LABELS[r].lower()} ({_pct(test['by_regime'][r]['return'])} against "
-                    f"{_pct(spy['by_regime'][r]['return'])})" for r in wins)}
+                "why": "beats SPY and T-bills in " + ", ".join(
+                    f"{regime.LABELS[r].lower()} ({_pct(in_regime(test, r))} against SPY "
+                    f"{_pct(in_regime(spy, r))}, T-bills {_pct(in_regime(bills, r))})" for r in wins)}
     return {"kept": False, "as": None,
-            "why": f"{_pct(m['total_return'])} against SPY {_pct(sm['total_return'])}, and no better than SPY "
-                   "in the conditions it is meant for"}
+            "why": f"{_pct(m['total_return'])} against SPY {_pct(spy_total)} and T-bills {_pct(bills_total)}, "
+                   "and not above both in the conditions it is meant for"}
 
 
 def run_lab(table: Table) -> dict:
@@ -329,12 +343,14 @@ def run_lab(table: Table) -> dict:
         results[k] = {p: {c: evaluate(table, current[k], b, c, labels, rf) for c in CAPITALS}
                       for p, b in (("design", design_b), ("test", test_b))}
 
-    verdicts = {k: verdict(k, results[k]["test"][small], results["spy_hold"]["test"][small]) for k in STRATEGIES}
+    verdicts = {k: verdict(k, results[k]["test"][small], results["spy_hold"]["test"][small],
+                           results["bills_hold"]["test"][small]) for k in STRATEGIES}
     kept = [k for k in STRATEGIES if verdicts[k]["kept"]]
     mix_keys = kept if len(kept) >= 2 else sorted(STRATEGIES)
     current["mix"] = mix_series([current[k] for k in mix_keys])
     mapping = switcher_map({k: results[k]["design"][small] for k in STRATEGIES})
-    current["switcher"] = switcher_series(current, labels, table.dates, mapping)
+    choices = switcher_choices(labels, table.dates, mapping)
+    current["switcher"] = [current[k][i] if k else None for i, k in enumerate(choices)]
     for k in ("mix", "switcher"):
         results[k] = {p: {c: evaluate(table, current[k], b, c, labels, rf) for c in CAPITALS}
                       for p, b in (("design", design_b), ("test", test_b))}
@@ -380,9 +396,10 @@ def run_lab(table: Table) -> dict:
                     "test": [table.dates[test_b[0]], table.dates[test_b[1]]]},
         "regime_days": {p: _count(labels[b[0]:b[1] + 1]) for p, b in (("design", design_b), ("test", test_b))},
         "regime_checks": [{"date": d, "regime": labels[table.dates.index(d)]} for d in CHECK_DAYS if d in table.dates],
-        "regime_now": regime.features(last),
+        "last_day": table.dates[-1],
+        "regime_now": regime.features(last),   # after the last close
         "switcher_map": mapping,
-        "switcher_now": mapping.get(regime.label(last)),
+        "switcher_now": choices[-1],           # the strategy it followed on the last day, as "holds"
         "kept": kept,
         "switcher_verdict": switcher_verdict,
         "variants_tried": len(STRATEGIES),

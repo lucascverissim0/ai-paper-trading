@@ -110,12 +110,18 @@ settings, nothing tuned on results, ETFs only:
 
 | Strategy | Rule | Meant for | Source |
 |---|---|---|---|
-| Nasdaq-100 trend | QQQ above its 200-day average, else T-bills (BIL); monthly | uptrends | Faber 2007 |
+| S&P 500 trend | SPY above its 200-day average, else T-bills (BIL); monthly | uptrends | Faber 2007 |
+| Nasdaq-100 trend | QQQ above its 200-day average, else T-bills (BIL); monthly | uptrends | Faber 2007, on the Nasdaq-100 (see below) |
 | Dual momentum | SPY or EFA, whichever rose more over 12 months, if SPY beat T-bills; else bonds (AGG); monthly | uptrends, downtrends | Antonacci 2014 |
-| Sector rotation | 3 strongest over 6 months of 9 sector ETFs, gold and long bonds, above their 200-day average; monthly | nervous uptrends, pullbacks | Faber 2010 |
+| Sector rotation | 3 strongest over 6 months of 9 sector ETFs, gold and long bonds, a third each; a third below its 200-day average goes to T-bills; monthly | nervous uptrends, pullbacks | Faber 2010 (gold and bonds added) |
 | Short dips (RSI 2) | SPY / QQQ after a sharp 1-2 day dip in an uptrend, sold on the first close above the 5-day average | pullbacks | Connors and Alvarez 2008 |
 | Defensive | Treasuries (IEF) and gold, each only above its 200-day average, else T-bills; monthly | downtrends, crises | Faber 2007 |
-| Nasdaq-100 x2 / x3 trend | QLD / TQQQ while QQQ is above its 200-day average, else T-bills; daily | calm uptrends | Gayed and Bilello 2016 |
+| S&P 500 x2 / x3 trend | SSO / UPRO while SPY is above its 200-day average, else T-bills; daily | calm uptrends | Gayed and Bilello 2016 |
+| Nasdaq-100 x2 / x3 trend | QLD / TQQQ while QQQ is above its 200-day average, else T-bills; daily | calm uptrends | Gayed and Bilello 2016, on the Nasdaq-100 (see below) |
+
+The published trend rules use the S&P 500. The Nasdaq-100 versions are tested too (Lucas asked for QLD and
+TQQQ), but that index was picked in 2026, after a decade in which it led: their results may be flattered by
+that choice, so they are reported next to the S&P 500 versions, never alone.
 
 **Market conditions** ([bot/regime.py](bot/regime.py)), from SPY alone: crisis (20-day volatility above 30% a
 year), downtrend (below the 200-day average), pullback (above the 200-day, below the 50-day), nervous uptrend
@@ -130,9 +136,10 @@ year), downtrend (below the 200-day average), pullback (above the 200-day, below
 - The **regime switcher** holds, in each condition, the strategy that did best in that condition in the design
   period; the condition is read every Monday (first trading day of the week).
 - **Gates** for Lucas's goal (highest return after costs, falls up to 50% accepted), test period at $1,000: a
-  strategy is kept if it beats SPY's return with a worst fall within 50%, or if it beats SPY in a condition it
-  is meant for (a specialist). The switcher must beat the best kept strategy and an equal mix of them.
-- Honest limits: 7 strategies were tried, and the best of 7 always looks better than its future. Four years
+  strategy is kept if its worst fall stays within 50% and its return beats both SPY's and T-bills' (BIL held),
+  or beats both in a condition it is meant for (a specialist; beating SPY in a downtrend is no merit, T-bills
+  do it). The switcher must beat the best kept strategy and an equal mix of them.
+- Honest limits: 10 strategies were tried, and the best of 10 always looks better than its future. Four years
   of test can still be luck. The live test ignores dividends while these prices include them (on both sides
   of every comparison). Momentum stocks are not tested here: past prices of individual stocks miss every
   company delisted since, which makes such a test look far better than it was; Claude's stock picking keeps

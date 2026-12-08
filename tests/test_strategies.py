@@ -108,11 +108,13 @@ class IndicatorTest(unittest.TestCase):
 class StrategyTest(unittest.TestCase):
     def test_trend_strategies(self):
         up, down = growth(250, 0.002), then(growth(250, 0.002), -0.01, 60)
-        for fn, hold in ((strategies.index_trend, "QQQ"), (strategies.lev2_trend, "QLD"),
-                         (strategies.lev3_trend, "TQQQ")):
-            self.assertEqual(fn(hist({"QQQ": up})), {hold: 1.0})
-            self.assertEqual(fn(hist({"QQQ": down})), {"BIL": 1.0})
-            self.assertIsNone(fn(hist({"QQQ": up[:199]})))
+        for fn, signal, hold in ((strategies.sp500_trend, "SPY", "SPY"), (strategies.sp500_x2, "SPY", "SSO"),
+                                 (strategies.sp500_x3, "SPY", "UPRO"), (strategies.nasdaq_trend, "QQQ", "QQQ"),
+                                 (strategies.nasdaq_x2, "QQQ", "QLD"), (strategies.nasdaq_x3, "QQQ", "TQQQ")):
+            other = "QQQ" if signal == "SPY" else "SPY"   # the other index never matters
+            self.assertEqual(fn(hist({signal: up, other: down})), {hold: 1.0})
+            self.assertEqual(fn(hist({signal: down, other: up})), {"BIL": 1.0})
+            self.assertIsNone(fn(hist({signal: up[:199], other: up})))
 
     def test_dual_momentum(self):
         bills = growth(260, 0.0001)
@@ -138,6 +140,15 @@ class StrategyTest(unittest.TestCase):
         self.assertEqual(strategies.sector_rotation(hist(series)), {"BIL": 1.0})
         series["XLB"] = growth(150, 0.001)
         self.assertIsNone(strategies.sector_rotation(hist(series)))   # one candidate without its history
+
+    def test_sector_rotation_ranks_first_then_filters(self):
+        series = {s: growth(250, 0.0001 * (i + 1)) for i, s in enumerate(strategies.ROTATION)}
+        # XLB: the best 6 months (+87%) after a crash, still below its 200-day average: its third goes to T-bills
+        series["XLB"] = [400.0] * 100 + [100.0] * 24 + growth(126, 0.005)
+        closes = series["XLB"]
+        self.assertGreater(strategies.ret(closes, 126), 0.8)
+        self.assertFalse(strategies.above_trend(closes))
+        self.assertEqual(strategies.sector_rotation(hist(series)), {"BIL": 1 / 3, "TLT": 1 / 3, "GLD": 1 / 3})
 
     def test_sector_rotation_fills_empty_slots_with_bills(self):
         series = {s: then(growth(220, 0.003), -0.02, 30) for s in strategies.ROTATION}
@@ -245,9 +256,12 @@ class SimulatorTest(unittest.TestCase):
                                + (config.FEE_PER_ORDER_USD + rate * proceeds), places=6)
 
     def test_small_changes_are_skipped(self):
-        targets = [{"AAA": 0.50}, {"AAA": 0.52}, {"AAA": 0.52}, {"AAA": 0.52}, {"AAA": 0.52}]
-        run = backtest.simulate(self.t, targets, 0, 4, 1000.0)
-        self.assertEqual(len(run.orders), 1)        # +2% is under the 3% threshold, even on 1 February
+        flat = Table(self.t.dates, {"SPY": [100.0] * 5, "AAA": [10.0] * 5}, {"SPY": [100.0] * 5, "AAA": [10.0] * 5})
+        targets = [{"AAA": 0.50}, {"AAA": 0.52}, {"AAA": 0.48}, {"AAA": 0.48}, {"AAA": 0.55}]
+        run = backtest.simulate(flat, targets, 0, 4, 1000.0)
+        # +2% (buy) and -2% (sell) are under the 3% threshold, also on 1 February; +5% is traded
+        self.assertEqual([(o["date"], o["side"]) for o in run.orders],
+                         [("2024-01-29", "buy"), ("2024-02-02", "buy")])
 
     def test_unchanged_targets_do_not_trade(self):
         run = backtest.simulate(self.t, [{"AAA": 1.0}] * 5, 0, 4, 1000.0)
@@ -263,9 +277,14 @@ class SimulatorTest(unittest.TestCase):
         self.assertEqual({o["side"] for o in run.orders if o["date"] == "2024-02-01"}, {"sell", "buy"})
 
     def test_never_borrows_and_skips_unpriced(self):
-        run = backtest.simulate(self.t, [{"AAA": 0.7, "ZZZ": 0.7}] * 5, 0, 4, 1000.0)
-        self.assertEqual({o["symbol"] for o in run.orders}, {"AAA"})
-        self.assertTrue(all(v > 0 for v in run.values))
+        t = Table(self.t.dates, {"SPY": [100.0] * 5, "AAA": [10.0] * 5, "BBB": [20.0] * 5},
+                  {"SPY": [100.0] * 5, "AAA": [10.0] * 5, "BBB": [20.0] * 5})
+        run = backtest.simulate(t, [{"AAA": 0.7, "BBB": 0.7, "ZZZ": 0.7}] * 5, 0, 4, 1000.0)
+        self.assertEqual({o["symbol"] for o in run.orders}, {"AAA", "BBB"})   # ZZZ has no price: stays cash
+        spent = sum(o["amount"] + o["fee"] for o in run.orders if o["side"] == "buy")
+        self.assertLessEqual(spent, 1000.0 + 0.01)                              # 140% asked, 100% at most
+        self.assertGreater(spent, 990.0)
+        self.assertAlmostEqual(run.values[0], 1000.0 - run.fees, places=6)      # prices flat: value = cash - fees
 
     def test_fee(self):
         self.assertAlmostEqual(backtest.fee(100.0), config.FEE_PER_ORDER_USD
@@ -295,18 +314,20 @@ class FiguresTest(unittest.TestCase):
         out = backtest.switcher_series(current, labels, dates, {"bull_calm": "a", "bear": "b"})
         self.assertEqual(out[:5], [{"A": 1.0}] * 5)      # the regime read on Monday holds all week
         self.assertEqual(out[5:], [{"B": 1.0}] * 5)      # next Monday: bear
+        choices = backtest.switcher_choices([None, None] + labels[2:], dates, {"bull_calm": "a", "bear": "b"})
+        self.assertEqual(choices[:5], [None, None, "b", "b", "b"])   # first known on Wednesday, kept that week
 
     def test_switcher_map(self):
         def design(total, regimes):
             return {"metrics": {"total_return": total}, "by_regime": regimes}
         rows = {k: design(0.1, {}) for k in strategies.STRATEGIES}
         rows["defensive"] = design(0.05, {"bear": {"days": 50, "return": 0.02}, "crisis": {"days": 5, "return": 0.5}})
-        rows["index_trend"] = design(0.9, {"bear": {"days": 50, "return": -0.01},
+        rows["nasdaq_trend"] = design(0.9, {"bear": {"days": 50, "return": -0.01},
                                            "bull_calm": {"days": 300, "return": 0.4}})
         m = backtest.switcher_map(rows)
         self.assertEqual(m["bear"], "defensive")
-        self.assertEqual(m["bull_calm"], "index_trend")
-        self.assertEqual(m["crisis"], "index_trend")     # 5 days say nothing: the best overall instead
+        self.assertEqual(m["bull_calm"], "nasdaq_trend")
+        self.assertEqual(m["crisis"], "nasdaq_trend")     # 5 days say nothing: the best overall instead
         self.assertEqual(set(m), set(regime.REGIMES))
 
     def test_mix(self):
@@ -321,13 +342,18 @@ class GateTest(unittest.TestCase):
 
     def test_gates(self):
         spy = self.result(0.30, 0.25, {"bear": {"days": 100, "return": -0.2}})
-        self.assertEqual(backtest.verdict("lev3_trend", self.result(0.9, 0.45), spy)["as"], "all-round")
-        self.assertFalse(backtest.verdict("lev3_trend", self.result(2.0, 0.60), spy)["kept"])   # fall over 50%
-        v = backtest.verdict("defensive", self.result(0.05, 0.10, {"bear": {"days": 100, "return": 0.01}}), spy)
+        bills = self.result(0.08, 0.0, {"bear": {"days": 100, "return": 0.015}})
+        self.assertEqual(backtest.verdict("nasdaq_x3", self.result(0.9, 0.45), spy, bills)["as"], "all-round")
+        self.assertFalse(backtest.verdict("nasdaq_x3", self.result(2.0, 0.60), spy, bills)["kept"])  # fall over 50%
+        v = backtest.verdict("defensive", self.result(0.05, 0.10, {"bear": {"days": 100, "return": 0.03}}), spy, bills)
         self.assertEqual((v["kept"], v["as"], v["regimes"]), (True, "specialist", ["bear"]))
-        v = backtest.verdict("defensive", self.result(0.05, 0.10, {"bear": {"days": 10, "return": 0.01}}), spy)
+        v = backtest.verdict("defensive", self.result(0.05, 0.10, {"bear": {"days": 100, "return": 0.01}}), spy, bills)
+        self.assertFalse(v["kept"])                       # beats SPY in a downtrend, but not T-bills
+        v = backtest.verdict("defensive", self.result(0.05, 0.10, {"bear": {"days": 10, "return": 0.05}}), spy, bills)
         self.assertFalse(v["kept"])                       # 10 days in its regime say nothing
-        self.assertFalse(backtest.verdict("index_trend", self.result(0.2, 0.1), spy)["kept"])
+        self.assertFalse(backtest.verdict("nasdaq_trend", self.result(0.2, 0.1), spy, bills)["kept"])
+        low_spy = self.result(0.02, 0.30)                  # a test period where T-bills beat SPY
+        self.assertFalse(backtest.verdict("sp500_trend", self.result(0.05, 0.1), low_spy, bills)["kept"])
 
 
 class LabTest(unittest.TestCase):
@@ -346,6 +372,8 @@ class LabTest(unittest.TestCase):
                 self.assertGreater(p[period]["1000"]["days"], 100, k)
                 self.assertLessEqual(p[period]["1000"]["max_fall"], 1.0, k)
         self.assertEqual(lab["variants_tried"], len(strategies.STRATEGIES))
+        self.assertEqual(lab["last_day"], lab["periods"]["test"][1])
+        self.assertIn(lab["switcher_now"], set(strategies.STRATEGIES) | {None})
         json.dumps(lab)   # the dashboard file must be plain JSON
 
 
