@@ -231,6 +231,10 @@ Live dashboard: https://lucascverissim0.github.io/ai-paper-trading/
 - **Decisions & news:** for each day, what changed and why per stock, the stops set, stop-losses that
   sold, the news Claude read with its sources, the economic data, the facts that drove it, and its three
   answers. Plus the latest free headlines on the stocks held.
+- **Strategies tab** (the orchestrator on paper account 2): the account at $1,000 after all costs against
+  the rule switcher, SPY and each kept strategy alone; today's market condition with its figures, the split
+  with Claude's reason and the ETFs held; the strategy lab's table (each strategy's test result overall and
+  by market condition, kept or dropped and why); and each day's question to Claude.
 
 Decision data updates after the daily run; live positions, P&L and headlines every 15 minutes while the
 US market is open and once 5 minutes after the close (a separate free workflow, `live-refresh`, started by the
