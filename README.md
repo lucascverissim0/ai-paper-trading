@@ -163,16 +163,21 @@ the open of each trading day (after the stock-picking run, whose news briefing i
 
 - **What Claude decides:** how to split account 2 among the strategies the lab kept (weights in steps of 10%,
   the rest in cash). Each strategy then runs its own rule exactly as in the lab: the code computes what it
-  holds each day and trades the difference (whole shares, sells first, no borrowing, changes under 3%
-  skipped, no stop-loss orders: the rules are the exits).
+  holds each day, and the account trades when those holdings change and on the first trading day of each
+  month, as in the lab (whole shares, sells first, no borrowing, changes under 3% skipped, no stop-loss
+  orders: the rules are the exits).
 - **When:** the first trading day of each week, and when the market condition changes, at most 3 times a
   week; between those days the split stays. Three independent answers, median weights, as on the stock side.
   Claude sees each strategy's rule, its lab record by market condition, its live record, the market figures,
   the economy and the day's news briefing.
 - **Without a usable answer:** Claude's last split stays; before its first split, the rule switcher's choice.
+  Weights must be fractions (0.3 for 30%): an answer in percent is not used.
 - **Measured against, on the same prices and fees:** each kept strategy alone, SPY held, and the rule switcher
   over the same kept strategies (in each condition, the one that did best in it from 2017 to 2021). Claude
-  cannot be tested on past prices, so this live comparison is the only test of its added value.
+  cannot be tested on past prices, so this live comparison is the only test of its added value. Alpaca's
+  paper accounts pay no dividends, so these lines leave dividends out too (the strategies still decide on
+  dividend-adjusted prices, exactly as in the lab). T-bills (BIL) pay their whole yield as dividends: while a
+  strategy parks in BIL, both the account and these lines show about 0% instead of about 4% a year.
 - **Cost:** about $0.30-0.60 per question to Claude, 1-3 questions a week; own budget **$20**
   (`ORCH_API_BUDGET_USD`), checked at the worst case before every question. $60 + $15 + $20 stays within
   the $200 credit.

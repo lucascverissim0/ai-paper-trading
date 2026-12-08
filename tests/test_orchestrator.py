@@ -8,10 +8,12 @@ from __future__ import annotations
 import copy
 import json
 import os
+import sys
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 from bot import backtest, brain, config, regime, strategies
@@ -23,13 +25,17 @@ DAYS = business_days("2024-06-03", 640)                       # Monday 3 June 20
 CLOSES = random_walks(strategies.all_symbols(), len(DAYS), seed=11)
 RAW = {s: [{"t": f"{d}T05:00:00Z", "o": rows[i - 1] if i else rows[0], "c": rows[i]} for i, d in enumerate(DAYS)]
        for s, rows in CLOSES.items()}
+# The same days without dividends (what the paper account earns): earlier prices higher, as no dividend is
+# taken off them.
+NO_DIV = {s: [{**b, "o": b["o"] * (1 + 0.0001 * (len(DAYS) - i)), "c": b["c"] * (1 + 0.0001 * (len(DAYS) - i))}
+              for i, b in enumerate(rows)] for s, rows in RAW.items()}
 MONDAY = next(i for i, d in enumerate(DAYS) if d >= "2026-03-02")   # Monday 2 March 2026, a month's first day
 KEPT = ["nasdaq_trend", "defensive"]
 
 
 def fake_lab(kept=KEPT) -> dict:
-    """The fields of docs/data/strategy_backtest.json the orchestrator reads. Defensive did best in downtrends
-    and crises in the design period, the Nasdaq-100 trend elsewhere."""
+    """The fields of docs/data/strategy_backtest.json the orchestrator reads. In the design period defensive did
+    best in downtrends and crises, the Nasdaq-100 trend in the three uptrend conditions (no ties)."""
     flat = {r: {"days": 40, "return": 0.01} for r in regime.REGIMES}
     portfolios = {}
     for i, k in enumerate(strategies.STRATEGIES):
@@ -39,6 +45,9 @@ def fake_lab(kept=KEPT) -> dict:
                          "verdict": {"kept": k in kept, "why": "made up"}}
     portfolios["defensive"]["by_regime"] = {
         "design": {**flat, "bear": {"days": 40, "return": 0.2}, "crisis": {"days": 40, "return": 0.3}}, "test": flat}
+    portfolios["nasdaq_trend"]["by_regime"] = {
+        "design": {**flat, **{r: {"days": 40, "return": 0.05} for r in ("bull_calm", "bull_volatile", "correction")}},
+        "test": flat}
     return {"periods": {"design": ["2017-01-04", "2021-12-31"], "test": ["2022-01-03", "2026-12-07"]},
             "kept": list(kept), "switcher_map": {r: "nasdaq_x3" for r in regime.REGIMES}, "portfolios": portfolios}
 
@@ -50,6 +59,7 @@ class FakeBroker:
         self.i, self.cash_, self.pos, self.is_open = day, cash, dict(positions or {}), is_open
         self.placed: list[dict] = []
         self.cancels = 0
+        self.on_order = lambda: None
 
     def price(self, symbol: str) -> float:
         return RAW[symbol][self.i]["o"]
@@ -72,8 +82,9 @@ class FakeBroker:
                  "current_price": str(self.price(s))} for s, q in self.pos.items() if q > 0]
 
     def bars(self, symbols, timeframe, start, end, feed, adjustment="raw"):
-        assert timeframe == "1Day" and adjustment == "all"
-        return {s: [b for b in RAW[s] if start <= b["t"] < end] for s in symbols if s in RAW}
+        assert timeframe == "1Day" and adjustment in ("all", "split")
+        source = RAW if adjustment == "all" else NO_DIV
+        return {s: [b for b in source[s] if start <= b["t"] < end] for s in symbols if s in source}
 
     def latest_prices(self, symbols) -> dict:
         return {s: self.price(s) for s in symbols if s in RAW}
@@ -82,6 +93,7 @@ class FakeBroker:
         self.cancels += 1
 
     def _fill(self, symbol: str, side: str, qty: float) -> dict:
+        self.on_order()
         p = self.price(symbol)
         self.cash_ += qty * p if side == "sell" else -qty * p
         self.pos[symbol] = self.pos.get(symbol, 0) + (qty if side == "buy" else -qty)
@@ -147,9 +159,22 @@ class PureTest(unittest.TestCase):
         self.assertIn("no longer kept", orch.ask_due(state, "2026-03-03", "bull_calm", ["nasdaq_trend"]))
 
     def test_asks_this_week(self):
-        state = {"days": [{"date": "2026-02-27", "asked": True}, {"date": "2026-03-02", "asked": True},
-                          {"date": "2026-03-03", "asked": False}, {"date": "2026-03-04", "asked": True}]}
-        self.assertEqual(orch.asks_this_week(state, "2026-03-05"), 2)
+        self.assertEqual(orch.asks_this_week({"ask_dates": ["2026-02-27", "2026-03-02", "2026-03-04"]}, "2026-03-05"), 2)
+        self.assertEqual(orch.asks_this_week({}, "2026-03-05"), 0)
+
+    def test_trade_due(self):
+        target, prices = {"QQQ": 0.6, "BIL": 0.4}, {"QQQ": 500.0, "BIL": 90.0}
+        held = {"QQQ": {"qty": 1, "value": 500}, "BIL": {"qty": 4, "value": 360}}
+        traded = {"date": "2026-03-02", "targets": dict(target)}
+        self.assertEqual(orch.trade_due(None, target, "2026-03-03", {}, 1000, prices), "first trade")
+        self.assertIsNone(orch.trade_due(traded, target, "2026-03-31", held, 1000, prices))   # drift: as the lab
+        self.assertEqual(orch.trade_due(traded, target, "2026-04-01", held, 1000, prices), "new month")
+        self.assertEqual(orch.trade_due(traded, {"QQQ": 1.0}, "2026-03-03", held, 1000, prices), "targets changed")
+        self.assertEqual(orch.trade_due(traded, target, "2026-03-03", {"QQQ": held["QQQ"]}, 1000, prices),
+                         "holdings do not match the targets")                            # the BIL buy failed
+        small = {"QQQ": 0.98, "BIL": 0.02}                                               # 2%: under 3%, never bought
+        self.assertIsNone(orch.trade_due({"date": "2026-03-02", "targets": small}, small, "2026-03-03",
+                                         {"QQQ": held["QQQ"]}, 1000, prices))
 
     def test_fallback(self):
         self.assertEqual(orch.fallback({}, KEPT, "defensive")[0], {"defensive": 1.0})
@@ -169,7 +194,10 @@ class PureTest(unittest.TestCase):
                {"strategy": "nasdaq_trend", "weight": -0.2}, "junk"]
         self.assertEqual(orch.parse_mix(raw, set(KEPT)), {"defensive": 0.5})
         self.assertEqual(orch.parse_mix("junk", set(KEPT)), {})
+        with self.assertRaises(ValueError):                    # percent, not fractions: 50 would mean 100% after
+            orch.parse_mix([{"strategy": "defensive", "weight": 50}], set(KEPT))   # scaling, so the answer is unusable
         schema = orch.output_schema(KEPT)
+        self.assertIn("0.3 means 30%", schema["properties"]["mix"]["items"]["properties"]["weight"]["description"])
         self.assertEqual(schema["properties"]["mix"]["items"]["properties"]["strategy"]["enum"], sorted(KEPT))
         json.dumps(schema)
 
@@ -195,13 +223,51 @@ class PureTest(unittest.TestCase):
                 self.assertEqual(orch.targets_today(strategy, prefix, series[:k], DAYS[n]), series[k], (key, n))
 
 
+class DecideTest(unittest.TestCase):
+    """orchestrator.decide() on made-up API answers (no network)."""
+
+    def answer(self, text: str, stop: str = "end_turn") -> brain.Decision:
+        response = SimpleNamespace(stop_reason=stop, content=[SimpleNamespace(type="text", text=text)],
+                                   usage={"input_tokens": 1000, "output_tokens": 500})
+        client = mock.Mock()
+        client.messages.create.return_value = response
+        sdk = SimpleNamespace(Anthropic=lambda **kw: client, APITimeoutError=type("T", (Exception,), {}),
+                              APIError=type("E", (Exception,), {}))
+        with mock.patch.dict(sys.modules, {"anthropic": sdk}):
+            decision = orch.decide("system", "prompt", set(KEPT))
+        sent = client.messages.create.call_args.kwargs
+        self.assertEqual(sent["model"], config.ORCH_MODEL)
+        self.assertEqual(sent["output_config"]["format"]["schema"], orch.output_schema(sorted(KEPT)))
+        return decision
+
+    def test_answers(self):
+        good = self.answer('{"mix": [{"strategy": "defensive", "weight": 0.5}], "rationale": "why"}')
+        self.assertEqual((good.status, good.weights, good.rationale), ("ok", {"defensive": 0.5}, "why"))
+        self.assertGreater(good.cost_usd, 0)
+        cash = self.answer('{"mix": [], "rationale": "all cash"}')
+        self.assertEqual((cash.status, cash.weights), ("ok", {}))
+        percent = self.answer('{"mix": [{"strategy": "defensive", "weight": 50}], "rationale": "why"}')
+        self.assertEqual((percent.status, percent.weights), ("bad_output", None))
+        self.assertEqual(self.answer("not json").status, "bad_output")
+        self.assertEqual(self.answer("", stop="refusal").status, "refused")
+        self.assertEqual(self.answer("{", stop="max_tokens").status, "truncated")
+
+
 @mock.patch.object(regime, "label", return_value="bull_calm")
 class RunTest(unittest.TestCase):
-    def first_day(self, *answers):
+    """One broker through the days, as the real account."""
+
+    def first_day(self, *answers, saves=None):
         ai = FakeAI(*answers)
         broker = FakeBroker(MONDAY)
-        state, message = run(MONDAY, None, ai, broker=broker)
+        state, message = run(MONDAY, None, ai, broker=broker, saves=saves)
         return state, message, ai, broker
+
+    def next_day(self, broker, state, *answers, day=None, lab=None, saves=None):
+        broker.i = day if day is not None else broker.i + 1
+        ai = FakeAI(*answers)
+        state, message = run(broker.i, state, ai, lab=lab, broker=broker, saves=saves)
+        return state, message, ai
 
     def test_first_day_asks_claude_and_trades(self, _label):
         state, message, ai, broker = self.first_day(*[ok({"nasdaq_trend": 0.62, "defensive": 0.41})] * 3)
@@ -217,89 +283,139 @@ class RunTest(unittest.TestCase):
         self.assertNotIn("{", system)
         self.assertEqual(state["last_choice"]["mix"], {"defensive": 0.4, "nasdaq_trend": 0.6})  # 103%, then snapped
         self.assertEqual((day["asked"], day["decision_status"], day["mix_source"]), (True, "ok", "Claude"))
+        self.assertEqual(day["trade"], "first trade")
         self.assertAlmostEqual(sum(day["targets"].values()), 1.0)
         self.assertEqual({o["symbol"] for o in broker.placed}, set(day["targets"]))
         self.assertEqual(state["own_symbols"], sorted(day["targets"]))
+        self.assertEqual(state["traded"], {"date": DAYS[MONDAY], "targets": day["targets"]})
         self.assertGreaterEqual(broker.cash_, 0)
         self.assertAlmostEqual(state["api_cost_usd"], 0.30)
+        self.assertEqual(state["ask_dates"], [DAYS[MONDAY]])
         self.assertEqual(state["start_date"], DAYS[MONDAY])
         self.assertEqual(day["shadows"], {})                           # the first day is not completed yet
         self.assertIn("Claude", message)
 
-    def test_costs_are_saved_as_they_are_spent(self, _label):
-        saves = []
-        run(MONDAY, None, FakeAI(*[ok({"defensive": 1.0}, cost=0.2)] * 3), saves=saves)
-        self.assertEqual([round(s["api_cost_usd"], 2) for s in saves][:3], [0.2, 0.4, 0.6])
-        self.assertTrue(any(s["last_choice"] for s in saves))         # saved before any order is placed
+    def test_costs_and_choices_are_saved_before_they_can_be_lost(self, _label):
+        saves, at_first_order = [], []
+        ai = FakeAI(*[ok({"defensive": 1.0}, cost=0.2)] * 3)
+        broker = FakeBroker(MONDAY)
+        broker.on_order = lambda: at_first_order or at_first_order.append(copy.deepcopy(saves[-1]))
+        state, _ = run(MONDAY, None, ai, broker=broker, saves=saves)
+        self.assertEqual(saves[0]["ask_dates"], [DAYS[MONDAY]])        # the ask counts before it is paid
+        self.assertEqual(saves[0]["api_cost_usd"], 0.0)
+        self.assertEqual([round(s["api_cost_usd"], 2) for s in saves[1:4]], [0.2, 0.4, 0.6])
+        before = at_first_order[0]                                     # the state saved when the first order went out
+        self.assertEqual(before["last_choice"]["mix"], {"defensive": 1.0})
+        self.assertAlmostEqual(before["api_cost_usd"], 0.6)
+        self.assertTrue({o["symbol"] for o in broker.placed} <= set(before["own_symbols"]))
 
-    def test_same_week_keeps_the_split(self, _label):
-        state, *_ = self.first_day(*[ok({"defensive": 1.0})] * 3)
-        ai = FakeAI()
-        state, _ = run(MONDAY + 1, state, ai)
+    def test_same_week_keeps_the_split_and_trades_like_the_lab(self, _label):
+        state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
+        broker.i = MONDAY + 1
+        expected_value = (config.REAL_CAPITAL_USD * broker.equity() / state["start_equity"]
+                          - state["fees_real_usd"] - state["api_cost_usd"])
+        placed = len(broker.placed)
+        state, _, ai = self.next_day(broker, state, day=MONDAY + 1)
         day = state["days"][-1]
         self.assertEqual(ai.calls, [])
         self.assertEqual((day["asked"], day["mix"], day["mix_source"]), (False, {"defensive": 1.0}, "Claude's last split"))
+        self.assertTrue(day["trade"].startswith("targets unchanged"))   # defensive decides monthly: no order mid-month
+        self.assertEqual(len(broker.placed), placed)
+        self.assertAlmostEqual(day["account_value"], round(expected_value, 2))
         self.assertIn("defensive", day["shadows"])                     # day 1 is now a completed day
         self.assertEqual(set(day["shadows"]), set(KEPT) | {"spy_hold", "switcher"})
-        self.assertGreater(day["account_value"], 900)
+        # SPY held from day 1's open to its close, on prices without dividends (the paper account gets none)
+        nodiv = backtest.load_table({s: rows[:MONDAY + 1] for s, rows in NO_DIV.items()})
+        spy = backtest.current_targets(strategies.BENCHMARKS["spy_hold"],
+                                       backtest.load_table({s: rows[:MONDAY + 1] for s, rows in RAW.items()}))
+        expected = backtest.simulate(nodiv, spy, MONDAY, MONDAY, config.REAL_CAPITAL_USD).values[-1]
+        self.assertAlmostEqual(day["shadows"]["spy_hold"], round(expected, 2))
+        # a new month: back to the targets, as the lab does
+        state, _, _ = self.next_day(broker, state, *[ok({"defensive": 1.0})] * 3, day=DAYS.index("2026-04-01"))
+        self.assertIn(state["days"][-1]["trade"], ("new month", "targets changed"))
+
+    def test_a_failed_buy_is_retried_the_next_day(self, _label):
+        state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
+        symbol = max(state["days"][-1]["targets"], key=state["days"][-1]["targets"].get)
+        broker.cash_ += broker.pos.pop(symbol) * broker.price(symbol)   # as if that buy had never filled
+        state, _, _ = self.next_day(broker, state)
+        self.assertEqual(state["days"][-1]["trade"], "holdings do not match the targets")
+        self.assertIn(symbol, broker.pos)
 
     def test_a_new_week_or_condition_asks_again(self, label):
-        state, *_ = self.first_day(*[ok({"defensive": 1.0})] * 3)
+        state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
         label.return_value = "bear"
-        ai = FakeAI(*[ok({"defensive": 0.5})] * 3)
-        state, _ = run(MONDAY + 1, state, ai)
+        state, _, _ = self.next_day(broker, state, *[ok({"defensive": 0.5})] * 3)
         self.assertIn("market condition changed", state["days"][-1]["why"])
         self.assertEqual(state["last_choice"], {"date": DAYS[MONDAY + 1], "regime": "bear",
                                                 "mix": {"defensive": 0.5}, "rationale": "made-up reason"})
-        ai = FakeAI(*[ok({"nasdaq_trend": 1.0})] * 3)
-        state, _ = run(MONDAY + 5, state, ai)
+        state, _, ai = self.next_day(broker, state, *[ok({"nasdaq_trend": 1.0})] * 3, day=MONDAY + 5)
         self.assertEqual(state["days"][-1]["why"], "new week")
         self.assertEqual(len(ai.calls), 3)
 
     def test_at_most_three_asks_a_week(self, label):
-        state, *_ = self.first_day(*[ok({"defensive": 1.0})] * 3)
-        for i, lab_label in ((1, "bear"), (2, "bull_calm"), (3, "bear")):
+        state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
+        for lab_label in ("bear", "bull_calm", "bear"):
             label.return_value = lab_label
-            ai = FakeAI(*[ok({"defensive": 1.0})] * 3)
-            state, _ = run(MONDAY + i, state, ai)
+            state, _, ai = self.next_day(broker, state, *[ok({"defensive": 1.0})] * 3)
         day = state["days"][-1]
         self.assertEqual(ai.calls, [])                                  # Monday, Tuesday, Wednesday asked
         self.assertIn("3 asks already this week", day["why"])
         self.assertEqual(day["mix"], {"defensive": 1.0})
 
+    def test_an_ask_lost_in_a_crash_still_counts(self, label):
+        state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
+        saves = []
+        label.return_value = "bear"
+        ai = FakeAI(ok({"defensive": 1.0}))                              # the run dies after the first answer
+        broker.i = MONDAY + 1
+        with self.assertRaises(IndexError):
+            run(broker.i, state, ai, broker=broker, saves=saves)
+        self.assertEqual(orch.asks_this_week(saves[-1], DAYS[MONDAY + 1]), 2)
+        self.assertAlmostEqual(saves[-1]["api_cost_usd"], 0.4)
+
     def test_no_usable_answer_on_the_first_day_follows_the_switcher(self, _label):
-        state, message, ai, _ = self.first_day(bad(), bad())
+        state, message, ai, broker = self.first_day(bad(), bad())
         day = state["days"][-1]
         self.assertEqual(len(ai.calls), 2)                              # a third answer could not make a majority
         self.assertEqual(day["decision_status"], "no_consensus")
         self.assertEqual(day["mix"], {"nasdaq_trend": 1.0})            # calm uptrend -> the switcher's choice
         self.assertIsNone(state["last_choice"])
-        ai = FakeAI(*[ok({"defensive": 1.0})] * 3)
-        state, _ = run(MONDAY + 1, state, ai)
+        state, _, _ = self.next_day(broker, state, *[ok({"defensive": 1.0})] * 3)
         self.assertEqual(state["days"][-1]["why"], "first split")      # asked again the next day
 
     def test_budget_reached(self, _label):
-        state, *_ = self.first_day(*[ok({"defensive": 1.0})] * 3)
+        state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
         state["api_cost_usd"] = config.ORCH_API_BUDGET_USD - 0.01
-        ai = FakeAI()
-        state, _ = run(MONDAY + 5, state, ai)
+        state, _, ai = self.next_day(broker, state, day=MONDAY + 5)
         self.assertEqual(ai.calls, [])
         self.assertEqual(state["days"][-1]["decision_status"], "budget_reached")
         self.assertEqual(state["days"][-1]["mix"], {"defensive": 1.0})
 
+    def test_the_budget_is_checked_before_each_answer(self, _label):
+        state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
+        state["api_cost_usd"] = config.ORCH_API_BUDGET_USD - 3.0      # room for exactly one timed-out answer
+        with mock.patch.object(brain, "worst_case_cost", return_value=1.0):
+            state, _, ai = self.next_day(broker, state, *[ok({"defensive": 0.5})] * 3, day=MONDAY + 5)
+        day = state["days"][-1]
+        self.assertEqual(len(ai.calls), 1)
+        self.assertIn("budget", day["stopped"])
+        self.assertEqual(day["decision_status"], "no_consensus")
+        self.assertLessEqual(state["api_cost_usd"], config.ORCH_API_BUDGET_USD)
+
     def test_a_dropped_strategy_is_sold_and_claude_asked(self, _label):
-        state, *_ = self.first_day(*[ok({"defensive": 0.5, "nasdaq_trend": 0.5})] * 3)
-        ai = FakeAI(*[ok({"nasdaq_trend": 1.0})] * 3)
-        state, _ = run(MONDAY + 1, state, ai, lab=fake_lab(["nasdaq_trend"]))
-        self.assertIn("no longer kept", state["days"][-1]["why"])
+        state, _, _, broker = self.first_day(*[ok({"defensive": 0.5, "nasdaq_trend": 0.5})] * 3)
+        state, _, ai = self.next_day(broker, state, *[ok({"nasdaq_trend": 1.0})] * 3, lab=fake_lab(["nasdaq_trend"]))
+        day = state["days"][-1]
+        self.assertIn("no longer kept", day["why"])
         self.assertEqual(ai.calls[0][2], {"nasdaq_trend"})
+        self.assertEqual(day["mix"], {"nasdaq_trend": 1.0})
+        self.assertTrue(set(broker.pos) <= set(day["targets"]))       # nothing left of the dropped strategy
 
     def test_nothing_kept_goes_to_cash(self, _label):
         state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
         held = dict(broker.pos)
-        broker.i = MONDAY + 1
-        ai = FakeAI()
-        state, _ = run(MONDAY + 1, state, ai, lab=fake_lab([]), broker=broker)
+        state, _, ai = self.next_day(broker, state, lab=fake_lab([]))
         self.assertEqual(ai.calls, [])
         self.assertEqual(state["days"][-1]["mix"], {})
         self.assertEqual(broker.pos, {})
@@ -311,17 +427,27 @@ class RunTest(unittest.TestCase):
             run(MONDAY, None, FakeAI(), broker=broker)
         self.assertEqual(broker.placed, [])
         state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
-        broker.i = MONDAY + 1
         broker.pos["XLE"] = 1                                            # bought by hand on account 2
         with self.assertRaises(SystemExit):
-            run(MONDAY + 1, state, FakeAI(), broker=broker)
+            self.next_day(broker, state)
+
+    def test_no_prices_records_nothing(self, label):
+        label.return_value = None
+        state, message = run(MONDAY, None, FakeAI())
+        self.assertIsNone(state)
+        self.assertIn("unavailable", message)
+        label.return_value = "bull_calm"
+        state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
+        label.return_value = None
+        again, _, _ = self.next_day(broker, state)
+        self.assertEqual(again["days"], state["days"])                  # no entry: the second start may run
 
     def test_closed_market_and_second_run(self, _label):
         state, message = orch.run_once(FakeBroker(MONDAY, is_open=False), FakeAI(), None, fake_lab())
         self.assertIsNone(state)
         self.assertIn("closed", message)
-        state, *_ = self.first_day(*[ok({"defensive": 1.0})] * 3)
-        again, message = run(MONDAY, state, FakeAI())
+        state, _, _, broker = self.first_day(*[ok({"defensive": 1.0})] * 3)
+        again, message, _ = self.next_day(broker, state, day=MONDAY)
         self.assertEqual(len(again["days"]), 1)
         self.assertIn("Already ran", message)
 
@@ -329,7 +455,10 @@ class RunTest(unittest.TestCase):
 class ViewTest(unittest.TestCase):
     @mock.patch.object(regime, "label", return_value="bull_calm")
     def test_view(self, _label):
-        self.assertFalse(orch.view(None, fake_lab(), None, "now")["started"])
+        before = orch.view(None, fake_lab(), None, "now")
+        self.assertFalse(before["started"])
+        self.assertEqual(len(before["lab"]["rows"]), len(strategies.STRATEGIES))
+        self.assertEqual(before["regimes"], list(regime.REGIMES))
         state, _ = run(MONDAY, None, FakeAI(*[ok({"defensive": 1.0})] * 3))
         state, _ = run(MONDAY + 1, state, FakeAI())
         v = orch.view(state, fake_lab(), 100_500.0, "now")
@@ -358,6 +487,12 @@ class PromptOnRealLabTest(unittest.TestCase):
         for k in lab["kept"]:
             self.assertIn(f"- {k} (", prompt)
         self.assertIn(lab["periods"]["test"][0], system)
+        summary = json.loads(json.dumps(orch.lab_summary(lab)))
+        self.assertEqual([r["key"] for r in summary["rows"]], list(lab["portfolios"]))
+        switcher = next(r for r in summary["rows"] if r["key"] == "switcher")
+        self.assertEqual(switcher["why"], lab["switcher_verdict"]["why"])
+        self.assertEqual(switcher["kept"], bool(lab["switcher_verdict"]["passes"]))
+        self.assertEqual(set(switcher["by_regime"]), set(lab["portfolios"]["switcher"]["by_regime"]["test"]))
 
 
 class MainTest(unittest.TestCase):

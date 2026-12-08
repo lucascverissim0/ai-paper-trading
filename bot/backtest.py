@@ -429,16 +429,17 @@ def _count(labels: list) -> dict:
 
 
 # --- running it on GitHub --------------------------------------------------------------------------------
-def fetch_bars(broker, symbols: list[str], start: str, end: str) -> tuple[dict, str]:
+def fetch_bars(broker, symbols: list[str], start: str, end: str, adjustment: str = "all") -> tuple[dict, str]:
+    """Daily bars; adjustment "all" (splits and dividends, as an investor earns) or "split" (no dividends)."""
     from .alpaca import AlpacaError
 
     feed = config.BARS_FEED
     try:
-        return broker.bars(symbols, "1Day", start, end, feed, adjustment="all"), feed
+        return broker.bars(symbols, "1Day", start, end, feed, adjustment=adjustment), feed
     except AlpacaError as e:
         if feed == "iex" or not any(k in str(e) for k in ("403", "subscription", "permit")):
             raise
-        return broker.bars(symbols, "1Day", start, end, "iex", adjustment="all"), "iex"
+        return broker.bars(symbols, "1Day", start, end, "iex", adjustment=adjustment), "iex"
 
 
 def main() -> None:
