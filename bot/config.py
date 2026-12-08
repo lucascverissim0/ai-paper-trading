@@ -162,13 +162,28 @@ KEEPER_LINK_MIN = 330                     # one keeper run hands over to the nex
 KEEPER_MIN_LIFE_FOR_HANDOVER_MIN = 30     # a run that ends sooner (a crash) queues no next one: no tight loop
 KEEPER_CHECK_SECONDS = 60                 # how often it looks at the time
 KEEPER_DAILY_RUN_AFTER_OPEN_MIN = 30      # the stock-picking run starts 30 minutes after the open
-KEEPER_DAILY_RUN_RETRY_MIN = 45           # and once more 45 minutes later if that day's run is not saved
-KEEPER_DAILY_RUN_MAX_STARTS = 2           # starts a day, by anyone
+KEEPER_ORCH_RUN_AFTER_OPEN_MIN = 60       # the orchestrator an hour after the open (the stock run takes 4-12 min)
+KEEPER_DAILY_RUN_RETRY_MIN = 45           # each once more 45 minutes later if that day's run is not saved
+KEEPER_DAILY_RUN_MAX_STARTS = 2           # starts a day of each, by anyone
 KEEPER_DAILY_RUN_LAST_BEFORE_CLOSE_MIN = 45  # no start in the last 45 minutes of the session
 KEEPER_RECHECK_MIN = 5                    # GitHub asked again at most this often when a start is not due
 KEEPER_START_MATCH_MIN = 3                # a run GitHub lists this close to an own start is that start
 KEEPER_REFRESH_EVERY_MIN = 15             # live view refreshed this often while the market is open
 KEEPER_REFRESH_AFTER_CLOSE_MIN = 5        # and once this long after the close
+
+# --- Strategy orchestrator on paper account 2 (bot/orchestrator.py, since 2026-12-08) -----------------
+# Claude splits account 2 among the strategies the strategy lab kept (docs/data/strategy_backtest.json).
+ORCH_MODEL = os.environ.get("ORCH_MODEL") or CLAUDE_MODEL
+ORCH_EFFORT = os.environ.get("ORCH_EFFORT") or "high"
+ORCH_MAX_TOKENS = 16000
+ORCH_API_BUDGET_USD = _float("ORCH_API_BUDGET_USD", 20.0)  # what the orchestrator may spend on Claude in total
+ORCH_MAX_ASKS_PER_WEEK = 3          # Claude is asked each new week and on a change of market condition, at most this
+ORCH_RECENT_CHOICES = 8             # its past splits shown to it
+ORCH_HISTORY_CALENDAR_DAYS = 600    # prices fetched before the first day: every rule needs about 13 months
+ORCH_DAYS_SHOWN = 60                # latest days listed on the dashboard
+ORCH_STATE_PATH = os.environ.get("ORCH_STATE_PATH") or "state/orchestrator.json"
+ORCH_DATA_PATH = os.environ.get("ORCH_DATA_PATH") or "docs/data/orchestrator.json"
+ORCH_LAB_PATH = os.environ.get("STRATEGY_BACKTEST_PATH") or "docs/data/strategy_backtest.json"
 
 # --- Dashboard ------------------------------------------------------------------
 HEADLINES_LIMIT = 40          # free headlines shown between decisions
@@ -184,9 +199,13 @@ def check() -> None:
             raise SystemExit(f"No price known for model {model}; add it to MODEL_PRICES_PER_MTOK.")
     if not 0 < API_BUDGET_USD <= HARD_API_LIMIT_USD:
         raise SystemExit(f"API_BUDGET_USD must be above 0 and at most {HARD_API_LIMIT_USD}.")
-    if DT_AI_MODEL not in MODEL_PRICES_PER_MTOK:
-        raise SystemExit(f"No price known for model {DT_AI_MODEL}; add it to MODEL_PRICES_PER_MTOK.")
+    for model in (DT_AI_MODEL, ORCH_MODEL):
+        if model not in MODEL_PRICES_PER_MTOK:
+            raise SystemExit(f"No price known for model {model}; add it to MODEL_PRICES_PER_MTOK.")
     if not 0 <= DT_API_BUDGET_USD <= HARD_API_LIMIT_USD - API_BUDGET_USD:
         raise SystemExit("API_BUDGET_USD + DT_API_BUDGET_USD must stay within Lucas's total API credit.")
+    if not 0 <= ORCH_API_BUDGET_USD <= HARD_API_LIMIT_USD - API_BUDGET_USD - DT_API_BUDGET_USD:
+        raise SystemExit("API_BUDGET_USD + DT_API_BUDGET_USD + ORCH_API_BUDGET_USD must stay within Lucas's "
+                         "total API credit.")
     if REAL_CAPITAL_USD <= 0:
         raise SystemExit("REAL_CAPITAL_USD must be above 0.")

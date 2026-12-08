@@ -285,12 +285,13 @@ def evaluate(table: Table, series: list, bounds: tuple[int, int], capital: float
 
 
 def switcher_map(design: dict[str, dict]) -> dict[str, str]:
-    """Regime -> strategy with the best design-period return in that regime (seen at least MIN_REGIME_DAYS);
-    the best design-period strategy overall for a regime seen less."""
-    overall = max(sorted(STRATEGIES), key=lambda k: design[k]["metrics"]["total_return"])
+    """Regime -> the strategy of `design` (key -> design-period result) with the best return in that regime
+    (seen at least MIN_REGIME_DAYS); the best design-period strategy overall for a regime seen less."""
+    keys = sorted(design)
+    overall = max(keys, key=lambda k: design[k]["metrics"]["total_return"])
     mapping = {}
     for r in regime.REGIMES:
-        rows = [(design[k]["by_regime"][r]["return"], k) for k in sorted(STRATEGIES)
+        rows = [(design[k]["by_regime"][r]["return"], k) for k in keys
                 if design[k]["by_regime"].get(r, {}).get("days", 0) >= MIN_REGIME_DAYS]
         mapping[r] = max(rows)[1] if rows else overall
     return mapping
