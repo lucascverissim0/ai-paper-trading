@@ -1,15 +1,15 @@
 {
- "refreshed_at": "2026-12-10T15:00:18Z",
+ "refreshed_at": "2026-12-10T15:08:47Z",
  "market_open": true,
  "next_open": "2026-12-11T09:30:00-05:00",
  "next_close": "2026-12-10T16:00:00-05:00",
  "errors": [],
  "account": {
-  "value_real_usd": 981.19,
-  "today_real_usd": -0.64,
-  "today_pct": -0.0006496160943620932,
-  "cash_weight": 0.898488383084068,
-  "open_pl_real_usd": 0.49
+  "value_real_usd": 981.26,
+  "today_real_usd": -0.57,
+  "today_pct": -0.0005765342837462661,
+  "cash_weight": 0.8984226820473148,
+  "open_pl_real_usd": 0.56
  },
  "positions": [
   {
@@ -18,13 +18,13 @@
    "stop": 120.0,
    "qty": 79.0,
    "avg_entry_price": 124.32,
-   "price": 124.93,
-   "weight": 0.10151161691593204,
-   "value_real_usd": 99.6,
-   "pl_real_usd": 0.49,
-   "pl_pct": 0.00491,
-   "today_real_usd": -0.64,
-   "today_pct": -0.00636
+   "price": 125.02,
+   "weight": 0.1015773179526852,
+   "value_real_usd": 99.67,
+   "pl_real_usd": 0.56,
+   "pl_pct": 0.00563,
+   "today_real_usd": -0.57,
+   "today_pct": -0.00565
   }
  ],
  "trades": [
@@ -36,7 +36,7 @@
    "qty": 35.0,
    "price": 249.6,
    "amount_real_usd": 88.16,
-   "fee_real_usd": 1.0892,
+   "fee_real_usd": 1.0898,
    "realized_real_usd": -8.01,
    "realized_pct": -0.0832629375252506,
    "reason": "The market is still in a correction, with a Fed hike today and CPI tomorrow, so I stay about 80% in cash and add nothing new. I keep the two healthcare leaders, HAE and GKOS, which are acting well in tight ranges near their highs. I raise both stops slightly to sit just under their recent base lows."
@@ -192,8 +192,8 @@
   "realized_real_usd": -18.99,
   "winning_sells": 0,
   "closed_sells": 4,
-  "fees_real_usd": 13.9238,
-  "turnover": 1.9385666235349206
+  "fees_real_usd": 13.9244,
+  "turnover": 1.9406988481042664
  },
  "intraday": [
   {
@@ -351,54 +351,54 @@
    "ai_before_costs": 981.83,
    "ai_after_costs": 963.07,
    "spy_after_costs": 964.78,
-   "fees_cum": 13.9238,
+   "fees_cum": 13.9244,
    "api_cum": 4.8353
   },
   {
    "date": "2026-12-10",
-   "ai_before_costs": 981.19,
-   "ai_after_costs": 962.43,
-   "spy_after_costs": 960.07,
-   "fees_cum": 13.9238,
-   "api_cum": 4.8353
+   "ai_before_costs": 981.26,
+   "ai_after_costs": 961.88,
+   "spy_after_costs": 954.63,
+   "fees_cum": 13.9244,
+   "api_cum": 5.4628
   }
  ],
  "daily_metrics": {
   "ai_after_costs": {
    "days": 19,
-   "total_return": -0.0375700000000001,
+   "total_return": -0.03812000000000004,
    "annual_return": null,
-   "volatility": 0.09092729383653637,
-   "sharpe": -6.005351605564686,
-   "sortino": -6.106603042720282,
-   "max_drawdown": 0.0375700000000001,
+   "volatility": 0.09083379686961185,
+   "sharpe": -6.094921172774199,
+   "sortino": -6.184756629473013,
+   "max_drawdown": 0.03812000000000004,
    "best_day": 0.007229794042001636,
    "worst_day": -0.013736430962767665,
    "up_days": 0.42105263157894735,
-   "beta": 0.01670100242486953,
-   "correlation": 0.04923714765071247
+   "beta": 0.015956061991341343,
+   "correlation": 0.04737531607398296
   },
   "ai_before_costs": {
    "days": 19,
-   "total_return": -0.018809999999999993,
+   "total_return": -0.01873999999999998,
    "annual_return": null,
-   "volatility": 0.07352432292655037,
-   "sharpe": -3.968211540785785,
-   "sortino": -4.404900252604995,
-   "max_drawdown": 0.023944054274515958,
+   "volatility": 0.07352935465497212,
+   "sharpe": -3.9550797838139444,
+   "sortino": -4.391367156350404,
+   "max_drawdown": 0.023874420547917996,
    "best_day": 0.007153448483148361,
    "worst_day": -0.011827785846447725,
    "up_days": 0.47368421052631576,
-   "beta": 0.02048182420045265,
-   "correlation": 0.07467620049825412
+   "beta": 0.019756957977742406,
+   "correlation": 0.07246581742963924
   },
   "spy_after_costs": {
    "days": 19,
-   "total_return": -0.03992999999999991,
+   "total_return": -0.04537000000000002,
    "annual_return": null,
-   "volatility": 0.26806777690436956,
-   "sharpe": -2.046775580652562,
-   "sortino": -2.9471109821830175,
+   "volatility": 0.2696956078030423,
+   "sharpe": -2.3117176803483397,
+   "sortino": -3.293350078676459,
    "max_drawdown": 0.08575126954097378,
    "best_day": 0.04718029144612168,
    "worst_day": -0.03647658824270161,
@@ -410,36 +410,6 @@
  "daily_version": 2,
  "headlines": [
   {
-   "time": "2026-12-09T12:32:44Z",
-   "headline": "Needham Raises Price Target on Glaukos to $300 From $251",
-   "summary": "Needham & Co. has increased its price target for Glaukos Corporation from $251 to $300 while maintaining a \"Buy\" rating on the stock.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/needham-raises-price-target-on-glaukos-to-300-from-251-keeps-buy-rating-ce7850dbd989f324",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
-   "time": "2026-11-24T23:02:02Z",
-   "headline": "Stifel Maintains Buy Rating and Raises Price Target for Glaukos Corporation",
-   "summary": "Stifel analyst Tom Stephan has maintained a 'Buy' rating on Glaukos Corporation (NYSE:GKOS) while increasing the price target from $225 to $280.",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/index/.RUT-US/news?chain_id=Name1K9-3FXPhg.1lg70g0&global_content=%7B%22promote_id%22%3A13764,%22sub_promote_id%22%3A57,%22f%22%3A%22www.moomoo.com%2Fstock%2FDIV-CA%22%7D",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
-   "time": "2026-11-18T23:01:45Z",
-   "headline": "Glaukos Corporation Executive Files Form 144 for Stock Sale",
-   "summary": "An executive at Glaukos Corporation filed a Form 144 with the SEC on November 18, 2026, regarding the sale of 180,000 shares of common stock.",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/ja/news/flash/1005056808/form-144-glaukos-gkosus-officer-proposes-to-sell-44-22",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
    "time": "2026-11-18T12:32:28Z",
    "headline": "Haemonetics Announces CE Mark Certification for the VASCADE MVP XL Venous Vascular Closure System",
    "summary": "Haemonetics Corporation has received CE Mark certification for its VASCADE MVP XL venous vascular closure system, marking a regulatory milestone for the medical technology company.",
@@ -447,26 +417,6 @@
    "url": "https://www.prnewswire.com/news-releases/general-business-latest-news/licensing-list/",
    "symbols": [
     "HAE"
-   ]
-  },
-  {
-   "time": "2026-11-17T19:01:48Z",
-   "headline": "Glaukos President and COO Joseph E. Gilliam Sells Shares",
-   "summary": "Glaukos Corporation President and COO Joseph E. Gilliam sold 44,917 shares of company stock on November 12, 2026, according to a recent SEC filing.",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/ja/news/post/1004861878/glaukos-insider-sold-shares-worth-11063782-according-to-a-recent",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
-   "time": "2026-11-16T19:01:49Z",
-   "headline": "BTIG Analyst Raises Glaukos Price Target to $252",
-   "summary": "BTIG analyst Ryan Zimmerman maintained a bullish rating on Glaukos Corporation and increased the price target from $234 to $252.",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/ja/news/post/1004752967/btig-maintains-glaukos-gkosus-with-buy-rating-raises-target-price",
-   "symbols": [
-    "GKOS"
    ]
   },
   {
@@ -510,76 +460,6 @@
    ]
   },
   {
-   "time": "2026-11-04T12:33:25Z",
-   "headline": "Glaukos Insider Executes Significant Share Sale",
-   "summary": "A Glaukos Corporation insider has sold shares valued at approximately $10.6 million, as disclosed in a recent SEC filing.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/glaukos-insider-sold-shares-worth-10-618-980-according-to-a-recent-sec-filing-ce785fded08ff324",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
-   "time": "2026-11-03T19:02:23Z",
-   "headline": "Glaukos Announces Participation in Upcoming Investor Conferences",
-   "summary": "Glaukos Corporation management is scheduled to participate in the Stifel Healthcare Conference and the Jefferies Global Healthcare Conference in November 2026.",
-   "source": "fiscal.ai",
-   "url": "https://natlawreview.com/press-releases/glaukos-announces-participation-upcoming-investor-conferences",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
-   "time": "2026-10-29T22:02:04Z",
-   "headline": "Wall Street Analysts Adjust Price Targets for Glaukos Following Q3 Earnings",
-   "summary": "Multiple financial institutions, including Citigroup, Truist, and Needham, raised their price targets for Glaukos Corporation following the company's strong third-quarter earnings report.",
-   "source": "fiscal.ai",
-   "url": "https://www.tradingview.com/news/tradingview:b1c2a4ea1ec55:0-citigroup-maintains-glaukos-at-buy-raises-price-target-to-247-from-225/",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
-   "time": "2026-10-29T13:32:21Z",
-   "headline": "Analysts Adjust Price Targets for Glaukos Corporation Following Q3 Earnings",
-   "summary": "Following the company's third-quarter 2026 earnings report, analysts from Truist and Needham have updated their price targets for Glaukos Corporation while maintaining Buy ratings.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/truist-adjusts-price-target-on-glaukos-to-255-from-215-maintains-buy-rating-ce785cd3de8af525",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
-   "time": "2026-10-29T11:32:27Z",
-   "headline": "Truist Adjusts Price Target on Glaukos to $255 From $215, Maintains Buy Rating",
-   "summary": "Truist has raised its price target for Glaukos Corporation to $255 from $215 while maintaining a Buy rating following the company's third-quarter 2026 earnings report.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/truist-adjusts-price-target-on-glaukos-to-255-from-215-maintains-buy-rating-ce785cd3de8af525",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
-   "time": "2026-10-28T22:02:17Z",
-   "headline": "Glaukos Updates Full-Year 2026 Net Sales Guidance",
-   "summary": "Glaukos Corporation issued updated full-year 2026 net sales guidance, projecting a range of $775 million to $785 million, surpassing analyst expectations.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/gkos-glaukos-expects-2026-net-sales-range-775m-785m-vs-factset-est-of-691-7m-ce785cd3d881f323",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
-   "time": "2026-10-28T22:02:17Z",
-   "headline": "Glaukos Corporation Reports Q3 2026 Financial Results",
-   "summary": "Glaukos Corporation announced its third-quarter 2026 financial results, reporting revenue of $211.0 million, which exceeded the FactSet consensus estimate of $168.0 million.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/earnings-flash-gkos-glaukos-corporation-reports-q3-revenue-211-0m-vs-factset-est-of-168-0m-ce785cd3d88bf621",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
    "time": "2026-10-19T22:02:01Z",
    "headline": "Haemonetics Announces FDA Approval of PerQseal\u00ae Elite Vascular Closure System",
    "summary": "Haemonetics Corporation has received FDA approval for its PerQseal\u00ae Elite vascular closure system, designed for large-bore arterial procedures.",
@@ -610,16 +490,6 @@
    ]
   },
   {
-   "time": "2026-10-09T11:32:18Z",
-   "headline": "Glaukos Announces Positive Topline Results from Phase 4 Clinical Trial of iDose\u00ae TR",
-   "summary": "Glaukos Corporation reported positive topline results from its Phase 4 clinical trial (GLK-101-04) evaluating the use of iDose\u00ae TR in combination with cataract surgery for patients with open-angle glaucoma.",
-   "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
    "time": "2026-10-08T13:32:52Z",
    "headline": "Haemonetics Announces CSL Plasma Rollout Timeline for NexSys PCS Devices",
    "summary": "Haemonetics Corporation disclosed that CSL Plasma expects to complete the transition to its NexSys PCS devices and disposables across all current U.S. locations by the end of 2027.",
@@ -627,46 +497,6 @@
    "url": "https://www.morningstar.com/news/dow-jones/202610085085/haemonetics-shares-gain-as-csl-targets-rollout-of-companys-devices-by-end-of-2027",
    "symbols": [
     "HAE"
-   ]
-  },
-  {
-   "time": "2026-10-08T13:32:32Z",
-   "headline": "Glaukos Announces Exclusive License Agreement with RevOpsis Therapeutics for RO-104",
-   "summary": "Glaukos Corporation has entered into an exclusive license agreement with RevOpsis Therapeutics to develop and commercialize RO-104, a tri-specific biologic for the treatment of retinal diseases.",
-   "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/newsroom/industry/health/health-technology",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
-   "time": "2026-10-07T22:01:54Z",
-   "headline": "Glaukos Announces Positive Three-Year Results for Epioxa\u00ae Phase 3 Extension Study",
-   "summary": "Glaukos Corporation reported positive topline results from its long-term Phase 3 extension study (GLK-202-03) for Epioxa, an epi-on corneal cross-linking therapy for keratoconus.",
-   "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
-   "time": "2026-10-07T11:32:23Z",
-   "headline": "Glaukos Corporation Announces Third Quarter 2026 Earnings Release Date",
-   "summary": "Glaukos Corporation has scheduled the release of its third quarter 2026 financial results for after the market close on October 28, 2026.",
-   "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
-   "time": "2026-10-02T18:03:24Z",
-   "headline": "Glaukos Corporation Recognized in 2026 PM360 Trailblazer Awards",
-   "summary": "Glaukos Corporation's 'The Flood - iDose TR' marketing program was named a Silver Winner in the Interactive/Immersive Marketing Program category at the 2026 PM360 Trailblazer Awards.",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1000556060/pm360-2026-trailblazer-awards-winners-announced-top-companies-marketers-ceos",
-   "symbols": [
-    "GKOS"
    ]
   },
   {
@@ -680,16 +510,6 @@
    ]
   },
   {
-   "time": "2026-09-23T11:32:26Z",
-   "headline": "Glaukos Launches \"Could it be KC?\" Awareness Campaign with Stephen Curry",
-   "summary": "Glaukos Corporation has partnered with NBA champion Stephen Curry to launch a new disease awareness campaign aimed at improving the recognition and early detection of keratoconus.",
-   "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
    "time": "2026-09-17T11:33:08Z",
    "headline": "Citigroup Upgrades Haemonetics to Buy From Neutral, Adjusts Price Target to $123 From $92",
    "summary": "Citigroup has upgraded Haemonetics Corporation's stock rating to Buy from Neutral and increased its price target to $123 from $92.",
@@ -697,16 +517,6 @@
    "url": "https://www.marketscreener.com/news/citigroup-upgrades-haemonetics-to-buy-from-neutral-adjusts-price-target-to-123-from-92-ce785bd3da8bf42c",
    "symbols": [
     "HAE"
-   ]
-  },
-  {
-   "time": "2026-09-02T11:32:06Z",
-   "headline": "Glaukos Insider Sold Shares Worth $2,483,104",
-   "summary": "A Glaukos Corporation insider has sold company shares valued at approximately $2.48 million, according to a recent SEC filing.",
-   "source": "fiscal.ai",
-   "url": "https://www.fidelity.com/news/article/default/202609020410PR_NEWS_USPR_____HS39072",
-   "symbols": [
-    "GKOS"
    ]
   },
   {
@@ -720,16 +530,6 @@
    ]
   },
   {
-   "time": "2026-08-19T18:02:29Z",
-   "headline": "Glaukos Announces Participation in Wells Fargo Healthcare Conference",
-   "summary": "Glaukos Corporation announced that its management team is scheduled to participate in the upcoming Wells Fargo Healthcare Conference in September 2026.",
-   "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/news/home/20260819707547/en/Glaukos-Announces-Participation-in-Wells-Fargo-Healthcare-Conference",
-   "symbols": [
-    "GKOS"
-   ]
-  },
-  {
    "time": "2026-08-18T11:32:44Z",
    "headline": "Haemonetics Enters Into New Supply Agreement with CSL Plasma",
    "summary": "Haemonetics Corporation has signed a non-exclusive supply agreement with CSL Plasma to provide NexSys PCS devices with Persona PLUS technology and related disposables in the United States.",
@@ -737,16 +537,6 @@
    "url": "https://www.streetinsider.com/Corporate+News/Haemonetics+signs+non-exclusive+supply+deal+with+CSL+Plasma/26940151.html",
    "symbols": [
     "HAE"
-   ]
-  },
-  {
-   "time": "2026-08-14T11:32:13Z",
-   "headline": "Glaukos President and COO Joseph E. Gilliam Sells 60,000 Shares",
-   "summary": "Glaukos Corporation President and Chief Operating Officer Joseph E. Gilliam sold 60,000 shares of company stock in a transaction valued at approximately $10.78 million.",
-   "source": "fiscal.ai",
-   "url": "https://www.fidelity.com/news/article/company-news/202608140356MIDNIGHTUSEQUITY_A3692991",
-   "symbols": [
-    "GKOS"
    ]
   },
   {
@@ -800,13 +590,143 @@
    ]
   },
   {
-   "time": "2026-07-30T18:02:33Z",
-   "headline": "UBS Adjusts Price Target on Glaukos Corp to $172 From $150, Maintains Neutral Rating",
-   "summary": "UBS has revised its price target for Glaukos Corporation to $172 from $150, while keeping a Neutral rating on the stock.",
+   "time": "2026-07-28T22:02:44Z",
+   "headline": "Martin Madaus Elected to Haemonetics Board of Directors",
+   "summary": "Haemonetics Corporation has announced the election of Martin Madaus to its Board of Directors, effective July 24, 2026.",
    "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/ubs-adjusts-price-target-on-glaukos-corp-to-172-from-150-maintains-neutral-rating-ce7f50dadf8bf420",
+   "url": "https://www.prnewswire.com/news-releases/martin-madaus-elected-to-haemonetics-board-of-directors-302836656.html",
    "symbols": [
-    "GKOS"
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-07-15T22:02:31Z",
+   "headline": "Mizuho Maintains Outperform Rating and Raises Price Target for Haemonetics",
+   "summary": "Mizuho has maintained its 'Outperform' rating on Haemonetics Corporation while increasing its price target for the company's shares from $85.00 to $90.00.",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/73018843/erste-group-downgrades-marvell-technology-mrvlus-to-hold-rating",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-07-08T22:02:18Z",
+   "headline": "Haemonetics Sets Date for Publishing First Quarter Fiscal Year 2027 Results",
+   "summary": "Haemonetics Corporation announced it will release its financial results for the first quarter of fiscal year 2027 on August 6, 2026.",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/pr-newswire/20260708ne00572/haemonetics-sets-date-for-publishing-first-quarter-fiscal-year-2027-results-august-6-2026",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-06-05T11:32:38Z",
+   "headline": "Haemonetics Updates Financial Reporting Segments",
+   "summary": "Haemonetics Corporation has announced a restructuring of its reportable segments, transitioning from three segments to two to better align with its business operations.",
+   "source": "fiscal.ai",
+   "url": "https://www.barchart.com/story/news/2321296/haemonetics-updates-financial-reporting-segments",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-06-02T22:02:21Z",
+   "headline": "Haemonetics to Present at Goldman Sachs 47th Annual Global Healthcare Conference",
+   "summary": "Haemonetics Corporation announced that President and CEO Chris Simon will participate in a fireside chat at the Goldman Sachs 47th Annual Global Healthcare Conference on June 8, 2026.",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/haemonetics-to-present-at-goldman-sachs-47th-annual-global-healthcare-conference-302788972.html",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-05-23T13:02:07Z",
+   "headline": "BofA Securities Upgrades Haemonetics to Buy from Neutral",
+   "summary": "BofA Securities upgraded Haemonetics Corporation to Buy from Neutral and raised its price target to $80 from $72, citing conservative fiscal 2027 guidance.",
+   "source": "fiscal.ai",
+   "url": "https://www.tradingview.com/news/stockstory:3174bdcd0094b:0-haemonetics-hae-stock-is-up-what-you-need-to-know/",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-05-19T21:31:48Z",
+   "headline": "GVS S.p.A. Announces Acquisition of Haemonetics Corporation's Transfusion Medicine Business",
+   "summary": "GVS S.p.A. has announced the acquisition of Haemonetics Corporation's Transfusion Medicine business to enhance its healthcare filtration portfolio.",
+   "source": "fiscal.ai",
+   "url": "https://www.prtimes.org/news/51779",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-05-12T13:01:42Z",
+   "headline": "Barrington Lowers Haemonetics Price Target to $89",
+   "summary": "Barrington has adjusted its price target for Haemonetics Corporation to $89 while maintaining an outperform rating on the stock.",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hans/news/post/69835403/ema-research-identifies-key-network-operations-challenges-in-the-era",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-05-08T21:32:08Z",
+   "headline": "JPMorgan Downgrades Haemonetics Price Target to $62",
+   "summary": "JPMorgan maintained its neutral rating on Haemonetics Corporation while lowering its price target for the company's stock to $62.",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hans/news/post/69670907/humacyte-to-announce-2026-first-quarter-financial-results-and-provide",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-05-07T13:01:42Z",
+   "headline": "Haemonetics Reports Fiscal Fourth Quarter 2026 Financial Results",
+   "summary": "Haemonetics Corporation announced its financial results for the fourth quarter of fiscal year 2026, which ended on March 28, 2026.",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/haemonetics-fiscal-q4-adjusted-earnings-revenue-rise-fiscal-2027-outlook-set-ce7f58d3dc8df12d",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-05-07T13:01:42Z",
+   "headline": "Haemonetics Provides Fiscal Year 2027 Financial Outlook",
+   "summary": "Haemonetics Corporation issued its financial guidance for fiscal year 2027, projecting growth in revenue and adjusted earnings per share.",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/69525396/henkel-1q-consumer-brands-rose-1-8-organically-on-year?futusource=news_newspage_recommend",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-05-05T21:31:50Z",
+   "headline": "Haemonetics Sets Date for Fourth Quarter and Fiscal Year 2026 Financial Results",
+   "summary": "Haemonetics Corporation announced it will release its financial results for the fourth quarter and fiscal year 2026 on May 7, 2026.",
+   "source": "fiscal.ai",
+   "url": "https://6ix.com/news/stellus-capital-management-llc-provides-unitranche-financing-in-support-of-catchment-capitals-investment-in-vertech-industrial-systems",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-05-05T13:01:42Z",
+   "headline": "Haemonetics CEO Chris Simon to Present at Bank of America 2026 Healthcare Conference",
+   "summary": "Haemonetics Corporation announced that President and CEO Chris Simon will participate in a fireside chat at the Bank of America 2026 Healthcare Conference on May 12, 2026.",
+   "source": "fiscal.ai",
+   "url": "https://www.stocktitan.net/news/HAE/haemonetics-to-present-at-bank-of-america-2026-healthcare-i2w60z6pfvvn.html",
+   "symbols": [
+    "HAE"
+   ]
+  },
+  {
+   "time": "2026-05-01T21:31:45Z",
+   "headline": "Haemonetics Director Charles J. Dockendorff to Retire from Board",
+   "summary": "Haemonetics Corporation announced that director Charles J. Dockendorff will not stand for re-election at the company's 2026 Annual Meeting of Shareholders.",
+   "source": "fiscal.ai",
+   "url": "https://www.stocktitan.net/sec-filings/HAE/8-k-haemonetics-corp-reports-material-event-eec4bfb3a661.html",
+   "symbols": [
+    "HAE"
    ]
   }
  ]

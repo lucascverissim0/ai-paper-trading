@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10 08:33 UTC",
+ "updated_at": "2026-12-10 15:08 UTC",
  "status": "running",
  "halt_reason": null,
  "start_date": "2026-11-13",
@@ -14,27 +14,27 @@
   "universe": "Every tradable US-listed stock, ETF and ADR on NYSE, Nasdaq, NYSE Arca, NYSE American and Cboe"
  },
  "summary": {
-  "today": "2026-12-09",
-  "days_elapsed": 26,
-  "decisions": 7,
-  "gross_return": -0.01817147484448811,
-  "bench_return": -0.031041152537851002,
-  "fees_real": 12.834577591800741,
+  "today": "2026-12-10",
+  "days_elapsed": 27,
+  "decisions": 8,
+  "gross_return": -0.018737532650000333,
+  "bench_return": -0.04336690455545922,
+  "fees_real": 13.924424426396792,
   "bench_fees": 2.0,
-  "api_cost": 4.835268999999998,
+  "api_cost": 5.462811299999997,
   "other_costs": 0.0,
-  "strat_net_usd": -35.84132143628885,
-  "bench_net_usd": -33.041152537851005,
-  "edge_usd": -2.800168898437846,
-  "strat_drawdown": 0.01817147484448811,
-  "bench_drawdown": 0.03873807776962579,
+  "strat_net_usd": -38.12476837639712,
+  "bench_net_usd": -45.366904555459215,
+  "edge_usd": 7.2421361790620935,
+  "strat_drawdown": 0.018737532650000333,
+  "bench_drawdown": 0.04336690455545922,
   "shadows": {
-   "s_qqq": -30.28,
-   "s_6040": -16.99,
-   "s_equal": -22.47,
-   "s_trend": -51.68
+   "s_qqq": -36.31,
+   "s_6040": -23.67,
+   "s_equal": -30.83,
+   "s_trend": -51.59
   },
-  "stop_fills": 3
+  "stop_fills": 4
  },
  "shadow_labels": {
   "s_qqq": "Buy and hold QQQ (Nasdaq-100)",
@@ -45,102 +45,102 @@
  "risk_free_rate": 0.0426,
  "metrics": {
   "ai_after_costs": {
-   "days": 7,
-   "total_return": -0.03583999999999998,
+   "days": 8,
+   "total_return": -0.03812000000000004,
    "annual_return": null,
-   "volatility": 0.08576962633603592,
-   "sharpe": -15.739178692522119,
-   "sortino": -11.690936610370416,
-   "max_drawdown": 0.03583999999999998,
+   "volatility": 0.0833134507439132,
+   "sharpe": -15.133763834221957,
+   "sortino": -11.413509574439242,
+   "max_drawdown": 0.03812000000000004,
    "best_day": 0.002289580346737319,
    "worst_day": -0.011957052220595399,
-   "up_days": 0.2857142857142857,
-   "beta": -0.3361621404126529,
-   "correlation": -0.5628449520633751
+   "up_days": 0.25,
+   "beta": -0.08125704925238868,
+   "correlation": -0.14087486713782754
   },
   "ai_before_costs": {
-   "days": 7,
-   "total_return": -0.01816999999999991,
+   "days": 8,
+   "total_return": -0.01873999999999998,
    "annual_return": null,
-   "volatility": 0.0708505651993272,
-   "sharpe": -9.875911653204811,
-   "sortino": -9.129011780289314,
-   "max_drawdown": 0.01816999999999991,
+   "volatility": 0.0657307231464576,
+   "sharpe": -9.674487264644842,
+   "sortino": -8.938990726868125,
+   "max_drawdown": 0.01873999999999998,
    "best_day": 0.0028904958468138897,
    "worst_day": -0.00891736375412977,
-   "up_days": 0.2857142857142857,
-   "beta": -0.2985037662583674,
-   "correlation": -0.6050342904440397
+   "up_days": 0.25,
+   "beta": -0.04516462249725146,
+   "correlation": -0.0992470414141415
   },
   "spy_after_costs": {
-   "days": 7,
-   "total_return": -0.03303999999999996,
+   "days": 8,
+   "total_return": -0.04537000000000002,
    "annual_return": null,
-   "volatility": 0.14360630011559355,
-   "sharpe": -8.63719061358541,
-   "sortino": -8.5483849318924,
-   "max_drawdown": 0.04074,
-   "best_day": 0.008027020828555331,
+   "volatility": 0.14444003827763524,
+   "sharpe": -10.328090768648927,
+   "sortino": -9.569058674850137,
+   "max_drawdown": 0.04537000000000002,
+   "best_day": 0.00878802410191204,
    "worst_day": -0.01736472945891787,
-   "up_days": 0.2857142857142857,
+   "up_days": 0.25,
    "beta": null,
    "correlation": null
   },
   "s_qqq": {
-   "days": 7,
-   "total_return": -0.030279999999999974,
+   "days": 8,
+   "total_return": -0.03630999999999995,
    "annual_return": null,
-   "volatility": 0.18309608085386989,
-   "sharpe": -6.186130988251169,
-   "sortino": -6.807111239933442,
+   "volatility": 0.1698465372457994,
+   "sharpe": -7.019721718637522,
+   "sortino": -7.464712835391653,
    "max_drawdown": 0.04198999999999997,
    "best_day": 0.012223254454546417,
    "worst_day": -0.021678061157707096,
-   "up_days": 0.2857142857142857,
-   "beta": 0.558869090513021,
-   "correlation": 0.4383333709998709
+   "up_days": 0.25,
+   "beta": 0.5205429513929078,
+   "correlation": 0.4426775196219335
   },
   "s_6040": {
-   "days": 7,
-   "total_return": -0.01699000000000006,
+   "days": 8,
+   "total_return": -0.02366999999999997,
    "annual_return": null,
-   "volatility": 0.07930881415226172,
-   "sharpe": -8.271974278850381,
-   "sortino": -8.462040230183355,
-   "max_drawdown": 0.022150000000000003,
+   "volatility": 0.07739803370364691,
+   "sharpe": -10.251129123150939,
+   "sortino": -9.630751775017542,
+   "max_drawdown": 0.02366999999999997,
    "best_day": 0.005276882957508722,
    "worst_day": -0.009147442326980948,
-   "up_days": 0.2857142857142857,
-   "beta": 0.5375133918250913,
-   "correlation": 0.9732879035915251
+   "up_days": 0.25,
+   "beta": 0.5238347905365731,
+   "correlation": 0.9775793205027447
   },
   "s_equal": {
-   "days": 7,
-   "total_return": -0.02246999999999999,
+   "days": 8,
+   "total_return": -0.030830000000000024,
    "annual_return": null,
-   "volatility": 0.14553507709694885,
-   "sharpe": -5.842585269806517,
-   "sortino": -6.427814688923342,
-   "max_drawdown": 0.029590000000000005,
+   "volatility": 0.13804085672194621,
+   "sharpe": -7.379929039637658,
+   "sortino": -7.655592022812767,
+   "max_drawdown": 0.030830000000000024,
    "best_day": 0.007337104935027483,
    "worst_day": -0.01762848003551931,
-   "up_days": 0.42857142857142855,
-   "beta": 0.8726753185612268,
-   "correlation": 0.8611097489390214
+   "up_days": 0.375,
+   "beta": 0.8247027797779996,
+   "correlation": 0.862933655350665
   },
   "s_trend": {
-   "days": 7,
-   "total_return": -0.05167999999999995,
+   "days": 8,
+   "total_return": -0.051590000000000025,
    "annual_return": null,
-   "volatility": 0.14881955111828715,
-   "sharpe": -13.009432576949362,
-   "sortino": -10.601038953279428,
-   "max_drawdown": 0.05167999999999995,
-   "best_day": 0.003911718685662535,
-   "worst_day": -0.023678391959798928,
-   "up_days": 0.14285714285714285,
-   "beta": 0.971859851340062,
-   "correlation": 0.9378149338113891
+   "volatility": 0.14367708279037802,
+   "sharpe": -11.807443400213028,
+   "sortino": -9.954313460256994,
+   "max_drawdown": 0.051590000000000025,
+   "best_day": 0.0039010632713349924,
+   "worst_day": -0.02358793969849249,
+   "up_days": 0.125,
+   "beta": 0.7308896580019743,
+   "correlation": 0.7347708356005321
   }
  },
  "scorecard": [
@@ -209,136 +209,115 @@
    "held": "GKOS 10%, HAE 10%",
    "rationale": "The indexes sit below both key averages, with a Fed hike and CPI in the next two days, so I stay about 80% in cash and add nothing new. I keep HAE and GKOS, the two healthcare leaders acting well near their highs and outperforming the market. HAE's stop rises to 119, just under its base.",
    "added": -0.0003644816754982298
+  },
+  {
+   "from": "2026-12-09",
+   "to": "2026-12-10",
+   "ai": -0.0068408294959023674,
+   "keep": -0.002016011102737071,
+   "spy": -0.012573425226638069,
+   "cost_usd": 0.6604,
+   "held": "GKOS 10%, HAE 10%",
+   "rationale": "The market is still in a correction, with a Fed hike today and CPI tomorrow, so I stay about 80% in cash and add nothing new. I keep the two healthcare leaders, HAE and GKOS, which are acting well in tight ranges near their highs. I raise both stops slightly to sit just under their recent base lows.",
+   "added": -0.004824818393165297
   }
  ],
  "api_cost_split": {
-  "analyst": 0.099,
-  "research": 2.1314,
-  "searches": 0.23,
-  "decisions": 2.3749
+  "analyst": 0.1018,
+  "research": 2.4014,
+  "searches": 0.26,
+  "decisions": 2.6996
  },
  "holdings": {
-  "GKOS": 0.1,
   "HAE": 0.1
  },
  "names": {
-  "ABCL": "AbCellera Biologics Inc. Common Shares",
-  "ABSI": "Absci Corporation Common Stock",
-  "ACHC": "Acadia Healthcare Company, Inc. Common Stock",
-  "AMD": "Advanced Micro Devices, Inc. Common Stock",
-  "AMLX": "Amylyx Pharmaceuticals, Inc. Common Stock",
-  "AMPL": "Amplitude, Inc. Class A Common Stock",
-  "ANDG": "Andersen Group Inc.",
-  "ANF": "Abercrombie & Fitch Co.",
-  "APPN": "Appian Corporation Class A Common Stock",
-  "ARHS": "Arhaus, Inc. Class A Common Stock",
-  "ATEX": "Anterix Inc. Common Stock",
-  "AZTA": "Azenta, Inc.",
-  "BB": "BlackBerry Limited",
-  "BMBL": "Bumble Inc. Class A Common Stock",
-  "BRZE": "Braze, Inc. Class A Common Stock",
-  "BWET": "Breakwave Tanker Shipping ETF",
-  "CAKE": "Cheesecake Factory Incorporated (The) Common Stock",
-  "CBRL": "Cracker Barrel Old Country Store, Inc Common Stock",
-  "CDNA": "CareDx, Inc. Common Stock",
-  "CERT": "Certara, Inc. Common Stock",
-  "CHPT": "ChargePoint Holdings, Inc.",
-  "CRL": "Charles River Laboratories International, Inc.",
-  "ECO": "Okeanis Eco Tankers Corp.",
-  "EFA": "iShares MSCI EAFE ETF",
-  "ETON": "Eton Pharmaceuticals, Inc. Common Stock",
-  "FIGS": "FIGS, Inc.",
-  "FROG": "JFrog Ltd. Ordinary Shares",
-  "GCT": "GigaCloud Technology Inc Class A Ordinary Shares",
-  "GKOS": "Glaukos Corporation",
-  "GMAB": "Genmab A/S ADS",
-  "HAE": "Haemonetics Corporation",
-  "HNGE": "Hinge Health, Inc.",
-  "HTFL": "Heartflow, Inc. Common Stock",
-  "IBTA": "Ibotta, Inc.",
-  "KNSA": "Kiniksa Pharmaceuticals International, plc Class A Ordinary Shares",
-  "KOD": "Kodiak Sciences Inc Common Stock",
-  "KYMR": "Kymera Therapeutics, Inc. Common Stock",
   "LIND": "Lindblad Expeditions Holdings Inc. Common Stock",
   "MGNI": "Magnite, Inc. Common Stock",
-  "MRNA": "Moderna, Inc. Common Stock",
-  "NTSK": "Netskope, Inc. Class A Common Stock",
-  "OKTA": "Okta, Inc. Class A Common Stock",
-  "ORKA": "Oruka Therapeutics, Inc. Common Stock",
-  "PANW": "Palo Alto Networks, Inc. Common Stock",
-  "PLSE": "Pulse Biosciences, Inc Common Stock (DE)",
-  "PRCH": "Porch Group, Inc. Common Stock",
-  "QLYS": "Qualys, Inc. Common Stock",
-  "QQQ": "Invesco QQQ Trust, Series 1",
-  "REPL": "Replimune Group, Inc. Common Stock",
-  "RPD": "Rapid7, Inc. Common Stock",
+  "ANDG": "Andersen Group Inc.",
+  "VSXY": "Victorias Secret & Co.",
+  "ECO": "Okeanis Eco Tankers Corp.",
   "RSKD": "Riskified Ltd.",
-  "S": "SentinelOne, Inc.",
-  "SDGR": "Schrodinger, Inc. Common Stock",
-  "SG": "Sweetgreen, Inc.",
-  "SGRY": "Surgery Partners, Inc. Common Stock",
-  "SLN": "Silence Therapeutics Plc American Depository Share",
-  "SLS": "SELLAS Life Sciences Group, Inc. Common Stock",
-  "SN": "SharkNinja, Inc.",
-  "SPY": "State Street SPDR S&P 500 ETF Trust",
-  "SYRE": "Spyre Therapeutics, Inc. Common Stock",
-  "TBBB": "BBB Foods Inc.",
-  "TENB": "Tenable Holdings, Inc. Common Stock",
+  "ORKA": "Oruka Therapeutics, Inc. Common Stock",
+  "OKTA": "Okta, Inc. Class A Common Stock",
+  "NAVN": "Navan, Inc. Class A Common Stock",
+  "XERS": "Xeris Biopharma Holdings, Inc. Common Stock",
+  "KOD": "Kodiak Sciences Inc Common Stock",
+  "APPN": "Appian Corporation Class A Common Stock",
   "TGTX": "TG Therapeutics, Inc. Common Stock",
   "ULCC": "Frontier Group Holdings, Inc. Common Stock",
-  "VAC": "MARRIOTT VACATIONS WORLDWIDE CORPORATION",
+  "QLYS": "Qualys, Inc. Common Stock",
+  "AZTA": "Azenta, Inc.",
+  "MBX": "MBX Biosciences, Inc. Common Stock",
+  "AMLX": "Amylyx Pharmaceuticals, Inc. Common Stock",
+  "ABSI": "Absci Corporation Common Stock",
+  "GKOS": "Glaukos Corporation",
+  "ZS": "Zscaler, Inc. Common Stock",
+  "ACHC": "Acadia Healthcare Company, Inc. Common Stock",
+  "CAKE": "Cheesecake Factory Incorporated (The) Common Stock",
+  "PANW": "Palo Alto Networks, Inc. Common Stock",
+  "FIGS": "FIGS, Inc.",
+  "CHPT": "ChargePoint Holdings, Inc.",
   "VIA": "Via Transportation, Inc.",
-  "VSXY": "Victorias Secret & Co.",
-  "XERS": "Xeris Biopharma Holdings, Inc. Common Stock",
+  "QQQ": "Invesco QQQ Trust, Series 1",
+  "ABCL": "AbCellera Biologics Inc. Common Shares",
+  "CERT": "Certara, Inc. Common Stock",
+  "ANF": "Abercrombie & Fitch Co.",
+  "IBTA": "Ibotta, Inc.",
+  "KNSA": "Kiniksa Pharmaceuticals International, plc Class A Ordinary Shares",
+  "PRCH": "Porch Group, Inc. Common Stock",
+  "SYRE": "Spyre Therapeutics, Inc. Common Stock",
+  "HAE": "Haemonetics Corporation",
+  "SLN": "Silence Therapeutics Plc American Depository Share",
+  "ETON": "Eton Pharmaceuticals, Inc. Common Stock",
+  "EFA": "iShares MSCI EAFE ETF",
+  "BRZE": "Braze, Inc. Class A Common Stock",
   "XMTR": "Xometry, Inc. Class A Common Stock",
-  "XNCR": "Xencor, Inc. Common Stock",
   "ZETA": "Zeta Global Holdings Corp.",
-  "ZS": "Zscaler, Inc. Common Stock"
+  "GMAB": "Genmab A/S ADS",
+  "SLS": "SELLAS Life Sciences Group, Inc. Common Stock",
+  "SN": "SharkNinja, Inc.",
+  "AMPL": "Amplitude, Inc. Class A Common Stock",
+  "ARHS": "Arhaus, Inc. Class A Common Stock",
+  "SG": "Sweetgreen, Inc.",
+  "FROG": "JFrog Ltd. Ordinary Shares",
+  "S": "SentinelOne, Inc.",
+  "BB": "BlackBerry Limited",
+  "KYMR": "Kymera Therapeutics, Inc. Common Stock",
+  "HNGE": "Hinge Health, Inc.",
+  "TBBB": "BBB Foods Inc.",
+  "VAC": "MARRIOTT VACATIONS WORLDWIDE CORPORATION",
+  "HTFL": "Heartflow, Inc. Common Stock",
+  "MRNA": "Moderna, Inc. Common Stock",
+  "PLSE": "Pulse Biosciences, Inc Common Stock (DE)",
+  "SDGR": "Schrodinger, Inc. Common Stock",
+  "BMBL": "Bumble Inc. Class A Common Stock",
+  "CDNA": "CareDx, Inc. Common Stock",
+  "RPD": "Rapid7, Inc. Common Stock",
+  "XNCR": "Xencor, Inc. Common Stock",
+  "NTSK": "Netskope, Inc. Class A Common Stock",
+  "GCT": "GigaCloud Technology Inc Class A Ordinary Shares",
+  "SPY": "State Street SPDR S&P 500 ETF Trust",
+  "AMD": "Advanced Micro Devices, Inc. Common Stock",
+  "TENB": "Tenable Holdings, Inc. Common Stock",
+  "BWET": "Breakwave Tanker Shipping ETF",
+  "SGRY": "Surgery Partners, Inc. Common Stock",
+  "REPL": "Replimune Group, Inc. Common Stock",
+  "ATEX": "Anterix Inc. Common Stock",
+  "CRL": "Charles River Laboratories International, Inc.",
+  "CBRL": "Cracker Barrel Old Country Store, Inc Common Stock"
  },
  "stops": {
-  "GKOS": 250.0,
   "HAE": 120.0
  },
  "candidates": [
   {
-   "from_high": -0.1898,
-   "price": 820.55,
-   "r12m": 34.85473708128326,
-   "r3m": 0.4065205094362261,
-   "rs": 100,
-   "symbol": "BWET",
-   "name": "Breakwave Tanker Shipping ETF",
-   "held": false,
-   "card": {
-    "business": "Breakwave Tanker Shipping ETF (BWET), an exchange-traded fund; the material does not describe its holdings or strategy beyond its name.",
-    "catalysts": [],
-    "growth_facts": [
-     "Price 820.55, RS percentile 100.",
-     "1-month return +21.3%, 3-month +40.7%, 6-month +331.7%, 12-month +3485.5%.",
-     "Price is -19.0% from 52-week high and +4280.9% above 52-week low.",
-     "Price is +0.0% vs 50-day average and +108.3% vs 200-day average.",
-     "Average daily traded value $65M; 5-day volume is 0.4x normal."
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "No recent headlines, so no identified news catalyst.",
-     "Price is 19% below its 52-week high after a pullback from 858.83.",
-     "Recent volume is 0.4x normal, indicating no heavy buying on the latest move.",
-     "Extreme past gains (+3485.5% over 12 months) raise the risk of a sharp reversal.",
-     "Material does not state an earnings date; no earnings or sales/earnings growth data is provided for an ETF."
-    ],
-    "setup_quality": 4,
-    "summary": "Strong relative strength and huge trailing gains, but the stock is 19% off its high after a pullback, recent volume is very light, there are no headlines or identified catalyst, and the setup lacks the buying volume and tight breakout near highs that momentum traders need. Rated 4 (weak setup, avoid"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": -0.0458,
-   "price": 256.68,
-   "r12m": 8.266425992779784,
-   "r3m": 0.8927807683799129,
-   "rs": 100,
    "symbol": "MRNA",
+   "rs": 100,
+   "price": 250.36,
+   "from_high": -0.0693,
+   "r3m": 0.8325281803542675,
+   "r12m": 7.951018948873795,
    "name": "Moderna, Inc. Common Stock",
    "held": false,
    "card": {
@@ -370,12 +349,12 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.0598,
-   "price": 113.87,
-   "r12m": 3.6783073130649138,
-   "r3m": 2.3709295441089404,
-   "rs": 100,
    "symbol": "KOD",
+   "rs": 100,
+   "price": 115.04,
+   "from_high": -0.0501,
+   "r3m": 2.499847885609979,
+   "r12m": 3.400918133129304,
    "name": "Kodiak Sciences Inc Common Stock",
    "held": false,
    "card": {
@@ -407,12 +386,12 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.1279,
-   "price": 16.7,
-   "r12m": 8.597701149425287,
-   "r3m": 0.19713261648745517,
-   "rs": 100,
    "symbol": "SLS",
+   "rs": 100,
+   "price": 17.62,
+   "from_high": -0.0799,
+   "r3m": 0.30615270570793185,
+   "r12m": 8.68131868131868,
    "name": "SELLAS Life Sciences Group, Inc. Common Stock",
    "held": false,
    "card": {
@@ -444,12 +423,12 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.0392,
-   "price": 85.0,
-   "r12m": 3.5871559633027523,
-   "r3m": 0.6989806116330202,
-   "rs": 100,
    "symbol": "CDNA",
+   "rs": 100,
+   "price": 84.47,
+   "from_high": -0.0452,
+   "r3m": 0.6887245101959214,
+   "r12m": 3.46931216931217,
    "name": "CareDx, Inc. Common Stock",
    "held": false,
    "card": {
@@ -482,12 +461,44 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": 0.0,
-   "price": 37.21,
-   "r12m": 0.794983116256633,
-   "r3m": 1.573305670816044,
+   "symbol": "XERS",
    "rs": 100,
+   "price": 18.83,
+   "from_high": -0.0058,
+   "r3m": 1.455019556714472,
+   "r12m": 1.6938483547925607,
+   "name": "Xeris Biopharma Holdings, Inc. Common Stock",
+   "held": false,
+   "card": {
+    "business": "Xeris Biopharma Holdings, Inc. is a US-listed biopharmaceutical company with a commercial endocrinology portfolio and development pipeline, including KEVEYIS and XP-8121 (a Phase 3-ready subcutaneous levothyroxine injection for hypothyroidism).",
+    "catalysts": [],
+    "growth_facts": [
+     "Q3 2026 revenue rose 44% year-over-year to $107 million (reported 2026-11-05)",
+     "Full-year 2026 revenue guidance raised to $410M-$420M on 2026-09-30, up from $385M-$390M given on 2026-08-06",
+     "Raised 2030 revenue outlook alongside Q3 2026 results",
+     "Oppenheimer raised price target to $21 from $18 with Outperform rating (2026-11-06)",
+     "RS percentile 100; 3m +140.3%, 6m +185.1%, 12m +184.6%"
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Next earnings date not stated in material; the Q3 report (Nov 5, 2026) has already passed, so gap risk from an imminent report is not indicated by the material",
+     "Market reports (2026-09-29) that Lundbeck is exploring a potential acquisition; a takeover spike would be one-off and could reverse if talks end",
+     "Recent insider sales ($312,215 on 2026-11-08) and an insider transaction valued at $458,028 (2026-12-02); direction of the latter is not stated",
+     "Patent infringement litigation filed over KEVEYIS (2026-10-14)",
+     "Five-day volume is 0.7x normal, below average, which weakens the buying-volume confirmation"
+    ],
+    "setup_quality": 7,
+    "summary": "XERS is a strong momentum leader: RS 100, revenue up 44% with raised guidance, and a price within 2.2% of its 52-week high. Its 10-day range is 8.5%, consistent with a tight base. Negatives are below-average recent volume, the unconfirmed Lundbeck takeover report that could make the move a one-off, "
+   },
+   "card_date": "2026-12-09"
+  },
+  {
    "symbol": "NTSK",
+   "rs": 100,
+   "price": 34.33,
+   "from_high": -0.0774,
+   "r3m": 1.2735099337748346,
+   "r12m": 0.5408438061041292,
    "name": "Netskope, Inc. Class A Common Stock",
    "held": false,
    "card": {
@@ -519,44 +530,12 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.0216,
-   "price": 18.53,
-   "r12m": 1.8463901689708142,
-   "r3m": 1.4033722438391703,
-   "rs": 100,
-   "symbol": "XERS",
-   "name": "Xeris Biopharma Holdings, Inc. Common Stock",
-   "held": false,
-   "card": {
-    "business": "Xeris Biopharma Holdings, Inc. is a US-listed biopharmaceutical company with a commercial endocrinology portfolio and development pipeline, including KEVEYIS and XP-8121 (a Phase 3-ready subcutaneous levothyroxine injection for hypothyroidism).",
-    "catalysts": [],
-    "growth_facts": [
-     "Q3 2026 revenue rose 44% year-over-year to $107 million (reported 2026-11-05)",
-     "Full-year 2026 revenue guidance raised to $410M-$420M on 2026-09-30, up from $385M-$390M given on 2026-08-06",
-     "Raised 2030 revenue outlook alongside Q3 2026 results",
-     "Oppenheimer raised price target to $21 from $18 with Outperform rating (2026-11-06)",
-     "RS percentile 100; 3m +140.3%, 6m +185.1%, 12m +184.6%"
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Next earnings date not stated in material; the Q3 report (Nov 5, 2026) has already passed, so gap risk from an imminent report is not indicated by the material",
-     "Market reports (2026-09-29) that Lundbeck is exploring a potential acquisition; a takeover spike would be one-off and could reverse if talks end",
-     "Recent insider sales ($312,215 on 2026-11-08) and an insider transaction valued at $458,028 (2026-12-02); direction of the latter is not stated",
-     "Patent infringement litigation filed over KEVEYIS (2026-10-14)",
-     "Five-day volume is 0.7x normal, below average, which weakens the buying-volume confirmation"
-    ],
-    "setup_quality": 7,
-    "summary": "XERS is a strong momentum leader: RS 100, revenue up 44% with raised guidance, and a price within 2.2% of its 52-week high. Its 10-day range is 8.5%, consistent with a tight base. Negatives are below-average recent volume, the unconfirmed Lundbeck takeover report that could make the move a one-off, "
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": -0.0371,
-   "price": 110.79,
-   "r12m": 4.420254403131115,
-   "r3m": 0.32002859525795313,
-   "rs": 100,
    "symbol": "ATEX",
+   "rs": 100,
+   "price": 111.96,
+   "from_high": -0.0269,
+   "r3m": 0.3523372387969559,
+   "r12m": 4.472140762463343,
    "name": "Anterix Inc. Common Stock",
    "held": false,
    "card": {
@@ -589,12 +568,49 @@
    "card_date": "2026-12-08"
   },
   {
-   "from_high": -0.004,
-   "price": 19.94,
-   "r12m": 1.8649425287356323,
-   "r3m": 0.4715867158671587,
+   "symbol": "XNCR",
    "rs": 100,
+   "price": 40.14,
+   "from_high": -0.0639,
+   "r3m": 0.6545754328112119,
+   "r12m": 1.2703619909502262,
+   "name": "Xencor, Inc. Common Stock",
+   "held": false,
+   "card": {
+    "business": "Xencor, Inc. (XNCR) is a clinical-stage biopharmaceutical company developing bispecific antibodies, including plamotamab, XmAb657, XmAb412, XmAb819 (ENPP3 x CD3 bispecific in advanced ccRCC), and Xtend technology used in the elebsiran and tobevibart regimen for chronic hepatitis delta.",
+    "catalysts": [
+     "Analyst price target raises: JP Morgan to $37 from $21 (2026-11-19), Wedbush to $45 from $30 (2026-10-26), Wells Fargo, RBC, Barclays and Wedbush updates in late October and early November.",
+     "Company management presenting at the Evercore and Piper Sandler healthcare conferences (announced 2026-11-24).",
+     "XmAb819 Phase 1 data may support a registrational path (Wedbush, 2026-09-25); plans for registration-enabling development outlined (2026-10-25).",
+     "Initiation of first-in-human testing for XmAb412 (2026-11-09)."
+    ],
+    "growth_facts": [
+     "Q3 2026 revenue of $116.5 million and EPS of $0.50, both reported as significantly exceeding analyst expectations (2026-11-04).",
+     "Price 37.35, RS percentile 100, 6m +214.1%, 12m +115.9%, 3m +49.8%, 1m +4.5%.",
+     "Price is 85.0% above the 200-day average and 18.5% above the 50-day average.",
+     "Positive Phase 3 results for elebsiran and tobevibart regimen using Xencor's Xtend technology, with successful endpoints and sustained viral suppression (2026-11-09).",
+     "Positive initial Phase 1b dose-escalation data for subcutaneous plamotamab in rheumatoid arthritis (2026-11-09)."
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Price is 12.9% below the 52-week high after a pullback from about 42.88 to 37.35 over recent closes.",
+     "Insider sold shares worth about $3.19 million (2026-11-13).",
+     "Volume is light: 5-day volume is 0.8x normal, and the stock's average daily traded value is $49M.",
+     "Pipeline and clinical results are early-stage for several programs (Phase 1 and first-in-human), so outcomes are uncertain.",
+     "Next earnings date is not stated in the material; the Q3 report was on 2026-11-04, so timing relative to any gap risk is unclear."
+    ],
+    "setup_quality": 6,
+    "summary": "XNCR is an RS-100 leader with strong 6- and 12-month gains, a recent beat on Q3 revenue and EPS, and a pipeline of positive clinical updates with rising analyst targets. However, the stock is 12.9% off its high after a pullback, volume is below normal, there is an insider sale, and the next earnings"
+   },
+   "card_date": "2026-12-09"
+  },
+  {
    "symbol": "SLN",
+   "rs": 100,
+   "price": 19.93,
+   "from_high": -0.0045,
+   "r3m": 0.4973703981968445,
+   "r12m": 1.8842257597684515,
    "name": "Silence Therapeutics Plc American Depository Share",
    "held": false,
    "card": {
@@ -625,12 +641,12 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.0677,
-   "price": 25.08,
-   "r12m": 1.3638077285579642,
-   "r3m": 0.7356401384083044,
-   "rs": 100,
    "symbol": "REPL",
+   "rs": 100,
+   "price": 24.63,
+   "from_high": -0.0844,
+   "r3m": 0.8602719033232626,
+   "r12m": 1.2954333643988813,
    "name": "Replimune Group, Inc. Common Stock",
    "held": false,
    "card": {
@@ -659,12 +675,49 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.1462,
-   "price": 61.61,
-   "r12m": 2.7890528905289047,
-   "r3m": 0.04725480197178311,
+   "symbol": "ABSI",
    "rs": 100,
+   "price": 10.63,
+   "from_high": -0.1215,
+   "r3m": 0.29004854368932054,
+   "r12m": 2.0811594202898553,
+   "name": "Absci Corporation Common Stock",
+   "held": false,
+   "card": {
+    "business": "Absci Corporation (ABSI) is a US-listed company developing AI-designed antibodies; headlines reference ABS-201, an anti-prolactin receptor antibody for endometriosis in a planned Phase 2 STORYLINE trial.",
+    "catalysts": [
+     "Phase 2 STORYLINE trial details for ABS-201 released 2026-09-24; trial timing not stated in the material.",
+     "Appointment of Gerry Muhle, former Galderma executive, as Chief Commercial Officer (2026-11-12), with an inducement option grant of 395,400 shares on 2026-12-04.",
+     "Multiple Buy/Overweight ratings and price target raises from several brokers in Sep\u2013Nov 2026.",
+     "Participation in three healthcare investor conferences in November and December 2026."
+    ],
+    "growth_facts": [
+     "Q3 2026 results (reported 2026-11-12) show a net loss of $33.3 million; no revenue or earnings growth figures are stated in the material.",
+     "12-month price change is +183.8% and 6-month is +48.8%, while 1-month is -0.1% and 3-month is +17.5%.",
+     "RS percentile is 99.",
+     "Price is 10.16, 16.0% below the 52-week high and 341.7% above the 52-week low, and 4.7% above the 50-day average and 38.2% above the 200-day average.",
+     "5-day volume is 1.0x normal and average daily traded value is $43M; the 10-day range is 21.3%."
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Net loss of $33.3 million in Q3 2026; no evidence of accelerating sales or earnings in the material.",
+     "Price is 16.0% below its 52-week high and has been choppy over the last 20 closes, falling from 11.16 to 10.16.",
+     "Share price has been flat over 1 month (-0.1%) and volume is only at normal levels, not heavy buying.",
+     "Option grant to new executive is a dilution-related item (395,400 shares).",
+     "ARK Invest reduced its ABSI holding by 110,911 shares (2026-11-25)."
+    ],
+    "setup_quality": 4,
+    "summary": "ABSI has strong relative strength (RS 99, +183.8% over 12 months) and broad analyst support with targets of $11 to $20, but it is 16% below its 52-week high, flat over one month, trading on normal volume, and still reporting net losses with no stated sales or earnings acceleration. The catalysts are"
+   },
+   "card_date": "2026-12-09"
+  },
+  {
    "symbol": "ETON",
+   "rs": 100,
+   "price": 62.86,
+   "from_high": -0.1289,
+   "r3m": 0.08604008293020038,
+   "r12m": 2.8422982885085575,
    "name": "Eton Pharmaceuticals, Inc. Common Stock",
    "held": false,
    "card": {
@@ -697,159 +750,12 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.129,
-   "price": 37.35,
-   "r12m": 1.1589595375722541,
-   "r3m": 0.4975942261427426,
-   "rs": 100,
-   "symbol": "XNCR",
-   "name": "Xencor, Inc. Common Stock",
-   "held": false,
-   "card": {
-    "business": "Xencor, Inc. (XNCR) is a clinical-stage biopharmaceutical company developing bispecific antibodies, including plamotamab, XmAb657, XmAb412, XmAb819 (ENPP3 x CD3 bispecific in advanced ccRCC), and Xtend technology used in the elebsiran and tobevibart regimen for chronic hepatitis delta.",
-    "catalysts": [
-     "Analyst price target raises: JP Morgan to $37 from $21 (2026-11-19), Wedbush to $45 from $30 (2026-10-26), Wells Fargo, RBC, Barclays and Wedbush updates in late October and early November.",
-     "Company management presenting at the Evercore and Piper Sandler healthcare conferences (announced 2026-11-24).",
-     "XmAb819 Phase 1 data may support a registrational path (Wedbush, 2026-09-25); plans for registration-enabling development outlined (2026-10-25).",
-     "Initiation of first-in-human testing for XmAb412 (2026-11-09)."
-    ],
-    "growth_facts": [
-     "Q3 2026 revenue of $116.5 million and EPS of $0.50, both reported as significantly exceeding analyst expectations (2026-11-04).",
-     "Price 37.35, RS percentile 100, 6m +214.1%, 12m +115.9%, 3m +49.8%, 1m +4.5%.",
-     "Price is 85.0% above the 200-day average and 18.5% above the 50-day average.",
-     "Positive Phase 3 results for elebsiran and tobevibart regimen using Xencor's Xtend technology, with successful endpoints and sustained viral suppression (2026-11-09).",
-     "Positive initial Phase 1b dose-escalation data for subcutaneous plamotamab in rheumatoid arthritis (2026-11-09)."
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Price is 12.9% below the 52-week high after a pullback from about 42.88 to 37.35 over recent closes.",
-     "Insider sold shares worth about $3.19 million (2026-11-13).",
-     "Volume is light: 5-day volume is 0.8x normal, and the stock's average daily traded value is $49M.",
-     "Pipeline and clinical results are early-stage for several programs (Phase 1 and first-in-human), so outcomes are uncertain.",
-     "Next earnings date is not stated in the material; the Q3 report was on 2026-11-04, so timing relative to any gap risk is unclear."
-    ],
-    "setup_quality": 6,
-    "summary": "XNCR is an RS-100 leader with strong 6- and 12-month gains, a recent beat on Q3 revenue and EPS, and a pipeline of positive clinical updates with rising analyst targets. However, the stock is 12.9% off its high after a pullback, volume is below normal, there is an insider sale, and the next earnings"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": -0.1603,
-   "price": 10.16,
-   "r12m": 1.8379888268156424,
-   "r3m": 0.17456647398843916,
-   "rs": 99,
-   "symbol": "ABSI",
-   "name": "Absci Corporation Common Stock",
-   "held": false,
-   "card": {
-    "business": "Absci Corporation (ABSI) is a US-listed company developing AI-designed antibodies; headlines reference ABS-201, an anti-prolactin receptor antibody for endometriosis in a planned Phase 2 STORYLINE trial.",
-    "catalysts": [
-     "Phase 2 STORYLINE trial details for ABS-201 released 2026-09-24; trial timing not stated in the material.",
-     "Appointment of Gerry Muhle, former Galderma executive, as Chief Commercial Officer (2026-11-12), with an inducement option grant of 395,400 shares on 2026-12-04.",
-     "Multiple Buy/Overweight ratings and price target raises from several brokers in Sep\u2013Nov 2026.",
-     "Participation in three healthcare investor conferences in November and December 2026."
-    ],
-    "growth_facts": [
-     "Q3 2026 results (reported 2026-11-12) show a net loss of $33.3 million; no revenue or earnings growth figures are stated in the material.",
-     "12-month price change is +183.8% and 6-month is +48.8%, while 1-month is -0.1% and 3-month is +17.5%.",
-     "RS percentile is 99.",
-     "Price is 10.16, 16.0% below the 52-week high and 341.7% above the 52-week low, and 4.7% above the 50-day average and 38.2% above the 200-day average.",
-     "5-day volume is 1.0x normal and average daily traded value is $43M; the 10-day range is 21.3%."
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Net loss of $33.3 million in Q3 2026; no evidence of accelerating sales or earnings in the material.",
-     "Price is 16.0% below its 52-week high and has been choppy over the last 20 closes, falling from 11.16 to 10.16.",
-     "Share price has been flat over 1 month (-0.1%) and volume is only at normal levels, not heavy buying.",
-     "Option grant to new executive is a dilution-related item (395,400 shares).",
-     "ARK Invest reduced its ABSI holding by 110,911 shares (2026-11-25)."
-    ],
-    "setup_quality": 4,
-    "summary": "ABSI has strong relative strength (RS 99, +183.8% over 12 months) and broad analyst support with targets of $11 to $20, but it is 16% below its 52-week high, flat over one month, trading on normal volume, and still reporting net losses with no stated sales or earnings acceleration. The catalysts are"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": 0.0,
-   "price": 20.32,
-   "r12m": 0.8207885304659499,
-   "r3m": 0.6400322841000807,
-   "rs": 99,
-   "symbol": "AMPL",
-   "name": "Amplitude, Inc. Class A Common Stock",
-   "held": false,
-   "card": {
-    "business": "Amplitude, Inc. (AMPL) is a digital analytics platform provider whose products are integrated into third-party AI and developer tooling, including DigitalOcean's Agent Learning and Data Services, and which recently launched AI-driven agent tools.",
-    "catalysts": [
-     "Launch of AI-driven agent tools and reported customer growth cited in analyst target updates (2026-11-06).",
-     "Integration with DigitalOcean's new Agent Learning and Data Services (2026-10-13).",
-     "Stock recently broke out from a 19-ish area to new highs after Q3 results, with 5-day volume only 1.1x normal."
-    ],
-    "growth_facts": [
-     "Q3 2026 revenue was $110.6 million with adjusted EPS of $0.04, reported 2026-11-04.",
-     "Analysts including Needham, UBS and BofA raised price targets after Q3 2026 results (2026-11-05).",
-     "Price 20.32 is at its 52-week high (+0.0% from high) and +262.2% above its 52-week low.",
-     "Relative strength percentile 99; 3-month return +64.0%, 6-month return +192.0%, 12-month return +82.1%.",
-     "Price is about 21.7% above its 50-day average and 88.0% above its 200-day average."
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Security incident on 2026-10-28 exposed a subset of customer contact data, including for Coinbase; this is an operational and reputational concern.",
-     "Named in a privacy class action lawsuit over alleged unauthorized data tracking on nba.com (2026-08-07).",
-     "Insider sale worth about $3.9 million reported 2026-09-10.",
-     "Q3 adjusted EPS of $0.04 is thin; earnings quality and profitability are not clearly accelerating from the material given.",
-     "Trading volume of $33M per day is modest for a momentum name, and the 10-day range of 16.4% is wide rather than tight."
-    ],
-    "setup_quality": 6,
-    "summary": "AMPL is a relative-strength leader (RS 99) trading at its 52-week high after a strong run and positive post-Q3 analyst target raises, with a real AI-agent catalyst. However, the stock is extended from its averages, volume is modest, the 10-day range is not tight, earnings growth is thin, and there a"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": 0.0,
-   "price": 10.96,
-   "r12m": 1.2321792260692463,
-   "r3m": 0.8513513513513515,
-   "rs": 99,
-   "symbol": "RSKD",
-   "name": "Riskified Ltd.",
-   "held": false,
-   "card": {
-    "business": "Riskified Ltd. (RSKD) provides AI-powered fraud prevention and risk intelligence platform for e-commerce merchants, with integrations with payment and commerce partners.",
-    "catalysts": [
-     "Japan comprehensive partnership expanding international reach.",
-     "Agentic commerce exposure via OpenAI integration and AI agent fraud tools.",
-     "Raised full-year 2026 revenue guidance.",
-     "Analyst target increases after Q3 beat."
-    ],
-    "growth_facts": [
-     "Reported strong third-quarter 2026 results on 2026-11-11, exceeding analyst expectations for revenue and earnings, and raised full-year 2026 revenue guidance.",
-     "Third-quarter 2026 revenue and gross profit growth described as accelerating.",
-     "Price up 121.0% over 6 months and 123.2% over 12 months; RS percentile 99.",
-     "Analyst price targets raised: Truist to $14 (Buy), UBS to $10.50 (Neutral), Goldman Sachs to $9.00 (Sell), after Q3 results.",
-     "New catalysts: first comprehensive business partnership in Japan (2026-11-25); included as fraud prevention partner for OpenAI agentic commerce (2026-11-14); Spreedly partnership (2026-11-17); Agent Identity Risk Intelligence launch (2026-10-08)."
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Insider selling: director sold 531,100 shares for about $5.54 million (2026-12-06), plus further insider sales on 2026-12-03 and 2026-11-21.",
-     "Goldman Sachs maintains Sell rating.",
-     "Next earnings date not stated in the material; the Q3 report was on 2026-11-11, so timing is unknown.",
-     "Price stretched well above 50-day (+20.7%) and 200-day (+80.2%) averages.",
-     "Liquidity modest at about $21M per day; 5-day volume at 1.0x normal shows no heavy buying surge."
-    ],
-    "setup_quality": 7,
-    "summary": "RSKD is at a new 52-week high with RS 99, strong 3- and 6-month gains, accelerating Q3 revenue and raised guidance, and fresh AI-related partnerships giving a real catalyst. Setup is tight (10-day range 7.3%) but volume is only normal and insiders have been selling heavily, and the stock is extended"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": 0.0,
-   "price": 22.81,
-   "r12m": 1.4369658119658122,
-   "r3m": 0.3925518925518925,
-   "rs": 99,
    "symbol": "PRCH",
+   "rs": 99,
+   "price": 23.87,
+   "from_high": 0.0,
+   "r3m": 0.46531614487415607,
+   "r12m": 1.4456967213114758,
    "name": "Porch Group, Inc. Common Stock",
    "held": false,
    "card": {
@@ -879,12 +785,84 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.0035,
-   "price": 40.42,
-   "r12m": 2.2915309446254075,
-   "r3m": 0.5941628870045357,
+   "symbol": "NAVN",
    "rs": 99,
+   "price": 33.84,
+   "from_high": 0.0,
+   "r3m": 0.6702862783810464,
+   "r12m": 1.4292893036611631,
+   "name": "Navan, Inc. Class A Common Stock",
+   "held": false,
+   "card": {
+    "business": "Navan, Inc. (NAVN) operates an AI-powered business travel and expense management platform sold to corporate customers, including recent wins such as Wise, Ingersoll Rand and Investec.",
+    "growth_facts": [
+     "Stock up +142.9% over 12 months, +67.0% over 3 months, +29.8% over 1 month, with RS percentile 99.",
+     "Price 33.84 is at its 52-week high (+0.0% from high) and +297.6% above its 52-week low.",
+     "Price sits +30.9% above 50-day average and +57.3% above 200-day average.",
+     "Fiscal Q3 2027 results (quarter ended October 31, 2026) exceeded analyst expectations for both revenue and adjusted EPS, with fiscal 2028 outlook provided.",
+     "Five-day volume is 2.0x normal on a day traded value of about $73M."
+    ],
+    "catalysts": [
+     "Strong fiscal Q3 2027 beat and fiscal 2028 outlook announced 2026-12-08.",
+     "Large corporate customer wins: Wise (2026-11-10), Ingersoll Rand (2026-11-04), Investec (2026-10-12).",
+     "AI product expansion: NVIDIA Nemotron 3.5 Super VL integration (2026-10-16) and updated British Airways NDC connection (2026-12-04).",
+     "Multiple analyst target raises and Buy/Overweight ratings in the past two weeks."
+    ],
+    "risks": [
+     "Earnings were just reported on 2026-12-08, so the stock has already gapped on the news; the last close jumped from 28.75 to 33.84 on a single day, a possible one-off spike.",
+     "Ten-day range of 19.9% indicates the stock is not tight.",
+     "Gains after a rapid run-up increase the chance of a sharp pullback if momentum fades.",
+     "No fiscal sales or EPS growth rates are given in the material, so acceleration cannot be confirmed."
+    ],
+    "next_earnings_date": "",
+    "setup_quality": 7,
+    "summary": "NAVN is a true RS leader at a 52-week high with strong fiscal Q3 results, multiple analyst target raises and steady enterprise wins, plus heavy volume. However, the breakout came on the day after earnings with a 17.7% one-day jump and a loose 10-day range, so it is extended rather than a tight base;"
+   },
+   "card_date": "2026-12-10"
+  },
+  {
+   "symbol": "MBX",
+   "rs": 99,
+   "price": 80.38,
+   "from_high": 0.0,
+   "r3m": 0.31900229734164753,
+   "r12m": 1.560688117234788,
+   "name": "MBX Biosciences, Inc. Common Stock",
+   "held": false,
+   "card": {
+    "business": "MBX Biosciences, Inc. is a US-listed biotech whose investigational therapy MBX 4291 is in a Phase 1 trial for obesity.",
+    "growth_facts": [
+     "Price 80.38, at its 52-week high (+0.0% from 52-week high) and +198.6% above its 52-week low",
+     "RS percentile 99",
+     "Performance: 1m +48.7%, 3m +31.9%, 6m +159.4%, 12m +156.1%",
+     "Price is +46.0% above the 50-day average and +67.3% above the 200-day average",
+     "5-day volume is 2.9x normal; trading about $42M/day"
+    ],
+    "catalysts": [
+     "Positive 12-week topline results from the ongoing Phase 1 trial of MBX 4291 for obesity (2026-12-09)",
+     "Truist Securities raised its price target from $88 to $124 and kept a Buy rating (2026-12-10)",
+     "HC Wainwright initiated coverage with a Buy rating and $90 price target (2026-11-12)"
+    ],
+    "risks": [
+     "Announced $400M underwritten public offering of common stock (2026-12-09), a dilution risk",
+     "The results and offering were announced the same day as the price jump, so the move may be a one-off news spike",
+     "Chief Financial Officer Richard Bartram stepped down to join Dewpoint Therapeutics (2026-12-03)",
+     "Stock is extended well above its 50-day and 200-day averages, so a stop-loss could be hit quickly on a pullback",
+     "Investigational Phase 1 data only; no commercial revenue or earnings growth is stated in the material"
+    ],
+    "next_earnings_date": "",
+    "setup_quality": 5,
+    "summary": "MBX is a strong-momentum leader (RS 99, +159% over 6 months) that closed at a new 52-week high on positive Phase 1 obesity data and analyst target raises. However, the move is a one-day news spike of about 64% with 2.9x volume, and it coincides with a $400M common stock offering and a CFO departure,"
+   },
+   "card_date": "2026-12-10"
+  },
+  {
    "symbol": "LIND",
+   "rs": 99,
+   "price": 40.41,
+   "from_high": -0.0037,
+   "r3m": 0.5978647686832739,
+   "r12m": 2.2353883106485184,
    "name": "Lindblad Expeditions Holdings Inc. Common Stock",
    "held": false,
    "card": {
@@ -914,48 +892,12 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": 0.0,
-   "price": 19.35,
-   "r12m": 0.2116468378209142,
-   "r3m": 0.8323863636363638,
-   "rs": 99,
-   "symbol": "RPD",
-   "name": "Rapid7, Inc. Common Stock",
-   "held": false,
-   "card": {
-    "business": "Rapid7, Inc. (RPD) is a cybersecurity company offering security operations and vulnerability management products; the material cites a 2026 Gartner Magic Quadrant Leader placement for Integrated Security Operations Center Systems.",
-    "catalysts": [
-     "Gartner Magic Quadrant Leader recognition for Integrated Security Operations Center Systems (2026-11-30).",
-     "Raymond James TMT conference presentation on December 8, 2026.",
-     "Analyst target increases following Q3 results (RBC, Truist, Mizuho)."
-    ],
-    "growth_facts": [
-     "Q3 2026 revenue reported at $212.4 million with $0.60 non-GAAP diluted EPS (reported 2026-11-04).",
-     "Q4 2026 guidance: revenue $208.0M to $210.0M and adjusted EPS $0.53 to $0.55.",
-     "Price is at its 52-week high (+0.0% from 52-week high) and up +283.2% from 52-week low.",
-     "Performance: 1m +31.8%, 3m +83.2%, 6m +172.5%, 12m +21.2%; RS percentile 99.",
-     "Price 19.35 sits above 50-day average (+30.2%) and 200-day average (+90.5%)."
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Q4 2026 revenue guidance ($208.0M to $210.0M) is below the Q3 2026 revenue of $212.4M, implying sequential decline in the stated range.",
-     "Lead Independent Director sold a substantial stake (2026-11-23).",
-     "Ongoing equity grants (455,621 RSUs in October, 180,322 RSUs in November) add dilution.",
-     "Average daily dollar volume of $27M and 5-day volume at 1.0x normal show no heavy buying surge.",
-     "Stock has risen sharply in 3 and 6 months, so the move may be extended; 12-month return is only +21.2%."
-    ],
-    "setup_quality": 6,
-    "summary": "RPD is at a 52-week high with a 99 RS percentile and very strong 3- and 6-month momentum, and the tight 10-day range of 19.4% sits right at the high. However, volume is not expanding, the Q4 revenue guide implies a sequential dip, a director sold a large stake, and analyst targets sit below the pric"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": 0.0,
-   "price": 57.54,
-   "r12m": 1.1795454545454547,
-   "r3m": 0.7089397089397089,
-   "rs": 99,
    "symbol": "TENB",
+   "rs": 99,
+   "price": 55.29,
+   "from_high": -0.0391,
+   "r3m": 0.7261941929441149,
+   "r12m": 1.087990936555891,
    "name": "Tenable Holdings, Inc. Common Stock",
    "held": false,
    "card": {
@@ -988,332 +930,12 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": 0.0,
-   "price": 33.68,
-   "r12m": 1.3195592286501379,
-   "r3m": 0.7325102880658434,
-   "rs": 99,
-   "symbol": "S",
-   "name": "SentinelOne, Inc.",
-   "held": false,
-   "card": {
-    "business": "SentinelOne, Inc. (S) is a US-listed cybersecurity company offering endpoint security and threat detection solutions sold through channel partners, managed service providers, and integrations with other vendors.",
-    "catalysts": [
-     "Analyst price target increases following the earnings report",
-     "New channel partnership with Ingram Micro expanding sales reach to partners and MSPs",
-     "HPE Zerto integration adding threat detection to recovery-as-a-service offering",
-     "$300 million share repurchase authorization"
-    ],
-    "growth_facts": [
-     "Third-quarter fiscal 2027 results (reported 2026-12-03) showed revenue growth of 22% year-over-year",
-     "Authorized a new $300 million share repurchase program on 2026-12-03",
-     "Price target raised by BofA from $26 to $36 (2026-12-07), Wedbush from $27 to $36 with Outperform (2026-12-04), Jefferies from $26 to $30 with Buy (2026-11-30), Citizens from $25 to $28 (2026-11-23)",
-     "Price performance: 1m +50.4%, 3m +65.8%, 6m +104.6%, 12m +89.9%; RS percentile 99",
-     "Price 32.22 at 0.0% from 52-week high; 5-day volume x2.0 of normal; traded $306M/day"
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Next earnings date not stated in the material; the last report was 2026-12-03, so the next report is not expected imminently based on the given data, but this is unconfirmed",
-     "Only one growth figure (22% revenue growth) is provided; acceleration versus prior quarters is not stated",
-     "Sharp one-day move from 26.58 to 31.89 may reflect a spike that is extended from its base; the cause is not specified in the material",
-     "Price is extended well above 50-day (+32.8%) and 200-day (+70.1%) averages, raising pullback risk on a stop-loss basis",
-     "Sherritt International headlines in the feed are unrelated to SentinelOne and carry no bearing on this stock"
-    ],
-    "setup_quality": 7,
-    "summary": "SentinelOne is a top relative-strength leader (RS 99) trading at its 52-week high of 32.22 after a strong 12-month run of +89.9%, with a recent earnings beat showing 22% revenue growth, a $300M buyback, and multiple analyst target raises to $36. The stock is on heavy volume (2x normal) after a break"
-   },
-   "card_date": "2026-12-08"
-  },
-  {
-   "from_high": -0.0618,
-   "price": 13.5,
-   "r12m": 1.0179372197309418,
-   "r3m": 1.0089285714285716,
-   "rs": 99,
-   "symbol": "SG",
-   "name": "Sweetgreen, Inc.",
-   "held": false,
-   "card": {
-    "business": "Sweetgreen, Inc. (SG) operates a fast-casual restaurant chain; recent news covers new menu launches (Pawnee Wraps), AI-agent ordering, and new restaurant openings such as Emeryville.",
-    "catalysts": [
-     "AI-agent ordering launch (Claude and ChatGPT) on 2026-11-18",
-     "Pawnee Wraps menu launch with NBC on 2026-12-03",
-     "New Emeryville location opened 2026-10-15 with grand opening 2026-11-17",
-     "Morgan Stanley Global Consumer & Retail Conference fireside chat"
-    ],
-    "growth_facts": [
-     "Price 13.50 with RS percentile 99",
-     "Returns: 1m +12.4%, 3m +100.9%, 6m +68.8%, 12m +101.8%",
-     "-6.2% from 52-week high; +187.2% above 52-week low",
-     "Trades 19.8% above 50-day average and 68.4% above 200-day average",
-     "Average daily traded value $56M; 5-day volume 1.1x normal"
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Robbins LLP investigation announced 2026-11-23 into whether officers and directors misled investors",
-     "Recent 20-day closes show pullback from 14.39 to 11.39 before rebound; price now below recent high",
-     "Volume is only modestly above normal, not a clear heavy-buying signal",
-     "Price targets from several firms (Morgan Stanley $8, TD Cowen $11, UBS $11 Neutral) sit at or below current price",
-     "Earnings growth history and sales acceleration not stated in material"
-    ],
-    "setup_quality": 5,
-    "summary": "Sweetgreen shows strong relative strength (RS 99) and a 100%+ three-month run, trading about 6% below its 52-week high with a 10-day range of 22%. However, the setup is mixed: volume is not heavy, recent news lacks a clear fundamental acceleration, a shareholder investigation has been announced, and"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": -0.0597,
-   "price": 72.12,
-   "r12m": 1.654398233345602,
-   "r3m": 0.4152276295133439,
-   "rs": 99,
-   "symbol": "CBRL",
-   "name": "Cracker Barrel Old Country Store, Inc Common Stock",
-   "held": false,
-   "card": {
-    "business": "Cracker Barrel Old Country Store, Inc. (CBRL) operates restaurants and retail stores, with recent activity centered on seasonal menus, holiday promotions, and merchandise such as the limited-edition 'Mom's Stocking' gift package.",
-    "catalysts": [
-     "Q1 fiscal 2027 beat and raised revenue guidance already reported on 2026-12-02",
-     "Holiday season promotions including 'Mom's Stocking' gift package and holiday menu items",
-     "Analyst price target increases through late 2026",
-     "Quarterly dividend of $0.25 per share declared 2026-10-07"
-    ],
-    "growth_facts": [
-     "Q1 fiscal 2027 results (reported 2026-12-02) exceeded expectations and the company raised its full-year revenue guidance",
-     "Fiscal 2027 outlook was increased per the 2026-12-02 release",
-     "Price is 72.12, up 165.4% over 12 months and 100.4% over 6 months, with RS percentile 99",
-     "Price is 51.7% above the 200-day average and 7.8% above the 50-day average",
-     "Analyst price targets raised: UBS from $53 to $75 (Neutral, 2026-11-23); Citigroup from $46 to $52 (2026-12-04); UBS from $37 to $46 (2026-09-21)"
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Current price of 72.12 is about 6% below the 52-week high, and the stock has pulled back from recent closes near 76.70",
-     "Next earnings date is not stated in the material; the last report was 2026-12-02 so a near-term report is unlikely to be imminent, but this is not confirmed",
-     "Volume is only 1.3x normal over 5 days, which is not a strong heavy-volume signal",
-     "Growth is partly driven by a large 6-12 month run-up, raising extension risk",
-     "Ongoing negative press on egg sourcing transparency from The Humane League (2026-11-10)"
-    ],
-    "setup_quality": 6,
-    "summary": "CBRL is a high relative-strength leader (RS 99, +165% over 12 months) that recently beat and raised guidance, with analyst target increases and holiday catalysts. The setup is a constructive uptrend but is slightly off highs with only modest volume expansion, and the next earnings date is not stated"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": 0.0,
-   "price": 46.64,
-   "r12m": 0.5392739273927392,
-   "r3m": 0.965858798735511,
-   "rs": 99,
-   "symbol": "BRZE",
-   "name": "Braze, Inc. Class A Common Stock",
-   "held": false,
-   "card": {
-    "business": "Braze, Inc. (BRZE) is a customer engagement platform; its Class A shares trade on NASDAQ. Per the headlines, Salesforce has agreed to acquire Braze in an all-cash deal valued at about $5.66 billion at $47.50 per share.",
-    "catalysts": [
-     "Pending Salesforce all-cash acquisition at $47.50 per share, which pins the price near the deal price.",
-     "Regulatory review: German Federal Cartel Office merger control proceeding listed 2026-11-22."
-    ],
-    "growth_facts": [
-     "Braze reported fiscal Q3 2026 results (dated 2026-12-08) that exceeded analyst expectations for both adjusted EPS and revenue.",
-     "Braze was named a Leader in the Q4 2026 Forrester Wave for Cross-Channel Marketing Hubs, with the highest score in Strategy.",
-     "Braze was named a Leader in the inaugural 2026 Gartner Magic Quadrant for Email Marketing Platforms.",
-     "Braze was named a Leader in the 2026 Gartner Magic Quadrant for Multichannel Marketing Hubs, its fourth consecutive year.",
-     "Braze signed a strategic collaboration with AWS to enhance AI-driven customer engagement (2026-09-29)."
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Price is pinned to the $47.50 takeover offer, so the stock behaves like a merger-arb instrument rather than a growth momentum leader; upside is capped.",
-     "Recent price gains largely reflect the Salesforce offer announced 2026-10-20, a takeover-driven move that momentum traders penalise.",
-     "Volume is well below normal: 5-day volume is 0.5x normal, which is not the heavy buying a breakout needs.",
-     "Deal-related legal scrutiny: Amparo Law Firm investigating deal fairness (2026-10-21); VPPA litigation involving Braze affirmed for Hearst (2026-11-30).",
-     "Analyst ratings were cut to Neutral after the deal (UBS, 2026-10-21), and price targets of $38 from Goldman and Cantor predate the offer."
-    ],
-    "setup_quality": 3,
-    "summary": "Strong fundamentals headlines and top RS, but the stock is effectively pinned to Salesforce's $47.50 cash takeover price, with volume at half of normal and a 10-day range of 0.5%. A takeover-driven spike with no free-floating growth breakout makes it a poor momentum setup."
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": -0.018,
-   "price": 265.27,
-   "r12m": 1.4446594783890885,
-   "r3m": 0.475443573057456,
-   "rs": 99,
-   "symbol": "GKOS",
-   "name": "Glaukos Corporation",
-   "held": true,
-   "card": {
-    "business": "Glaukos Corporation (GKOS) is a US-listed ophthalmic company with products and pipeline in glaucoma and corneal treatments, including iDose TR and Epioxa, plus a licensed retinal program (RO-104).",
-    "catalysts": [
-     "Price trading 1.8% below 52-week high at 265.27 with 50-day average 24.4% and 200-day average 67.3% below price.",
-     "Analyst price target raises continue, most recently Needham to $300 on 2026-12-09.",
-     "Pipeline news flow from iDose TR and Epioxa programs and the RO-104 license."
-    ],
-    "growth_facts": [
-     "Q3 2026 revenue of $211.0 million exceeded the FactSet consensus estimate of $168.0 million (reported 2026-10-28).",
-     "Full-year 2026 net sales guidance raised to $775 million to $785 million, surpassing analyst expectations (2026-10-28).",
-     "Price up 144.5% over 12 months and 110.0% over 6 months; RS percentile 99.",
-     "Positive Phase 4 topline results for iDose TR with cataract surgery (2026-10-09) and positive three-year Epioxa Phase 3 extension results (2026-10-07).",
-     "Exclusive license with RevOpsis Therapeutics for RO-104, a tri-specific biologic for retinal diseases (2026-10-08)."
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Multiple insider share sales: an insider sold about $10.6 million (2026-11-04), President and COO Joseph E. Gilliam sold 44,917 shares (2026-11-12), and a Form 144 for 180,000 shares was filed (2026-11-18).",
-     "5-day volume is only 0.7 times normal, so recent buying volume is light.",
-     "The next earnings date is not stated in the material; the Q3 report was on 2026-10-28, so timing of a gap risk cannot be confirmed from the material.",
-     "Industry group strength is not stated in the material."
-    ],
-    "setup_quality": 8,
-    "summary": "Leader near its 52-week high with 99 RS, accelerating Q3 revenue well above consensus, raised guidance, and steady target raises, with a tight 5.0% 10-day range. Offsets are recent insider selling, light volume in the last five days, and no confirmed earnings date or industry-group data in the mater"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": 0.0,
-   "price": 6.01,
-   "r12m": 0.660220994475138,
-   "r3m": 1.0511945392491464,
-   "rs": 99,
-   "symbol": "BMBL",
-   "name": "Bumble Inc. Class A Common Stock",
-   "held": false,
-   "card": {
-    "business": "Bumble Inc. (BMBL) operates a dating app platform. Per the headlines, the company agreed in October 2026 to be acquired by Ithaca Holdings in an all-cash $1.3 billion deal at $6.05 per share, and its Q3 2026 revenue and net income declined on falling paying users.",
-    "catalysts": [
-     "Pending all-cash acquisition by Ithaca Holdings at $6.05 per share, announced 2026-10-13; the stock trades pinned just below that price."
-    ],
-    "growth_facts": [
-     "Q3 2026 results (reported 2026-11-05): revenue and net income declined, citing a decrease in paying users.",
-     "RBC (2026-08-09) said the turnaround is likely delayed until 2027 due to persistent declines in paying users and higher marketing expenses.",
-     "Citigroup raised its price target from $3.20 to $6.05 on 2026-11-22.",
-     "UBS cut its price target to $3 from $4.50 on 2026-08-12 with a Neutral rating; RBC cut its target to $4 from $5 on 2026-08-07."
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Price action is a merger-arb pin, not a momentum breakout: 1m return +0.7% with a 10-day range of 0.5% and volume at 0.4x normal over 5 days.",
-     "Declining revenue and net income with falling paying users, so earnings are not accelerating.",
-     "Law firm investigations into the fairness of the $6.05 per share deal (2026-10-14).",
-     "Deal-completion risk and a takeover-driven price ceiling that caps upside.",
-     "Hackers claim to hold data of 110 million Bumble users (2026-09-02)."
-    ],
-    "setup_quality": 2,
-    "summary": "BMBL shows a high relative-strength reading (99) and a flat, tight range at $6.01, but this reflects a pending $6.05 takeover pinned by the deal price rather than a leader breaking out on accelerating fundamentals. Revenue and earnings are declining, legal scrutiny and data-breach claims are present"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": -0.1319,
-   "price": 11.12,
-   "r12m": 1.5740740740740735,
-   "r3m": 0.43483870967741933,
-   "rs": 99,
-   "symbol": "BB",
-   "name": "BlackBerry Limited",
-   "held": false,
-   "card": {
-    "business": "BlackBerry Limited (BB) is a cybersecurity and embedded software company; its QNX division supplies operating system and safety software for automotive and industrial markets, and its AtHoc platform serves emergency notification.",
-    "catalysts": [
-     "Fiscal Q3 2027 results due December 17, 2026",
-     "QNX software-defined vehicle and physical AI/robotics push, with CES 2027 demos",
-     "Valeo smart camera platform partnership with QNX OS for Safety"
-    ],
-    "growth_facts": [
-     "RS percentile 99",
-     "12m price change +157.4%",
-     "6m price change +25.8%",
-     "3m price change +43.5%",
-     "1m price change +27.2%"
-    ],
-    "next_earnings_date": "2026-12-17",
-    "risks": [
-     "Earnings on December 17, 2026, about 8 days away, creating gap risk",
-     "No sales or earnings growth figures provided in the material, so acceleration cannot be verified",
-     "Volume only 1.2x normal over 5 days, not a clear heavy-volume breakout signal",
-     "10-day range of 24.4% is not a tight base",
-     "Stock is 13.2% below its 52-week high, so it is not at a new high"
-    ],
-    "setup_quality": 6,
-    "summary": "BB is a strong relative-strength leader with a 12-month gain of 157.4%, trading above its 50- and 200-day averages and near a 20-day high after rebounding from 7.77. Positives are QNX product and partnership news. However, earnings on December 17 are about eight days out, creating gap risk; sales an"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": -0.0669,
-   "price": 87.0,
-   "r12m": 1.9845626072041167,
-   "r3m": 0.3229927007299269,
-   "rs": 99,
-   "symbol": "ECO",
-   "name": "Okeanis Eco Tankers Corp.",
-   "held": false,
-   "card": {
-    "business": "Okeanis Eco Tankers Corp. (ECO), a US-listed tanker shipping company; headlines reference Suezmax tankers and dividends.",
-    "catalysts": [
-     "Analyst upgrades and raised price targets in Oct-Nov 2026",
-     "Stock closed at a fresh high of 87.00 on the last close after a rebound from 79.99"
-    ],
-    "growth_facts": [
-     "Price 87.00, 6.7% below 52-week high and 246.2% above 52-week low",
-     "RS percentile 99; 1m +13.9%, 3m +32.3%, 6m +110.7%, 12m +198.5%",
-     "Trading 6.1% above 50-day average and 53.5% above 200-day average",
-     "Daily dollar volume about $67M; 5-day volume at 0.7x normal, so recent volume is light",
-     "10-day range 8.1%"
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Vessel Nissos Sifnos struck by drone in Black Sea (2026-07-30), limited damage",
-     "Extended run-up of 198.5% over 12 months raises pullback risk",
-     "Light recent volume (0.7x normal) on the latest move",
-     "No earnings date provided in the material; next earnings date not stated"
-    ],
-    "setup_quality": 7,
-    "summary": "ECO is a strong relative-strength leader near its 52-week high with analyst upgrades and rising targets, and no takeover or dilution issues in the headlines. The setup is held back by an unstated earnings date, no clear accelerating sales or earnings figures in the material, and light recent volume."
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": -0.0375,
-   "price": 223.47,
-   "r12m": 1.6018162766329027,
-   "r3m": 0.2936783605418547,
-   "rs": 99,
-   "symbol": "OKTA",
-   "name": "Okta, Inc. Class A Common Stock",
-   "held": false,
-   "card": {
-    "business": "Okta, Inc. (OKTA) is a US-listed identity and access management software company. Its platform includes the Okta Integration Network, which partners such as Barndoor and Akeyless build on.",
-    "catalysts": [
-     "Fiscal Q3 beat with Q4 and FY2027 guidance issued, as reported 2026-12-01.",
-     "Broad analyst price-target increases in the weeks after earnings.",
-     "Partner integrations expanding the platform (Barndoor Cross App Access, Akeyless secrets rotation, Qualys mROC alliance)."
-    ],
-    "growth_facts": [
-     "Fiscal Q3 earnings and revenue both increased, per the 2026-12-01 headline; no figures are given.",
-     "Price 223.47 is 3.7% below the 52-week high and 255.1% above the 52-week low.",
-     "12-month return +160.2%, 6-month +86.3%, 3-month +29.4%, 1-month +32.5%.",
-     "Relative strength percentile 99.",
-     "Price is 9.5% above the 50-day average and 61.0% above the 200-day average."
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Okta identified potential links between the Inception group and the ShinyHunters hacking collective (2026-11-25), a security-reputation overhang.",
-     "Price is 9.5% above the 50-day average and 61% above the 200-day average, so it is extended and vulnerable to a sharp pullback.",
-     "10-day range of 15.2% is wide for a tight base.",
-     "The stock has risen about 160% over 12 months, so a sharp reversal would be costly against a stop-loss.",
-     "Next earnings date is not stated in the material; the last report was 2026-12-01, so timing risk is not established from the data given."
-    ],
-    "setup_quality": 7,
-    "summary": "Okta is a top-ranked relative-strength leader (RS 99) that is 3.7% below its 52-week high, with strong post-earnings analyst support and a 1.3x volume pickup. The setup is good but not clean: the stock is extended above its moving averages, the 10-day range is wide, and the security-related hacker-l"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": -0.0196,
-   "price": 107.81,
-   "r12m": 1.5872330213582915,
-   "r3m": 0.37302598064187475,
-   "rs": 99,
    "symbol": "KNSA",
+   "rs": 99,
+   "price": 110.89,
+   "from_high": 0.0,
+   "r3m": 0.4499215481171548,
+   "r12m": 1.6688327316486165,
    "name": "Kiniksa Pharmaceuticals International, plc Class A Ordinary Shares",
    "held": false,
    "card": {
@@ -1345,50 +967,297 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": 0.0,
-   "price": 471.11,
-   "r12m": 1.36929189297928,
-   "r3m": 0.40587884213667547,
+   "symbol": "BRZE",
    "rs": 99,
-   "symbol": "PANW",
-   "name": "Palo Alto Networks, Inc. Common Stock",
+   "price": 46.71,
+   "from_high": 0.0,
+   "r3m": 0.9249948485472903,
+   "r12m": 0.5554445554445555,
+   "name": "Braze, Inc. Class A Common Stock",
    "held": false,
    "card": {
-    "business": "Palo Alto Networks, Inc. (PANW) is a US-listed cybersecurity company offering security products, AI security, and cloud security, with partnerships including NVIDIA, Google Cloud, and AWS.",
+    "business": "Braze, Inc. (BRZE) is a customer engagement platform; its Class A shares trade on NASDAQ. Per the headlines, Salesforce has agreed to acquire Braze in an all-cash deal valued at about $5.66 billion at $47.50 per share.",
     "catalysts": [
-     "Strong fiscal Q1 2026 beat on revenue and EPS, with the stock closing at a new high on 2026-12-03/04 range.",
-     "New AI agent security collaboration with NVIDIA using the NVIDIA Groq 3 LPX platform (2026-12-01).",
-     "Sovereign cloud consortium with AWS, NVIDIA, and Cognizant for US government-ready infrastructure (2026-12-01).",
-     "Post-quantum cryptography customer upgrade commitment following NSA guidance (2026-12-03).",
-     "Management presenting at Barclays 2026 Global Technology Conference on December 10, 2026."
+     "Pending Salesforce all-cash acquisition at $47.50 per share, which pins the price near the deal price.",
+     "Regulatory review: German Federal Cartel Office merger control proceeding listed 2026-11-22."
     ],
     "growth_facts": [
-     "Fiscal Q1 2026 revenue rose 39% year over year to $3.44 billion, with adjusted EPS of $1.05, both reported above analyst expectations (2026-12-02).",
-     "Price is 461.91, at its 52-week high (+0.0% from 52-week high) and +226.0% above its 52-week low.",
-     "Relative strength percentile is 99; 1-month return +31.9%, 3-month +39.2%, 6-month +65.4%, 12-month +143.3%.",
-     "Price is 25.1% above its 50-day average and 59.1% above its 200-day average.",
-     "Last 5 days traded about 1.5x normal volume; average daily dollar volume is $2,554M."
+     "Braze reported fiscal Q3 2026 results (dated 2026-12-08) that exceeded analyst expectations for both adjusted EPS and revenue.",
+     "Braze was named a Leader in the Q4 2026 Forrester Wave for Cross-Channel Marketing Hubs, with the highest score in Strategy.",
+     "Braze was named a Leader in the inaugural 2026 Gartner Magic Quadrant for Email Marketing Platforms.",
+     "Braze was named a Leader in the 2026 Gartner Magic Quadrant for Multichannel Marketing Hubs, its fourth consecutive year.",
+     "Braze signed a strategic collaboration with AWS to enhance AI-driven customer engagement (2026-09-29)."
     ],
     "next_earnings_date": "",
     "risks": [
-     "Former executive lawsuit alleging accounting fraud (2026-11-25), a legal and accounting risk.",
-     "Michael Burry publicly announced a short position in PANW (2026-12-02).",
-     "Price is extended, 25.1% above the 50-day average and 10-day range is 25.7%, so the stop-loss gap risk is elevated after a sharp one-day jump from 404.58 to 461.91.",
-     "Headlines show a PGA Tour sponsorship and conference appearances, which are not growth drivers.",
-     "Analyst price targets cited in the headlines (DZ Bank, BMO, Phillip at $418) sit at or below the current price."
+     "Price is pinned to the $47.50 takeover offer, so the stock behaves like a merger-arb instrument rather than a growth momentum leader; upside is capped.",
+     "Recent price gains largely reflect the Salesforce offer announced 2026-10-20, a takeover-driven move that momentum traders penalise.",
+     "Volume is well below normal: 5-day volume is 0.5x normal, which is not the heavy buying a breakout needs.",
+     "Deal-related legal scrutiny: Amparo Law Firm investigating deal fairness (2026-10-21); VPPA litigation involving Braze affirmed for Hearst (2026-11-30).",
+     "Analyst ratings were cut to Neutral after the deal (UBS, 2026-10-21), and price targets of $38 from Goldman and Cantor predate the offer."
     ],
-    "setup_quality": 6,
-    "summary": "PANW is a top-ranked momentum leader (RS 99) at a new 52-week high after a strong fiscal Q1 with 39% revenue growth and multiple AI and sovereign cloud catalysts, with heavy volume. Offsetting this are an accounting-fraud lawsuit, a public short from Michael Burry, and an extended price after a one-"
+    "setup_quality": 3,
+    "summary": "Strong fundamentals headlines and top RS, but the stock is effectively pinned to Salesforce's $47.50 cash takeover price, with volume at half of normal and a 10-day range of 0.5%. A takeover-driven spike with no free-floating growth breakout makes it a poor momentum setup."
    },
-   "card_date": "2026-12-04"
+   "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.0825,
-   "price": 57.83,
-   "r12m": 1.4873118279569892,
-   "r3m": 0.4778941988244312,
+   "symbol": "RSKD",
    "rs": 99,
+   "price": 10.31,
+   "from_high": -0.0593,
+   "r3m": 0.7269681742043552,
+   "r12m": 1.070281124497992,
+   "name": "Riskified Ltd.",
+   "held": false,
+   "card": {
+    "business": "Riskified Ltd. (RSKD) provides AI-powered fraud prevention and risk intelligence platform for e-commerce merchants, with integrations with payment and commerce partners.",
+    "catalysts": [
+     "Japan comprehensive partnership expanding international reach.",
+     "Agentic commerce exposure via OpenAI integration and AI agent fraud tools.",
+     "Raised full-year 2026 revenue guidance.",
+     "Analyst target increases after Q3 beat."
+    ],
+    "growth_facts": [
+     "Reported strong third-quarter 2026 results on 2026-11-11, exceeding analyst expectations for revenue and earnings, and raised full-year 2026 revenue guidance.",
+     "Third-quarter 2026 revenue and gross profit growth described as accelerating.",
+     "Price up 121.0% over 6 months and 123.2% over 12 months; RS percentile 99.",
+     "Analyst price targets raised: Truist to $14 (Buy), UBS to $10.50 (Neutral), Goldman Sachs to $9.00 (Sell), after Q3 results.",
+     "New catalysts: first comprehensive business partnership in Japan (2026-11-25); included as fraud prevention partner for OpenAI agentic commerce (2026-11-14); Spreedly partnership (2026-11-17); Agent Identity Risk Intelligence launch (2026-10-08)."
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Insider selling: director sold 531,100 shares for about $5.54 million (2026-12-06), plus further insider sales on 2026-12-03 and 2026-11-21.",
+     "Goldman Sachs maintains Sell rating.",
+     "Next earnings date not stated in the material; the Q3 report was on 2026-11-11, so timing is unknown.",
+     "Price stretched well above 50-day (+20.7%) and 200-day (+80.2%) averages.",
+     "Liquidity modest at about $21M per day; 5-day volume at 1.0x normal shows no heavy buying surge."
+    ],
+    "setup_quality": 7,
+    "summary": "RSKD is at a new 52-week high with RS 99, strong 3- and 6-month gains, accelerating Q3 revenue and raised guidance, and fresh AI-related partnerships giving a real catalyst. Setup is tight (10-day range 7.3%) but volume is only normal and insiders have been selling heavily, and the stock is extended"
+   },
+   "card_date": "2026-12-09"
+  },
+  {
+   "symbol": "BMBL",
+   "rs": 99,
+   "price": 6.0,
+   "from_high": -0.0017,
+   "r3m": 1.0134228187919465,
+   "r12m": 0.6483516483516483,
+   "name": "Bumble Inc. Class A Common Stock",
+   "held": false,
+   "card": {
+    "business": "Bumble Inc. (BMBL) operates a dating app platform. Per the headlines, the company agreed in October 2026 to be acquired by Ithaca Holdings in an all-cash $1.3 billion deal at $6.05 per share, and its Q3 2026 revenue and net income declined on falling paying users.",
+    "catalysts": [
+     "Pending all-cash acquisition by Ithaca Holdings at $6.05 per share, announced 2026-10-13; the stock trades pinned just below that price."
+    ],
+    "growth_facts": [
+     "Q3 2026 results (reported 2026-11-05): revenue and net income declined, citing a decrease in paying users.",
+     "RBC (2026-08-09) said the turnaround is likely delayed until 2027 due to persistent declines in paying users and higher marketing expenses.",
+     "Citigroup raised its price target from $3.20 to $6.05 on 2026-11-22.",
+     "UBS cut its price target to $3 from $4.50 on 2026-08-12 with a Neutral rating; RBC cut its target to $4 from $5 on 2026-08-07."
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Price action is a merger-arb pin, not a momentum breakout: 1m return +0.7% with a 10-day range of 0.5% and volume at 0.4x normal over 5 days.",
+     "Declining revenue and net income with falling paying users, so earnings are not accelerating.",
+     "Law firm investigations into the fairness of the $6.05 per share deal (2026-10-14).",
+     "Deal-completion risk and a takeover-driven price ceiling that caps upside.",
+     "Hackers claim to hold data of 110 million Bumble users (2026-09-02)."
+    ],
+    "setup_quality": 2,
+    "summary": "BMBL shows a high relative-strength reading (99) and a flat, tight range at $6.01, but this reflects a pending $6.05 takeover pinned by the deal price rather than a leader breaking out on accelerating fundamentals. Revenue and earnings are declining, legal scrutiny and data-breach claims are present"
+   },
+   "card_date": "2026-12-09"
+  },
+  {
+   "symbol": "AMPL",
+   "rs": 99,
+   "price": 18.99,
+   "from_high": -0.0655,
+   "r3m": 0.5240770465489564,
+   "r12m": 0.7046678635547574,
+   "name": "Amplitude, Inc. Class A Common Stock",
+   "held": false,
+   "card": {
+    "business": "Amplitude, Inc. (AMPL) is a digital analytics platform provider whose products are integrated into third-party AI and developer tooling, including DigitalOcean's Agent Learning and Data Services, and which recently launched AI-driven agent tools.",
+    "catalysts": [
+     "Launch of AI-driven agent tools and reported customer growth cited in analyst target updates (2026-11-06).",
+     "Integration with DigitalOcean's new Agent Learning and Data Services (2026-10-13).",
+     "Stock recently broke out from a 19-ish area to new highs after Q3 results, with 5-day volume only 1.1x normal."
+    ],
+    "growth_facts": [
+     "Q3 2026 revenue was $110.6 million with adjusted EPS of $0.04, reported 2026-11-04.",
+     "Analysts including Needham, UBS and BofA raised price targets after Q3 2026 results (2026-11-05).",
+     "Price 20.32 is at its 52-week high (+0.0% from high) and +262.2% above its 52-week low.",
+     "Relative strength percentile 99; 3-month return +64.0%, 6-month return +192.0%, 12-month return +82.1%.",
+     "Price is about 21.7% above its 50-day average and 88.0% above its 200-day average."
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Security incident on 2026-10-28 exposed a subset of customer contact data, including for Coinbase; this is an operational and reputational concern.",
+     "Named in a privacy class action lawsuit over alleged unauthorized data tracking on nba.com (2026-08-07).",
+     "Insider sale worth about $3.9 million reported 2026-09-10.",
+     "Q3 adjusted EPS of $0.04 is thin; earnings quality and profitability are not clearly accelerating from the material given.",
+     "Trading volume of $33M per day is modest for a momentum name, and the 10-day range of 16.4% is wide rather than tight."
+    ],
+    "setup_quality": 6,
+    "summary": "AMPL is a relative-strength leader (RS 99) trading at its 52-week high after a strong run and positive post-Q3 analyst target raises, with a real AI-agent catalyst. However, the stock is extended from its averages, volume is modest, the 10-day range is not tight, earnings growth is thin, and there a"
+   },
+   "card_date": "2026-12-09"
+  },
+  {
+   "symbol": "SG",
+   "rs": 99,
+   "price": 13.32,
+   "from_high": -0.0744,
+   "r3m": 0.970414201183432,
+   "r12m": 1.0460829493087558,
+   "name": "Sweetgreen, Inc.",
+   "held": false,
+   "card": {
+    "business": "Sweetgreen, Inc. (SG) operates a fast-casual restaurant chain; recent news covers new menu launches (Pawnee Wraps), AI-agent ordering, and new restaurant openings such as Emeryville.",
+    "catalysts": [
+     "AI-agent ordering launch (Claude and ChatGPT) on 2026-11-18",
+     "Pawnee Wraps menu launch with NBC on 2026-12-03",
+     "New Emeryville location opened 2026-10-15 with grand opening 2026-11-17",
+     "Morgan Stanley Global Consumer & Retail Conference fireside chat"
+    ],
+    "growth_facts": [
+     "Price 13.50 with RS percentile 99",
+     "Returns: 1m +12.4%, 3m +100.9%, 6m +68.8%, 12m +101.8%",
+     "-6.2% from 52-week high; +187.2% above 52-week low",
+     "Trades 19.8% above 50-day average and 68.4% above 200-day average",
+     "Average daily traded value $56M; 5-day volume 1.1x normal"
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Robbins LLP investigation announced 2026-11-23 into whether officers and directors misled investors",
+     "Recent 20-day closes show pullback from 14.39 to 11.39 before rebound; price now below recent high",
+     "Volume is only modestly above normal, not a clear heavy-buying signal",
+     "Price targets from several firms (Morgan Stanley $8, TD Cowen $11, UBS $11 Neutral) sit at or below current price",
+     "Earnings growth history and sales acceleration not stated in material"
+    ],
+    "setup_quality": 5,
+    "summary": "Sweetgreen shows strong relative strength (RS 99) and a 100%+ three-month run, trading about 6% below its 52-week high with a 10-day range of 22%. However, the setup is mixed: volume is not heavy, recent news lacks a clear fundamental acceleration, a shareholder investigation has been announced, and"
+   },
+   "card_date": "2026-12-09"
+  },
+  {
+   "symbol": "ECO",
+   "rs": 99,
+   "price": 86.13,
+   "from_high": -0.0763,
+   "r3m": 0.2874439461883407,
+   "r12m": 1.9802768166089963,
+   "name": "Okeanis Eco Tankers Corp.",
+   "held": false,
+   "card": {
+    "business": "Okeanis Eco Tankers Corp. (ECO), a US-listed tanker shipping company; headlines reference Suezmax tankers and dividends.",
+    "catalysts": [
+     "Analyst upgrades and raised price targets in Oct-Nov 2026",
+     "Stock closed at a fresh high of 87.00 on the last close after a rebound from 79.99"
+    ],
+    "growth_facts": [
+     "Price 87.00, 6.7% below 52-week high and 246.2% above 52-week low",
+     "RS percentile 99; 1m +13.9%, 3m +32.3%, 6m +110.7%, 12m +198.5%",
+     "Trading 6.1% above 50-day average and 53.5% above 200-day average",
+     "Daily dollar volume about $67M; 5-day volume at 0.7x normal, so recent volume is light",
+     "10-day range 8.1%"
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Vessel Nissos Sifnos struck by drone in Black Sea (2026-07-30), limited damage",
+     "Extended run-up of 198.5% over 12 months raises pullback risk",
+     "Light recent volume (0.7x normal) on the latest move",
+     "No earnings date provided in the material; next earnings date not stated"
+    ],
+    "setup_quality": 7,
+    "summary": "ECO is a strong relative-strength leader near its 52-week high with analyst upgrades and rising targets, and no takeover or dilution issues in the headlines. The setup is held back by an unstated earnings date, no clear accelerating sales or earnings figures in the material, and light recent volume."
+   },
+   "card_date": "2026-12-09"
+  },
+  {
+   "symbol": "VIA",
+   "rs": 99,
+   "price": 43.05,
+   "from_high": -0.1057,
+   "r3m": 0.6331562974203337,
+   "r12m": 0.38960619754680437,
+   "name": "Via Transportation, Inc.",
+   "held": false,
+   "card": {
+    "business": "Via Transportation, Inc. (VIA), a US-listed company that went public in September 2025 and whose headlines reference transportation-related operations; the material given does not describe its products or markets in further detail.",
+    "catalysts": [
+     "Q3 2026 revenue beat versus the stated guidance range (reported 2026-11-09).",
+     "Deutsche Bank raised price target to $50 with Buy rating (2026-11-10).",
+     "Oppenheimer raised price target to $37 with Outperform rating (2026-10-20)."
+    ],
+    "growth_facts": [
+     "Q2 2026 revenue reported as $135.7 million with an adjusted loss of $0.01 per share (reported 2026-08-06).",
+     "Q3 2026 revenue reported as $143.5 million with an adjusted EPS of $0.00 per share (reported 2026-11-09).",
+     "Q3 2026 revenue guidance had projected a range of $137.6 million to $138.2 million (issued 2026-08-07); reported Q3 revenue of $143.5 million exceeded that range.",
+     "Price performance: 3m +62.2%, 6m +187.4%, 12m +30.4%, 1m +11.6%; RS percentile 99.",
+     "Analyst price targets raised: Oppenheimer to $30 then $37; Deutsche Bank to $35 then $50, both with positive ratings."
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Multiple securities class action lawsuits filed or expanded since May 2026 alleging misleading IPO registration statement and prospectus information, naming the CEO and CFO among eight individual defendants.",
+     "Investigations by several law firms into potential securities fraud and securities law violations.",
+     "CFO Clara Fain stepping down, with Alex Lavoie succeeding her in March 2027 (announced 2026-12-03).",
+     "Stock fell from about 48.14 to 41.52 over the last 20 closes before a partial rebound to 42.10; currently 12.5% below its 52-week high.",
+     "Shares trade near 42, well off the 50 Deutsche Bank target, but earnings near breakeven with no clear acceleration in the provided figures."
+    ],
+    "setup_quality": 3,
+    "summary": "VIA has very strong relative strength (RS 99) and a large 6-month gain, with recent analyst target increases and a Q3 revenue beat. However, the setup is weakened by an ongoing cluster of securities class action lawsuits tied to its IPO, a CFO departure, near-breakeven adjusted EPS, and a price that"
+   },
+   "card_date": "2026-12-09"
+  },
+  {
+   "symbol": "S",
+   "rs": 99,
+   "price": 32.11,
+   "from_high": -0.0466,
+   "r3m": 0.6208985360928825,
+   "r12m": 1.1579301075268815,
+   "name": "SentinelOne, Inc.",
+   "held": false,
+   "card": {
+    "business": "SentinelOne, Inc. (S) is a US-listed cybersecurity company offering endpoint security and threat detection solutions sold through channel partners, managed service providers, and integrations with other vendors.",
+    "catalysts": [
+     "Analyst price target increases following the earnings report",
+     "New channel partnership with Ingram Micro expanding sales reach to partners and MSPs",
+     "HPE Zerto integration adding threat detection to recovery-as-a-service offering",
+     "$300 million share repurchase authorization"
+    ],
+    "growth_facts": [
+     "Third-quarter fiscal 2027 results (reported 2026-12-03) showed revenue growth of 22% year-over-year",
+     "Authorized a new $300 million share repurchase program on 2026-12-03",
+     "Price target raised by BofA from $26 to $36 (2026-12-07), Wedbush from $27 to $36 with Outperform (2026-12-04), Jefferies from $26 to $30 with Buy (2026-11-30), Citizens from $25 to $28 (2026-11-23)",
+     "Price performance: 1m +50.4%, 3m +65.8%, 6m +104.6%, 12m +89.9%; RS percentile 99",
+     "Price 32.22 at 0.0% from 52-week high; 5-day volume x2.0 of normal; traded $306M/day"
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Next earnings date not stated in the material; the last report was 2026-12-03, so the next report is not expected imminently based on the given data, but this is unconfirmed",
+     "Only one growth figure (22% revenue growth) is provided; acceleration versus prior quarters is not stated",
+     "Sharp one-day move from 26.58 to 31.89 may reflect a spike that is extended from its base; the cause is not specified in the material",
+     "Price is extended well above 50-day (+32.8%) and 200-day (+70.1%) averages, raising pullback risk on a stop-loss basis",
+     "Sherritt International headlines in the feed are unrelated to SentinelOne and carry no bearing on this stock"
+    ],
+    "setup_quality": 7,
+    "summary": "SentinelOne is a top relative-strength leader (RS 99) trading at its 52-week high of 32.22 after a strong 12-month run of +89.9%, with a recent earnings beat showing 22% revenue growth, a $300M buyback, and multiple analyst target raises to $36. The stock is on heavy volume (2x normal) after a break"
+   },
+   "card_date": "2026-12-08"
+  },
+  {
    "symbol": "IBTA",
+   "rs": 99,
+   "price": 57.33,
+   "from_high": -0.0904,
+   "r3m": 0.4275398406374502,
+   "r12m": 1.548,
    "name": "Ibotta, Inc.",
    "held": false,
    "card": {
@@ -1417,12 +1286,48 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.0047,
-   "price": 122.65,
-   "r12m": 1.4510391686650679,
-   "r3m": 0.3432263717007995,
+   "symbol": "GMAB",
    "rs": 99,
+   "price": 57.23,
+   "from_high": -0.0452,
+   "r3m": 0.7756748371082842,
+   "r12m": 0.7917971195992484,
+   "name": "Genmab A/S ADS",
+   "held": false,
+   "card": {
+    "business": "Genmab A/S is a biotechnology company developing antibody therapies, including epcoritamab, petosemtamab and rinatabart sesutecan, and it receives DARZALEX (daratumumab) sales-related economics.",
+    "catalysts": [
+     "Phase 3 positive readouts for petosemtamab and rinatabart sesutecan provide potential new indications.",
+     "Abstracts for epcoritamab to be presented at the 2026 ASH Annual Meeting.",
+     "Petosemtamab collaboration with Incyte in KRAS G12D-mutated metastatic colorectal cancer (2026-10-24)."
+    ],
+    "growth_facts": [
+     "Nine-month 2026 results (reported 2026-11-05) showed revenue up 22% to $3.24 billion, with full-year guidance maintained.",
+     "Worldwide net trade sales of DARZALEX reached USD 4,239 million in Q3 2026 (reported 2026-10-13).",
+     "Phase 3 LiGeR-HN1 trial of petosemtamab plus pembrolizumab met both primary endpoints in first-line PD-L1 positive recurrent/metastatic head and neck squamous cell carcinoma (2026-10-28).",
+     "Phase 3 RAINFOL-02 trial of rinatabart sesutecan met primary and key secondary endpoints in platinum-resistant ovarian cancer (2026-10-23).",
+     "Price 56.67, 98 relative strength percentile, +71.5% over 3 months and +125.8% over 6 months, 5.5% below 52-week high."
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Epcoritamab U.S. regulatory submission for R-CHOP in newly diagnosed DLBCL is delayed following FDA feedback (2026-12-05), a fresh negative headline.",
+     "AlphaValue/Baader Europe downgraded Genmab to Reduce (2026-10-28).",
+     "Employee warrant exercise brought a capital increase of 164,828 shares (2026-11-11), a mild dilution element.",
+     "Recent volume is only x1.2 of normal over five days, not a heavy-buying signal.",
+     "No earnings date is stated in the material, so gap risk from an imminent report cannot be assessed."
+    ],
+    "setup_quality": 6,
+    "summary": "Genmab is a strong relative-strength leader with a 98 RS percentile, large multi-month gains and a tight 6.5% 10-day range just below its high, supported by sales growth of 22% and positive Phase 3 data. Offsetting this, the epcoritamab submission delay on 2026-12-05 is a fresh negative, the stock h"
+   },
+   "card_date": "2026-12-09"
+  },
+  {
    "symbol": "HNGE",
+   "rs": 99,
+   "price": 120.35,
+   "from_high": -0.0234,
+   "r3m": 0.3635848629050531,
+   "r12m": 1.4536187563710499,
    "name": "Hinge Health, Inc.",
    "held": false,
    "card": {
@@ -1454,48 +1359,83 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.1255,
-   "price": 42.1,
-   "r12m": 0.3038092288634253,
-   "r3m": 0.6217257318952234,
+   "symbol": "GKOS",
    "rs": 99,
-   "symbol": "VIA",
-   "name": "Via Transportation, Inc.",
+   "price": 250.89,
+   "from_high": -0.0713,
+   "r3m": 0.4725319873224556,
+   "r12m": 1.3132030241563708,
+   "name": "Glaukos Corporation",
    "held": false,
    "card": {
-    "business": "Via Transportation, Inc. (VIA), a US-listed company that went public in September 2025 and whose headlines reference transportation-related operations; the material given does not describe its products or markets in further detail.",
+    "business": "Glaukos Corporation (GKOS) is a US-listed ophthalmic company with products and pipeline in glaucoma and corneal treatments, including iDose TR and Epioxa, plus a licensed retinal program (RO-104).",
     "catalysts": [
-     "Q3 2026 revenue beat versus the stated guidance range (reported 2026-11-09).",
-     "Deutsche Bank raised price target to $50 with Buy rating (2026-11-10).",
-     "Oppenheimer raised price target to $37 with Outperform rating (2026-10-20)."
+     "Price trading 1.8% below 52-week high at 265.27 with 50-day average 24.4% and 200-day average 67.3% below price.",
+     "Analyst price target raises continue, most recently Needham to $300 on 2026-12-09.",
+     "Pipeline news flow from iDose TR and Epioxa programs and the RO-104 license."
     ],
     "growth_facts": [
-     "Q2 2026 revenue reported as $135.7 million with an adjusted loss of $0.01 per share (reported 2026-08-06).",
-     "Q3 2026 revenue reported as $143.5 million with an adjusted EPS of $0.00 per share (reported 2026-11-09).",
-     "Q3 2026 revenue guidance had projected a range of $137.6 million to $138.2 million (issued 2026-08-07); reported Q3 revenue of $143.5 million exceeded that range.",
-     "Price performance: 3m +62.2%, 6m +187.4%, 12m +30.4%, 1m +11.6%; RS percentile 99.",
-     "Analyst price targets raised: Oppenheimer to $30 then $37; Deutsche Bank to $35 then $50, both with positive ratings."
+     "Q3 2026 revenue of $211.0 million exceeded the FactSet consensus estimate of $168.0 million (reported 2026-10-28).",
+     "Full-year 2026 net sales guidance raised to $775 million to $785 million, surpassing analyst expectations (2026-10-28).",
+     "Price up 144.5% over 12 months and 110.0% over 6 months; RS percentile 99.",
+     "Positive Phase 4 topline results for iDose TR with cataract surgery (2026-10-09) and positive three-year Epioxa Phase 3 extension results (2026-10-07).",
+     "Exclusive license with RevOpsis Therapeutics for RO-104, a tri-specific biologic for retinal diseases (2026-10-08)."
     ],
     "next_earnings_date": "",
     "risks": [
-     "Multiple securities class action lawsuits filed or expanded since May 2026 alleging misleading IPO registration statement and prospectus information, naming the CEO and CFO among eight individual defendants.",
-     "Investigations by several law firms into potential securities fraud and securities law violations.",
-     "CFO Clara Fain stepping down, with Alex Lavoie succeeding her in March 2027 (announced 2026-12-03).",
-     "Stock fell from about 48.14 to 41.52 over the last 20 closes before a partial rebound to 42.10; currently 12.5% below its 52-week high.",
-     "Shares trade near 42, well off the 50 Deutsche Bank target, but earnings near breakeven with no clear acceleration in the provided figures."
+     "Multiple insider share sales: an insider sold about $10.6 million (2026-11-04), President and COO Joseph E. Gilliam sold 44,917 shares (2026-11-12), and a Form 144 for 180,000 shares was filed (2026-11-18).",
+     "5-day volume is only 0.7 times normal, so recent buying volume is light.",
+     "The next earnings date is not stated in the material; the Q3 report was on 2026-10-28, so timing of a gap risk cannot be confirmed from the material.",
+     "Industry group strength is not stated in the material."
     ],
-    "setup_quality": 3,
-    "summary": "VIA has very strong relative strength (RS 99) and a large 6-month gain, with recent analyst target increases and a Q3 revenue beat. However, the setup is weakened by an ongoing cluster of securities class action lawsuits tied to its IPO, a CFO departure, near-breakeven adjusted EPS, and a price that"
+    "setup_quality": 8,
+    "summary": "Leader near its 52-week high with 99 RS, accelerating Q3 revenue well above consensus, raised guidance, and steady target raises, with a tight 5.0% 10-day range. Offsets are recent insider selling, light volume in the last five days, and no confirmed earnings date or industry-group data in the mater"
    },
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.0351,
-   "price": 254.95,
-   "r12m": 1.3532398006276534,
-   "r3m": 0.5059066745422325,
+   "symbol": "BB",
    "rs": 99,
+   "price": 10.72,
+   "from_high": -0.1632,
+   "r3m": 0.42175066312997345,
+   "r12m": 1.4308390022675739,
+   "name": "BlackBerry Limited",
+   "held": false,
+   "card": {
+    "business": "BlackBerry Limited (BB) is a cybersecurity and embedded software company; its QNX division supplies operating system and safety software for automotive and industrial markets, and its AtHoc platform serves emergency notification.",
+    "catalysts": [
+     "Fiscal Q3 2027 results due December 17, 2026",
+     "QNX software-defined vehicle and physical AI/robotics push, with CES 2027 demos",
+     "Valeo smart camera platform partnership with QNX OS for Safety"
+    ],
+    "growth_facts": [
+     "RS percentile 99",
+     "12m price change +157.4%",
+     "6m price change +25.8%",
+     "3m price change +43.5%",
+     "1m price change +27.2%"
+    ],
+    "next_earnings_date": "2026-12-17",
+    "risks": [
+     "Earnings on December 17, 2026, about 8 days away, creating gap risk",
+     "No sales or earnings growth figures provided in the material, so acceleration cannot be verified",
+     "Volume only 1.2x normal over 5 days, not a clear heavy-volume breakout signal",
+     "10-day range of 24.4% is not a tight base",
+     "Stock is 13.2% below its 52-week high, so it is not at a new high"
+    ],
+    "setup_quality": 6,
+    "summary": "BB is a strong relative-strength leader with a 12-month gain of 157.4%, trading above its 50- and 200-day averages and near a 20-day high after rebounding from 7.77. Positives are QNX product and partnership news. However, earnings on December 17 are about eight days out, creating gap risk; sales an"
+   },
+   "card_date": "2026-12-09"
+  },
+  {
    "symbol": "SN",
+   "rs": 99,
+   "price": 248.93,
+   "from_high": -0.0579,
+   "r3m": 0.5311231393775371,
+   "r12m": 1.2808319589518051,
    "name": "SharkNinja, Inc.",
    "held": false,
    "card": {
@@ -1528,84 +1468,50 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": 0.0,
-   "price": 251.35,
-   "r12m": 0.7206325301204817,
-   "r3m": 0.47705235940530066,
+   "symbol": "PANW",
    "rs": 99,
-   "symbol": "QLYS",
-   "name": "Qualys, Inc. Common Stock",
+   "price": 455.87,
+   "from_high": -0.0323,
+   "r3m": 0.3467753847971875,
+   "r12m": 1.3336063475812643,
+   "name": "Palo Alto Networks, Inc. Common Stock",
    "held": false,
    "card": {
-    "business": "Qualys, Inc. (QLYS) is a US-listed provider of cloud-based security and compliance solutions; the headlines reference its Global mROC managed risk operations program, cryptographic discovery integrations with partners such as AppViewX, and a new AI-centred marketing strategy.",
+    "business": "Palo Alto Networks, Inc. (PANW) is a US-listed cybersecurity company offering security products, AI security, and cloud security, with partnerships including NVIDIA, Google Cloud, and AWS.",
     "catalysts": [
-     "Q3 2026 results beat-and-guide style reaction with analyst price target raises (RBC to $197, Jefferies to $235 from $185).",
-     "Management to participate in the 30th Annual UBS Global Technology and AI Conference in December 2026.",
-     "New AppViewX cryptographic discovery integration (2026-10-29)."
+     "Strong fiscal Q1 2026 beat on revenue and EPS, with the stock closing at a new high on 2026-12-03/04 range.",
+     "New AI agent security collaboration with NVIDIA using the NVIDIA Groq 3 LPX platform (2026-12-01).",
+     "Sovereign cloud consortium with AWS, NVIDIA, and Cognizant for US government-ready infrastructure (2026-12-01).",
+     "Post-quantum cryptography customer upgrade commitment following NSA guidance (2026-12-03).",
+     "Management presenting at Barclays 2026 Global Technology Conference on December 10, 2026."
     ],
     "growth_facts": [
-     "Q3 2026 revenue was $188.0 million, up 11% year-over-year (reported 2026-11-09).",
-     "Stock is +118.5% over 6 months and +67.1% over 12 months, with RS percentile 98.",
-     "Price 243.70 is at its 52-week high (+0.0% from 52-week high) and 219.8% above its 52-week low.",
-     "Price is 23.3% above the 50-day average and 70.5% above the 200-day average.",
-     "Last session's close of 243.70 jumped from 211.24 in the prior close in the 20-close series, a single-day gain of about 15%."
+     "Fiscal Q1 2026 revenue rose 39% year over year to $3.44 billion, with adjusted EPS of $1.05, both reported above analyst expectations (2026-12-02).",
+     "Price is 461.91, at its 52-week high (+0.0% from 52-week high) and +226.0% above its 52-week low.",
+     "Relative strength percentile is 99; 1-month return +31.9%, 3-month +39.2%, 6-month +65.4%, 12-month +143.3%.",
+     "Price is 25.1% above its 50-day average and 59.1% above its 200-day average.",
+     "Last 5 days traded about 1.5x normal volume; average daily dollar volume is $2,554M."
     ],
     "next_earnings_date": "",
     "risks": [
-     "Next earnings date is not stated in the material; the Q3 report was on 2026-11-09, so no imminent-earnings gap is confirmed but timing is unknown.",
-     "Recurring insider sales in Oct-Dec 2026 (values from $250,000 to $609,148).",
-     "William Blair maintained a Hold rating on 2026-12-03, and RBC keeps a Sector Perform rating.",
-     "The latest session's jump of about 15% on a volume figure of 0.9x normal over 5 days is a one-day spike rather than heavy accumulation; the 5-day volume is below normal.",
-     "10-day range of 23.7% indicates a fairly wide, not tight, price range."
+     "Former executive lawsuit alleging accounting fraud (2026-11-25), a legal and accounting risk.",
+     "Michael Burry publicly announced a short position in PANW (2026-12-02).",
+     "Price is extended, 25.1% above the 50-day average and 10-day range is 25.7%, so the stop-loss gap risk is elevated after a sharp one-day jump from 404.58 to 461.91.",
+     "Headlines show a PGA Tour sponsorship and conference appearances, which are not growth drivers.",
+     "Analyst price targets cited in the headlines (DZ Bank, BMO, Phillip at $418) sit at or below the current price."
     ],
     "setup_quality": 6,
-    "summary": "QLYS is a high-RS leader sitting at its 52-week high after a strong 6- and 12-month run, but the setup is weakened by a wide 10-day range, a one-day jump on below-normal 5-day volume, modest 11% revenue growth without stated acceleration, recurring insider selling, and a Hold rating; the next earnin"
+    "summary": "PANW is a top-ranked momentum leader (RS 99) at a new 52-week high after a strong fiscal Q1 with 39% revenue growth and multiple AI and sovereign cloud catalysts, with heavy volume. Offsetting this are an accounting-fraud lawsuit, a public short from Michael Burry, and an extended price after a one-"
    },
    "card_date": "2026-12-04"
   },
   {
-   "from_high": -0.0546,
-   "price": 56.67,
-   "r12m": 0.7854442344045369,
-   "r3m": 0.7151937046004844,
-   "rs": 98,
-   "symbol": "GMAB",
-   "name": "Genmab A/S ADS",
-   "held": false,
-   "card": {
-    "business": "Genmab A/S is a biotechnology company developing antibody therapies, including epcoritamab, petosemtamab and rinatabart sesutecan, and it receives DARZALEX (daratumumab) sales-related economics.",
-    "catalysts": [
-     "Phase 3 positive readouts for petosemtamab and rinatabart sesutecan provide potential new indications.",
-     "Abstracts for epcoritamab to be presented at the 2026 ASH Annual Meeting.",
-     "Petosemtamab collaboration with Incyte in KRAS G12D-mutated metastatic colorectal cancer (2026-10-24)."
-    ],
-    "growth_facts": [
-     "Nine-month 2026 results (reported 2026-11-05) showed revenue up 22% to $3.24 billion, with full-year guidance maintained.",
-     "Worldwide net trade sales of DARZALEX reached USD 4,239 million in Q3 2026 (reported 2026-10-13).",
-     "Phase 3 LiGeR-HN1 trial of petosemtamab plus pembrolizumab met both primary endpoints in first-line PD-L1 positive recurrent/metastatic head and neck squamous cell carcinoma (2026-10-28).",
-     "Phase 3 RAINFOL-02 trial of rinatabart sesutecan met primary and key secondary endpoints in platinum-resistant ovarian cancer (2026-10-23).",
-     "Price 56.67, 98 relative strength percentile, +71.5% over 3 months and +125.8% over 6 months, 5.5% below 52-week high."
-    ],
-    "next_earnings_date": "",
-    "risks": [
-     "Epcoritamab U.S. regulatory submission for R-CHOP in newly diagnosed DLBCL is delayed following FDA feedback (2026-12-05), a fresh negative headline.",
-     "AlphaValue/Baader Europe downgraded Genmab to Reduce (2026-10-28).",
-     "Employee warrant exercise brought a capital increase of 164,828 shares (2026-11-11), a mild dilution element.",
-     "Recent volume is only x1.2 of normal over five days, not a heavy-buying signal.",
-     "No earnings date is stated in the material, so gap risk from an imminent report cannot be assessed."
-    ],
-    "setup_quality": 6,
-    "summary": "Genmab is a strong relative-strength leader with a 98 RS percentile, large multi-month gains and a tight 6.5% 10-day range just below its high, supported by sales growth of 22% and positive Phase 3 data. Offsetting this, the epcoritamab submission delay on 2026-12-05 is a fresh negative, the stock h"
-   },
-   "card_date": "2026-12-09"
-  },
-  {
-   "from_high": -0.1548,
-   "price": 95.58,
-   "r12m": 2.0992217898832686,
-   "r3m": 0.044590163934426164,
-   "rs": 98,
    "symbol": "ORKA",
+   "rs": 99,
+   "price": 95.6,
+   "from_high": -0.1546,
+   "r3m": 0.04309874522640467,
+   "r12m": 2.0402289712195896,
    "name": "Oruka Therapeutics, Inc. Common Stock",
    "held": false,
    "card": {
@@ -1636,111 +1542,227 @@
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.081,
-   "price": 164.24,
-   "r12m": 1.4653257280096068,
-   "r3m": 0.4228536775534957,
-   "rs": 98,
-   "symbol": "KYMR",
-   "name": "Kymera Therapeutics, Inc. Common Stock",
+   "symbol": "CBRL",
+   "rs": 99,
+   "price": 67.43,
+   "from_high": -0.1209,
+   "r3m": 0.36885911490052803,
+   "r12m": 1.5944594074644098,
+   "name": "Cracker Barrel Old Country Store, Inc Common Stock",
    "held": false,
    "card": {
-    "business": "Kymera Therapeutics, Inc. (KYMR) is a clinical-stage biopharmaceutical company developing oral protein degraders; headlines reference KT-621 (oral STAT6 degrader for atopic dermatitis) and KT-579 (oral IRF5 degrader).",
+    "business": "Cracker Barrel Old Country Store, Inc. (CBRL) operates restaurants and retail stores, with recent activity centered on seasonal menus, holiday promotions, and merchandise such as the limited-edition 'Mom's Stocking' gift package.",
     "catalysts": [
-     "Positive KT-621 BROADEN2 Phase 2b data and analyst target increases toward $197-$200."
+     "Q1 fiscal 2027 beat and raised revenue guidance already reported on 2026-12-02",
+     "Holiday season promotions including 'Mom's Stocking' gift package and holiday menu items",
+     "Analyst price target increases through late 2026",
+     "Quarterly dividend of $0.25 per share declared 2026-10-07"
     ],
     "growth_facts": [
-     "Price 164.24 with RS percentile 98.",
-     "Returns: 1m +24.7%, 3m +42.3%, 6m +113.5%, 12m +146.5%.",
-     "Price is 8.1% below 52-week high and 141.0% above 52-week low.",
-     "Price is 26.7% above 50-day average and 55.9% above 200-day average.",
-     "Average daily traded value about $198M; 5-day volume is 1.1x normal."
+     "Q1 fiscal 2027 results (reported 2026-12-02) exceeded expectations and the company raised its full-year revenue guidance",
+     "Fiscal 2027 outlook was increased per the 2026-12-02 release",
+     "Price is 72.12, up 165.4% over 12 months and 100.4% over 6 months, with RS percentile 99",
+     "Price is 51.7% above the 200-day average and 7.8% above the 50-day average",
+     "Analyst price targets raised: UBS from $53 to $75 (Neutral, 2026-11-23); Citigroup from $46 to $52 (2026-12-04); UBS from $37 to $46 (2026-09-21)"
     ],
     "next_earnings_date": "",
     "risks": [
-     "Upsized $1.75B public offering closed 2026-11-25 (gross proceeds about $2.013B), indicating heavy dilution.",
-     "Offering priced in late November, with the stock's post-deal gain followed by a pullback from 178.72 to 164.24.",
-     "CEO sold 8,502 shares worth about $1.48M on 2026-12-01.",
-     "Sharp one-day jump after trial news (115.31 to 150.37) reflects event-driven spike rather than steady breakout.",
-     "No stated sales or earnings growth figures in the material."
+     "Current price of 72.12 is about 6% below the 52-week high, and the stock has pulled back from recent closes near 76.70",
+     "Next earnings date is not stated in the material; the last report was 2026-12-02 so a near-term report is unlikely to be imminent, but this is not confirmed",
+     "Volume is only 1.3x normal over 5 days, which is not a strong heavy-volume signal",
+     "Growth is partly driven by a large 6-12 month run-up, raising extension risk",
+     "Ongoing negative press on egg sourcing transparency from The Humane League (2026-11-10)"
     ],
-    "setup_quality": 5,
-    "summary": "Strong relative strength and momentum with analyst target raises, but the setup is clouded by a $1.75B dilutive offering, a post-news spike rather than a clean base, a pullback from recent highs, and an insider sale; no earnings date or growth figures are stated, so the setup is only moderate."
+    "setup_quality": 6,
+    "summary": "CBRL is a high relative-strength leader (RS 99, +165% over 12 months) that recently beat and raised guidance, with analyst target increases and holiday catalysts. The setup is a constructive uptrend but is slightly off highs with only modest volume expansion, and the next earnings date is not stated"
    },
    "card_date": "2026-12-09"
   },
   {
-   "from_high": -0.0128,
-   "price": 56.95,
-   "r12m": 0.390380859375,
-   "r3m": 0.6632593457943925,
+   "symbol": "QLYS",
    "rs": 98,
+   "price": 242.1,
+   "from_high": -0.0368,
+   "r3m": 0.4984217367085475,
+   "r12m": 0.6165865384615385,
+   "name": "Qualys, Inc. Common Stock",
+   "held": false,
+   "card": {
+    "business": "Qualys, Inc. (QLYS) is a US-listed provider of cloud-based security and compliance solutions; the headlines reference its Global mROC managed risk operations program, cryptographic discovery integrations with partners such as AppViewX, and a new AI-centred marketing strategy.",
+    "catalysts": [
+     "Q3 2026 results beat-and-guide style reaction with analyst price target raises (RBC to $197, Jefferies to $235 from $185).",
+     "Management to participate in the 30th Annual UBS Global Technology and AI Conference in December 2026.",
+     "New AppViewX cryptographic discovery integration (2026-10-29)."
+    ],
+    "growth_facts": [
+     "Q3 2026 revenue was $188.0 million, up 11% year-over-year (reported 2026-11-09).",
+     "Stock is +118.5% over 6 months and +67.1% over 12 months, with RS percentile 98.",
+     "Price 243.70 is at its 52-week high (+0.0% from 52-week high) and 219.8% above its 52-week low.",
+     "Price is 23.3% above the 50-day average and 70.5% above the 200-day average.",
+     "Last session's close of 243.70 jumped from 211.24 in the prior close in the 20-close series, a single-day gain of about 15%."
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Next earnings date is not stated in the material; the Q3 report was on 2026-11-09, so no imminent-earnings gap is confirmed but timing is unknown.",
+     "Recurring insider sales in Oct-Dec 2026 (values from $250,000 to $609,148).",
+     "William Blair maintained a Hold rating on 2026-12-03, and RBC keeps a Sector Perform rating.",
+     "The latest session's jump of about 15% on a volume figure of 0.9x normal over 5 days is a one-day spike rather than heavy accumulation; the 5-day volume is below normal.",
+     "10-day range of 23.7% indicates a fairly wide, not tight, price range."
+    ],
+    "setup_quality": 6,
+    "summary": "QLYS is a high-RS leader sitting at its 52-week high after a strong 6- and 12-month run, but the setup is weakened by a wide 10-day range, a one-day jump on below-normal 5-day volume, modest 11% revenue growth without stated acceleration, recurring insider selling, and a Hold rating; the next earnin"
+   },
+   "card_date": "2026-12-04"
+  },
+  {
+   "symbol": "OKTA",
+   "rs": 98,
+   "price": 208.56,
+   "from_high": -0.1017,
+   "r3m": 0.21886505756530883,
+   "r12m": 1.3892771222362241,
+   "name": "Okta, Inc. Class A Common Stock",
+   "held": false,
+   "card": {
+    "business": "Okta, Inc. (OKTA) is a US-listed identity and access management software company. Its platform includes the Okta Integration Network, which partners such as Barndoor and Akeyless build on.",
+    "catalysts": [
+     "Fiscal Q3 beat with Q4 and FY2027 guidance issued, as reported 2026-12-01.",
+     "Broad analyst price-target increases in the weeks after earnings.",
+     "Partner integrations expanding the platform (Barndoor Cross App Access, Akeyless secrets rotation, Qualys mROC alliance)."
+    ],
+    "growth_facts": [
+     "Fiscal Q3 earnings and revenue both increased, per the 2026-12-01 headline; no figures are given.",
+     "Price 223.47 is 3.7% below the 52-week high and 255.1% above the 52-week low.",
+     "12-month return +160.2%, 6-month +86.3%, 3-month +29.4%, 1-month +32.5%.",
+     "Relative strength percentile 99.",
+     "Price is 9.5% above the 50-day average and 61.0% above the 200-day average."
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Okta identified potential links between the Inception group and the ShinyHunters hacking collective (2026-11-25), a security-reputation overhang.",
+     "Price is 9.5% above the 50-day average and 61% above the 200-day average, so it is extended and vulnerable to a sharp pullback.",
+     "10-day range of 15.2% is wide for a tight base.",
+     "The stock has risen about 160% over 12 months, so a sharp reversal would be costly against a stop-loss.",
+     "Next earnings date is not stated in the material; the last report was 2026-12-01, so timing risk is not established from the data given."
+    ],
+    "setup_quality": 7,
+    "summary": "Okta is a top-ranked relative-strength leader (RS 99) that is 3.7% below its 52-week high, with strong post-earnings analyst support and a 1.3x volume pickup. The setup is good but not clean: the stock is extended above its moving averages, the 10-day range is wide, and the security-related hacker-l"
+   },
+   "card_date": "2026-12-09"
+  },
+  {
+   "symbol": "MGNI",
+   "rs": 98,
+   "price": 31.16,
+   "from_high": 0.0,
+   "r3m": 0.3231422505307855,
+   "r12m": 1.089872568745808,
+   "name": "Magnite, Inc. Common Stock",
+   "held": false,
+   "card": {
+    "business": "Magnite, Inc. (MGNI) operates a sell-side advertising platform for connected TV (CTV), video and streaming advertising, including its SpringServe video platform, with recent partnerships involving LG Ad Solutions, Gracenote, Comscore and OpenAI ChatGPT advertising.",
+    "catalysts": [
+     "Agreement to acquire Yospace, a dynamic ad insertion provider, to enhance CTV capabilities (2026-12-08)",
+     "Partnership with Gracenote to integrate content intelligence into CTV platform (2026-11-10)",
+     "Partnership with OpenAI alongside PubMatic to expand ChatGPT advertising (2026-11-02)",
+     "Three-year partnership extension with LG Ad Solutions keeping SpringServe as exclusive CTV video ad server (2026-10-14)",
+     "Expanded Comscore partnership for predictive audience tools in SpringServe (2026-10-28)"
+    ],
+    "growth_facts": [
+     "Q3 2026 revenue of $204.2 million, reported 2026-11-04, exceeding the high end of guidance",
+     "Contribution ex-TAC grew 20% year-over-year in Q3 2026, exceeding the high end of guidance range",
+     "Stock up 106.8% over 6 months and 110.4% over 12 months; relative strength percentile 98",
+     "Price at 30.25, at its 52-week high (+0.0% from high) and 170.1% above 52-week low",
+     "Analyst price targets raised in November and December 2026 (Craig-Hallum to $35, BTIG to $33, B. Riley to $32, Wells Fargo to $23 with Equal-Weight rating)"
+    ],
+    "next_earnings_date": "",
+    "risks": [
+     "Recent insider sale of shares worth approximately $275,916 (2026-11-12)",
+     "Wells Fargo maintains Equal-Weight rating, not a Buy",
+     "Yospace acquisition may add integration and dilution considerations not stated in the material",
+     "Next earnings date not stated in material; the last report was 2026-11-04, so timing relative to gap risk is unclear",
+     "Stock is extended about 18.2% above 50-day average and 56.3% above 200-day average"
+    ],
+    "setup_quality": 8,
+    "summary": "Magnite is a relative-strength leader at 98 percentile, trading at its 52-week high at 30.25 after a tight 10-day range of 13.2% and a recent beat-and-raise quarter, with multiple analyst target increases and a fresh CTV acquisition and partnership flow. Volume is only modestly elevated (5-day at 1."
+   },
+   "card_date": "2026-12-08"
+  },
+  {
    "symbol": "APPN",
+   "rs": 98,
+   "price": 55.34,
+   "from_high": -0.0407,
+   "r3m": 0.6243029057822131,
+   "r12m": 0.28578066914498157,
    "name": "Appian Corporation Class A Common Stock",
    "held": false,
    "card": {
-    "business": "Appian Corporation (APPN) provides a low-code enterprise platform for process automation and AI-driven orchestration, with offerings for public sector and defense (Appian Defense Cloud) and clinical trial operations via partnerships.",
-    "catalysts": [
-     "New AI agent control plane capabilities announced at Appian Europe (Nov 17, 2026), a product-level catalyst.",
-     "Expansion into clinical trial operations via PSI CRO partnership (Oct 28, 2026).",
-     "Defense and public sector wins (IL5 authorization, US Army deployment) supporting a government-AI theme.",
-     "CFO participation in two upcoming December 2026 investor conferences."
-    ],
+    "business": "Appian Corporation (APPN) provides an enterprise low-code process automation and AI orchestration platform, with notable public sector and defense exposure (Appian Defense Cloud, IL5 provisional authorization, US Army TACTMIS deployment).",
     "growth_facts": [
-     "Q3 2026 results reported Nov 5, 2026, highlighting growth in cloud and total subscription revenues.",
-     "Citigroup acknowledged the company's strong recent quarterly results while moving it to fourth place on its software favorites list.",
-     "Morgan Stanley raised its price target to $57 from $32 (Equalweight), and TD Cowen raised its target to $50 from $30 (Hold), both in early November 2026.",
-     "William Blair upgraded the stock to Outperform on 2026-11-06.",
-     "Appian Defense Cloud received IL5 Provisional Authorization to Operate, and the US Army fielded TACTMIS built on the platform (Oct 29, 2026)."
+     "Q3 2026 results reported on 2026-11-05 highlighted growth in cloud and total subscription revenues",
+     "Morgan Stanley raised price target to $57 from $32 on 2026-11-06 (Equalweight)",
+     "William Blair upgraded to Outperform on 2026-11-06",
+     "TD Cowen maintained Hold and raised price target to $50 from $30 on 2026-11-03",
+     "Citigroup moved Appian to fourth place on its software favorites list on 2026-11-30, while acknowledging strong recent quarterly results"
+    ],
+    "catalysts": [
+     "Appian Defense Cloud received IL5 Provisional Authorization to Operate from the US Department of War (2026-10-29)",
+     "US Army fielded TACTMIS built on Appian Defense Cloud (2026-10-29)",
+     "AI agent control plane capabilities announced at Appian Europe (2026-11-17)",
+     "Strategic partnership with PSI CRO for AI-driven clinical trial operations (2026-10-28)",
+     "CFO to participate in two investor conferences in December 2026 (announced 2026-12-01)"
+    ],
+    "risks": [
+     "Next earnings date not stated in the material; the Q3 report was on 2026-11-05, so no near-term gap date is confirmed",
+     "Volume is currently low: 5-day volume is 0.8x normal and daily traded value is $48M",
+     "Several analysts rate the stock Hold or Equalweight, and Citigroup ranked it lower despite strong results",
+     "Price has been choppy in the last 20 closes, dropping from 57.69 to 53.88 before recovering to 55.34",
+     "Growth rates for revenue and earnings acceleration are not quantified in the material"
     ],
     "next_earnings_date": "",
-    "risks": [
-     "Next earnings report date is not stated in the material; the most recent report was Nov 5, 2026, so the next date should be verified before entry.",
-     "Volume on the latest five sessions is 0.8x normal, not showing heavy buying into the high.",
-     "Stock has more than doubled over six months (+139.7%), so the move is extended relative to the 50-day (+22.7%) and 200-day (+81.2%) averages.",
-     "Citigroup ranked it lower on its favorites list, and TD Cowen and Morgan Stanley remain at Hold or Equalweight, so analyst support is mixed.",
-     "Daily dollar volume of $46M is modest, which may limit liquidity during fast stop-loss exits."
-    ],
-    "setup_quality": 7,
-    "summary": "APPN is at its 52-week high with RS 98 and a strong multi-month trend, supported by upgrades, raised targets, and AI and defense product news. The setup is tight, with a 10-day range of 11.6%. Weaknesses are low volume on the latest sessions, a stretched move above its long-term averages, and no con"
+    "setup_quality": 6,
+    "summary": "APPN is a high-RS leader (98) trading about 4% below its 52-week high with a tight 10-day range of 6.9% and strong multi-timeframe momentum, supported by defense authorizations, analyst upgrades and price target raises. However, volume is currently light at 0.8x normal, the earnings date is not stat"
    },
-   "card_date": "2026-12-03"
+   "card_date": "2026-12-10"
   },
   {
-   "from_high": 0.0,
-   "price": 50.04,
-   "r12m": 0.4276747503566334,
-   "r3m": 0.6597014925373135,
+   "symbol": "SYRE",
    "rs": 98,
-   "symbol": "AZTA",
-   "name": "Azenta, Inc.",
+   "price": 101.76,
+   "from_high": -0.0664,
+   "r3m": 0.1471085559688876,
+   "r12m": 1.938492636442391,
+   "name": "Spyre Therapeutics, Inc. Common Stock",
    "held": false,
    "card": {
-    "business": "Azenta, Inc. (AZTA) is a life sciences company offering sample management and gene synthesis/library services, including GENEWIZ capabilities, plus biospecimen management and secure data systems.",
-    "catalysts": [
-     "Exclusive licensing agreement with Elegen Corp. and acquisition of SynPlexity Inc. to expand GENEWIZ gene synthesis and library offerings (2026-10-30).",
-     "Management participation in the 9th Annual Evercore Healthcare Conference on November 30, 2026 (2026-11-17).",
-     "Analyst price target raise to $57 (2026-11-12)."
-    ],
+    "business": "Spyre Therapeutics, Inc. (SYRE) is a clinical-stage biopharma company with a pipeline including SPY003 (positive induction data reported), presenting clinical and preclinical data at UEGW 2026.",
     "growth_facts": [
-     "Q4 fiscal 2026 revenue grew 5% year over year (reported 2026-11-10).",
-     "Fiscal 2027 revenue guidance is $648 million to $660 million (2026-11-10).",
-     "Q3 fiscal 2026 revenue was $161 million (reported 2026-08-04).",
-     "Needham raised its price target from $37 to $57 and kept a Buy rating after the recent results (2026-11-12).",
-     "Full repayment of a $35 million vendor loan tied to the earlier B Medical Systems divestiture was announced (2026-09-04)."
+     "RS percentile 98",
+     "12-month price change +193.8%",
+     "6-month price change +35.5%",
+     "3-month price change +14.7%",
+     "1-month price change -6.6%"
+    ],
+    "catalysts": [
+     "Positive induction data for SPY003 reported with Q3 2026 results (2026-11-03)",
+     "Clinical and preclinical data presentations at UEGW 2026 in Barcelona (2026-10-19)",
+     "Deutsche Bank raised price target to $141 from $123 with Buy rating (2026-11-13)",
+     "UBS initiated coverage with Buy rating and $120 target (2026-10-12)",
+     "Investor conference participation through November and December 2026"
+    ],
+    "risks": [
+     "Net loss of $96.1 million in Q3 2026; no earnings growth shown",
+     "$350M common stock offering priced 2026-10-06 (dilution)",
+     "CFO sold 15,000 shares on 2026-12-01 and an insider sale worth about $3.13M was filed (2026-12-04)",
+     "Wedbush lowered price target to $120 from $123 (2026-11-04)",
+     "Recent 1-month decline of -6.6%; price has pulled back from high rather than breaking out"
     ],
     "next_earnings_date": "",
-    "risks": [
-     "Securities-claim investigations by multiple law firms (Rosen, Bronstein Gewirtz, Pomerantz) following the August 2026 CEO and director resignation.",
-     "Leadership instability: Martin Madaus appointed Interim President and CEO (2026-08-24).",
-     "Scopia Capital exited its stake (2026-08-19).",
-     "Revenue growth of 5% is modest for a momentum leader; no earnings acceleration is stated in the material.",
-     "Price is well above the 50-day (+20.7%) and 200-day (+67.9%) averages, so the move is extended."
-    ],
     "setup_quality": 5,
-    "summary": "AZTA is at a 52-week high with top relative strength (RS 98) and a tight 6.5% 10-day range on below-average volume, which fits the breakout pattern. However, the setup is weakened by modest 5% revenue growth, an unexplained CEO resignation with interim leadership, several securities-claim investigat"
+    "summary": "SYRE is a strong relative-strength leader (RS 98, 12-month +193.8%) trading about 6.6% below its 52-week high and above both moving averages, with a tight 10-day range and light recent volume. Positives include analyst target increases and clinical data news. Offsetting this are a net loss, a recent"
    },
-   "card_date": "2026-12-09"
+   "card_date": "2026-12-10"
   }
  ],
  "series": [
@@ -1766,7 +1788,7 @@
    "s_qqq": 997.02,
    "s_6040": 987.88,
    "s_equal": 973.54,
-   "s_trend": 971.44
+   "s_trend": 971.53
   },
   {
    "date": "2026-12-02",
@@ -1778,7 +1800,7 @@
    "s_qqq": 988.04,
    "s_6040": 990.06,
    "s_equal": 979.79,
-   "s_trend": 975.24
+   "s_trend": 975.32
   },
   {
    "date": "2026-12-03",
@@ -1790,7 +1812,7 @@
    "s_qqq": 993.17,
    "s_6040": 987.35,
    "s_equal": 982.63,
-   "s_trend": 970.79
+   "s_trend": 970.88
   },
   {
    "date": "2026-12-04",
@@ -1802,7 +1824,7 @@
    "s_qqq": 971.64,
    "s_6040": 985.0,
    "s_equal": 977.78,
-   "s_trend": 963.26
+   "s_trend": 963.35
   },
   {
    "date": "2026-12-08",
@@ -1814,22 +1836,42 @@
    "s_qqq": 958.01,
    "s_6040": 977.85,
    "s_equal": 970.41,
-   "s_trend": 948.32
+   "s_trend": 948.41
   },
   {
    "date": "2026-12-09",
-   "ai_before_costs": 981.83,
-   "ai_after_costs": 964.16,
-   "spy_after_costs": 966.96,
+   "ai_before_costs": 988.02,
+   "ai_after_costs": 970.35,
+   "spy_after_costs": 967.69,
    "fees_cum": 12.8346,
    "api_cum": 4.8353,
    "s_qqq": 969.72,
    "s_6040": 983.01,
    "s_equal": 977.53,
-   "s_trend": 948.32
+   "s_trend": 948.41
+  },
+  {
+   "date": "2026-12-10",
+   "ai_before_costs": 981.26,
+   "ai_after_costs": 961.88,
+   "spy_after_costs": 954.63,
+   "fees_cum": 13.9244,
+   "api_cum": 5.4628,
+   "s_qqq": 963.69,
+   "s_6040": 976.33,
+   "s_equal": 969.17,
+   "s_trend": 948.41
   }
  ],
  "trades": [
+  {
+   "date": "2026-12-10",
+   "symbol": "GKOS",
+   "side": "sell",
+   "amount_real_usd": 89.85,
+   "fee_real_usd": 1.0898,
+   "status": "stop-loss filled"
+  },
   {
    "date": "2026-12-02",
    "symbol": "APPN",
@@ -1920,6 +1962,343 @@
   }
  ],
  "log": [
+  {
+   "date": "2026-12-10",
+   "status": "ok",
+   "api_cost_usd": 0.6275,
+   "weights": {
+    "HAE": 0.1
+   },
+   "rationale": "The market is in a correction: indexes sit below key averages after a Fed hike, and breadth is weak. I stay about 90% in cash and add no new names until the indexes recover. I keep HAE, which is still acting like a leader near its high, with its stop unchanged at 120.",
+   "weights_before": {
+    "HAE": 0.1016
+   },
+   "drivers": [
+    {
+     "factor": "SPY and QQQ are below both their 50- and 200-day averages, only 46% of stocks are above their 200-day, and SPY fell 1.3% on Fed day",
+     "input": "prices",
+     "symbols": [
+      "SPY",
+      "QQQ"
+     ],
+     "effect": "lower"
+    },
+    {
+     "factor": "A Fed hike, a negative payrolls print, a widening high-yield spread and a rising VIX make a hostile backdrop for new breakouts",
+     "input": "economy",
+     "symbols": [
+      "SPY"
+     ],
+     "effect": "lower"
+    },
+    {
+     "factor": "HAE is holding near its high with a tight range on a down market day, so it keeps its position and its 120 stop",
+     "input": "prices",
+     "symbols": [
+      "HAE"
+     ],
+     "effect": "hold"
+    },
+    {
+     "factor": "GKOS broke down from 265 to 251 and is no longer held; I will not re-enter a failed setup",
+     "input": "portfolio",
+     "symbols": [
+      "GKOS"
+     ],
+     "effect": "lower"
+    },
+    {
+     "factor": "Most top-screen names are extended event spikes, takeover pins or dilutive biotechs, and churning small positions costs about 1% per side",
+     "input": "screen",
+     "symbols": [
+      "MRNA",
+      "SLS",
+      "MBX",
+      "NAVN",
+      "LIND",
+      "BRZE"
+     ],
+     "effect": "hold"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-07/",
+     "title": "Fed Decision Dec 9 and CPI, US Stocks This Week"
+    },
+    {
+     "url": "https://ca.investing.com/news/stock-market-news/fed-decision-and-cpi-key-economic-events-for-the-week-of-dec-811-2026-93CH-4999997",
+     "title": "Fed decision and CPI: key economic events for the week of Dec 8\u201311, 2026 By Investing.com"
+    },
+    {
+     "url": "https://www.marctomarket.com/2026/12/week-ahead-fed-to-hike-after-economy.html",
+     "title": "Week Ahead: Fed to Hike After Economy Loses Jobs and before Soft November Headline CPI - Marc to Market Marc Chandler on Global FX and Capital Markets"
+    },
+    {
+     "url": "https://daytradingtoolkit.com/market-insights/weekly-market-insights-december-7-11-2026",
+     "title": "Weekly Market Insights Dec 7-11: Fed, Broadcom and CPI"
+    },
+    {
+     "url": "https://helious.io/calendar/2026-12",
+     "title": "US Economic Calendar December 2026: Fed, Jobs, CPI, PPI"
+    },
+    {
+     "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026",
+     "title": "Stock Market Week Ahead (Dec 7-11): Fed Decision Wednesday, November CPI Thursday, Broadcom, Adobe and Costco Report"
+    },
+    {
+     "url": "https://www.alertachart.com/data/fomc-cpi-calendar",
+     "title": "FOMC, CPI & Jobs Report Dates 2026\u20132027: Next Release"
+    },
+    {
+     "url": "https://www.finflashapp.com/trending/stock-market-week-ahead-jobs-fed-hike-cpi",
+     "title": "Stock Market Week Ahead: Jobs, a Fed Hike and CPI in 7 Days \u2014 FinFlash"
+    },
+    {
+     "url": "https://www.marketsunpacked.com/2026/11/december-2026-economic-calendar-dates.html",
+     "title": "December 2026 economic calendar: the dates that will move markets, with live countdowns"
+    },
+    {
+     "url": "https://www.cnbc.com/quotes/HAE",
+     "title": "HAE: Haemonetics Corp - Stock Price, Quote and News - CNBC"
+    },
+    {
+     "url": "https://www.morningstar.com/stocks/xnys/hae/quote",
+     "title": "HAE Stock Price (XNYS) & Analyst Rating"
+    },
+    {
+     "url": "https://www.cnn.com/markets/stocks/HAE",
+     "title": "HAE Stock Quote Price and Forecast"
+    },
+    {
+     "url": "https://www.stocktitan.net/news/HAE/",
+     "title": "Haemonetics (HAE) Stock News & Updates"
+    },
+    {
+     "url": "https://www.marketbeat.com/instant-alerts/filing-haemonetics-corporation-hae-stock-goldman-sachs-group-inc-grows-position-2026-12-01/",
+     "title": "Haemonetics Corporation $HAE Stock: Goldman Sachs Group Inc. Grows Position"
+    },
+    {
+     "url": "https://investing.com/news/company-news/haemonetics-stock-hits-52week-low-at-701-amid-challenges-93CH-3816982",
+     "title": "Haemonetics stock hits 52-week low at $70.1 amid challenges"
+    }
+   ],
+   "economy": "- US 10-year Treasury yield (%): 5.01 on 2026-12-08 (change: 1 month +0.03, 3 months +0.06)\n- US 2-year Treasury yield (%): 4.83 on 2026-12-08 (change: 1 month +0.10, 3 months +0.27)\n- 10-year minus 2-year yield spread (points): 0.14 on 2026-12-09 (change: 1 month -0.11, 3 months -0.25)\n- Fed funds rate (%): 3.88 on 2026-11-01 (change: 1 month +0.00, 3 months +0.13)\n- US inflation (CPI, 12 months to 2026-11): 3.7%\n- US unemployment rate (%): 4.00 on 2026-11-01 (change: 1 month +0.00, 3 months -0.20)\n- High-yield bond spread (%): 3.60 on 2026-12-08 (change: 1 month +0.30, 3 months +0.90)\n- VIX volatility index: 20.73 on 2026-12-09 (change: 1 month +1.27, 3 months +2.89)",
+   "equity_real_usd": 981.26,
+   "trigger": "daily review",
+   "reasons": {
+    "HAE": "RS-96 medtech leader holding a tight 6% range just 1.7% under its 52-week high while the market fell, with CSL rollout and device approvals as catalysts."
+   },
+   "stops_set": {
+    "HAE": 120.0
+   },
+   "stop_fills": [
+    {
+     "symbol": "GKOS",
+     "side": "sell",
+     "filled_usd": 8736.0,
+     "price": 249.6,
+     "time": "2026-12-09T20:46:06.201687Z",
+     "status": "stop-loss filled",
+     "fee_real_usd": 1.0898,
+     "order_id": "31111024-aa19-43f7-bcab-5357b1d20da4"
+    }
+   ],
+   "screen": {
+    "liquid": 2721,
+    "passing": 424,
+    "breadth": 0.46306504961411243
+   },
+   "cards_written": 4,
+   "briefing": "I used all 3 searches. They didn't cover KOD, SLS, CDNA, XERS, NTSK, ATEX, XNCR, SLN or REPL, and they didn't return the actual Dec 9 Fed decision or this morning's CPI number. You'll need to check those directly.\n\n- [2026-12-09] The Fed was widely expected to raise rates by a quarter point at 2:00pm ET, followed by Chair Kevin Warsh's press conference and a new dot plot for 2027. Markets put only about a 4.4% chance on a half-point hike. I couldn't confirm the result. (Gotrade, citing CNBC; Investing.com) -> all US stocks, growth names\n- [2026-12-04] November payrolls fell by 6,000 against a forecast gain of about 90,000. Another 78,000 jobs were revised away from September and October. (DayTradingToolkit) -> rates, market\n- [2026-12-05] After the jobs report, traders expected two more hikes in 2027, down from three. (Regards of Wall Street) -> rates, growth valuations\n- [2026-12-10] November CPI came out at 8:30am ET (actual figure not retrieved). Forecasts were core +0.2% for the month and 2.9% for the year, after a hot October. (Investing.com) -> market direction\n- [2026-12-15 / 12-16] PPI comes out Dec 15 and retail sales Dec 16. (Helious calendar) -> rates, market\n- [2026-12-07] The week started cautious, with AI stocks and bitcoin already weak after chip stocks fell on an OpenAI-related report. A bank failure, the year's biggest, also hit the prior week. (DayTradingToolkit; Regards of Wall Street) -> semiconductors, AI leaders, banks\n- [2026-12-09] Broadcom and Adobe reported after the close. Broadcom's AI chip forecast was the week's key read on AI demand. Costco reports Dec 10 after the close. (Regards of Wall Street) -> AVGO, ADBE, COST, AI theme\n- [2026-12-08] The SpaceX 180-day lock-up ended, freeing about 797.6 million shares. (Regards of Wall Street) -> SpaceX, newly listed stocks\n\nHAE (holding)\n- [2026-12-01] HAE opened at $120.53. Its 52-week range is $51 to $132. (MarketBeat) -> HAE\n- [2026-11-18] HAE received a European approval (CE Mark) for its VASCADE MVP XL vein-closure device. (PR Newswire via Morningstar) -> HAE\n- [2026-11-16] Citizens raised its HAE price target to $144 from $115. (TipRanks via CNN) -> HAE\n- [2026-11-05] HAE released fiscal Q2 2027 results. Mizuho raised its target to $165 and Citi to $149 on Nov 6. (PR Newswire; TipRanks via CNBC) -> HAE\n- [2026-10-08] HAE rose 15.8% after CSL Plasma said it would roll out Haemonetics devices by the end of 2027. (TipRanks via CNN) -> HAE\n\nMRNA (candidate)\n- [2026-12-03] Deutsche Bank cut MRNA from Hold to Sell with a $175 target, and the stock fell 3.4% that afternoon. (Investing.com) -> MRNA\n- [2026-12-02] MRNA rose 5.9% to close at $252.67, about 8.6 times its 2025 close. That day Germany gave the first dose of its combined COVID and flu vaccine, and the company reaffirmed 2026 revenue growth guidance of 15\u201325%. (24/7 Wall St.; Investing.com) -> MRNA\n- [late Dec 2026] A filing is planned this month for its melanoma cancer vaccine with Merck, which cut recurrence or death by 42% in a late-stage trial. A mid-stage kidney cancer readout may come around year-end. (Yahoo Finance; 24/7 Wall St.) -> MRNA, MRK\n- [2026-12-04] MRNA lost about $2.9B on operations over the 12 months to September, and its business is highly seasonal. (Yahoo Finance) -> MRNA\n- [2026-11-30] MRNA had at least 27 daily gains of 6.6% or more in the past year, so swings are very large. (Trefis) -> MRNA\n\nGaps\n- No news found for KOD, SLS, CDNA, XERS, NTSK, ATEX, XNCR, SLN or REPL. Their earnings dates, offerings and trial readouts weren't checked, and small biotechs often sell new shares right after a stock jumps.\n- No market breadth data or leading-industry rankings were retrieved.",
+   "briefing_status": "ok",
+   "searches": 3,
+   "samples": [
+    {
+     "status": "ok",
+     "weights": {
+      "HAE": 0.1
+     },
+     "stops": {
+      "HAE": 120.0
+     },
+     "rationale": "The market is in a correction: indexes sit below key averages after a Fed hike, and breadth is weak. I stay about 90% in cash and add no new names until the indexes recover. I keep HAE, which is still acting like a leader near its high, with its stop unchanged at 120.",
+     "drivers": [
+      {
+       "factor": "SPY and QQQ are below both their 50- and 200-day averages, only 46% of stocks are above their 200-day, and SPY fell 1.3% on Fed day",
+       "input": "prices",
+       "symbols": [
+        "SPY",
+        "QQQ"
+       ],
+       "effect": "lower"
+      },
+      {
+       "factor": "A Fed hike, a negative payrolls print, a widening high-yield spread and a rising VIX make a hostile backdrop for new breakouts",
+       "input": "economy",
+       "symbols": [
+        "SPY"
+       ],
+       "effect": "lower"
+      },
+      {
+       "factor": "HAE is holding near its high with a tight range on a down market day, so it keeps its position and its 120 stop",
+       "input": "prices",
+       "symbols": [
+        "HAE"
+       ],
+       "effect": "hold"
+      },
+      {
+       "factor": "GKOS broke down from 265 to 251 and is no longer held; I will not re-enter a failed setup",
+       "input": "portfolio",
+       "symbols": [
+        "GKOS"
+       ],
+       "effect": "lower"
+      },
+      {
+       "factor": "Most top-screen names are extended event spikes, takeover pins or dilutive biotechs, and churning small positions costs about 1% per side",
+       "input": "screen",
+       "symbols": [
+        "MRNA",
+        "SLS",
+        "MBX",
+        "NAVN",
+        "LIND",
+        "BRZE"
+       ],
+       "effect": "hold"
+      }
+     ],
+     "cost_usd": 0.2508,
+     "detail": ""
+    },
+    {
+     "status": "ok",
+     "weights": {
+      "HAE": 0.1
+     },
+     "stops": {
+      "HAE": 120.0
+     },
+     "rationale": "The indexes sit below key averages, breadth is under 50%, and the Fed and CPI outcomes are uncertain, so I stay about 90% in cash after GKOS stopped out. I keep HAE, which is holding a tight base near its high with its stop at 120. I will add leaders such as XERS or CDNA only once the market regains its averages.",
+     "drivers": [
+      {
+       "factor": "SPY and QQQ are below both their 50-day and 200-day averages, and only 46% of stocks are above their 200-day average, so the market is still in a correction.",
+       "input": "prices",
+       "symbols": [
+        "SPY",
+        "QQQ"
+       ],
+       "effect": "lower"
+      },
+      {
+       "factor": "The Dec 9 Fed hike result and today's CPI number are unconfirmed, while high-yield spreads have widened 0.9 points in 3 months and the VIX is rising.",
+       "input": "economy",
+       "symbols": [
+        "SPY"
+       ],
+       "effect": "lower"
+      },
+      {
+       "factor": "GKOS dropped from 265 to 251 and was stopped out, a reminder that breakouts are failing in this tape.",
+       "input": "portfolio",
+       "symbols": [
+        "GKOS"
+       ],
+       "effect": "lower"
+      },
+      {
+       "factor": "HAE is acting well, with a tight 10-day range just under its 52-week high and the existing 120 stop protecting the small gain.",
+       "input": "prices",
+       "symbols": [
+        "HAE"
+       ],
+       "effect": "hold"
+      },
+      {
+       "factor": "Many screen leaders are extended, takeover-pinned, or one-day biotech spikes with share offerings, so few setups are clean enough to justify trading costs now.",
+       "input": "screen",
+       "symbols": [
+        "MRNA",
+        "SLS",
+        "MBX",
+        "NAVN",
+        "LIND",
+        "BRZE",
+        "BMBL",
+        "SLN"
+       ],
+       "effect": "hold"
+      }
+     ],
+     "cost_usd": 0.0384,
+     "detail": ""
+    },
+    {
+     "status": "ok",
+     "weights": {
+      "HAE": 0.1
+     },
+     "stops": {
+      "HAE": 120.0
+     },
+     "rationale": "The market remains in a correction, with both main indexes below their averages, weak breadth and an unresolved Fed and CPI backdrop, so I stay about 90% in cash. I keep HAE, which is acting well near its high with a firm stop at 120. I add no new buys until the indexes recover their 50-day averages and breakouts start working again.",
+     "drivers": [
+      {
+       "factor": "SPY and QQQ are below both their 50-day and 200-day averages, and only 46% of stocks are above their 200-day average.",
+       "input": "prices",
+       "symbols": [
+        "SPY",
+        "QQQ"
+       ],
+       "effect": "lower"
+      },
+      {
+       "factor": "The Fed hike was expected on Dec 9 and November CPI landed today; neither result was retrieved. High-yield spreads are widening and VIX is rising.",
+       "input": "economy",
+       "symbols": [
+        "SPY",
+        "QQQ"
+       ],
+       "effect": "lower"
+      },
+      {
+       "factor": "HAE is holding near its high in a 6% ten-day range, while GKOS broke down and left the portfolio.",
+       "input": "portfolio",
+       "symbols": [
+        "HAE",
+        "GKOS"
+       ],
+       "effect": "hold"
+      },
+      {
+       "factor": "Many top screen names are takeover-pinned (SLN, BRZE, BMBL, LIND), one-day news spikes with offerings (MBX, SLS), or extended on light volume, so few setups are clean.",
+       "input": "screen",
+       "symbols": [
+        "SLN",
+        "BRZE",
+        "BMBL",
+        "LIND",
+        "MBX",
+        "SLS",
+        "XERS"
+       ],
+       "effect": "hold"
+      }
+     ],
+     "cost_usd": 0.0356,
+     "detail": ""
+    }
+   ],
+   "cost_split": {
+    "analyst": 0.002842,
+    "research": 0.269988,
+    "searches": 0.03,
+    "decisions": 0.324713
+   }
+  },
   {
    "date": "2026-12-09",
    "status": "ok",
