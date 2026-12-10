@@ -8,14 +8,14 @@ Results restated as if $1,000 had been invested.
 
 | | AI strategy | Buy and hold SPY |
 |---|---|---|
-| Return before costs | -1.20% | -3.06% |
+| Return before costs | -1.82% | -3.10% |
 | Trading fees (modelled) | $12.83 | $2.00 |
 | Claude API cost (measured) | $4.84 | $0.00 |
 | Other costs | $0.00 | $0.00 |
-| Gain after all costs | -$29.67 (-2.97%) | -$32.61 (-3.26%) |
-| Worst fall from a peak | -1.59% | -3.87% |
+| Gain after all costs | -$35.84 (-3.58%) | -$33.04 (-3.30%) |
+| Worst fall from a peak | -1.82% | -3.87% |
 
-**Verdict so far: the AI is AHEAD of buy-and-hold by $2.95 after all costs.**
+**Verdict so far: the AI is BEHIND buy-and-hold by $2.80 after all costs.**
 
 Days since start: 26 - AI decisions made: 7 - API budget used: $4.84 of $60.00.
 
@@ -29,8 +29,8 @@ Simple rules on the same days, prices and fees (no AI cost):
 |---|---|
 | Buy and hold QQQ (Nasdaq-100) | -$30.28 (-3.03%) |
 | 60% SPY / 40% IEF | -$16.99 (-1.70%) |
-| Equal weight, 8 ETFs | -$22.41 (-2.24%) |
-| Trend rule (above 200-day average) | -$51.59 (-5.16%) |
+| Equal weight, 8 ETFs | -$22.45 (-2.24%) |
+| Trend rule (above 200-day average) | -$51.75 (-5.17%) |
 
 Last decision (2026-12-09): GKOS 10%, HAE 10%.
 
