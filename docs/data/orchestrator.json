@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10 15:30 UTC",
+ "updated_at": "2026-12-11 15:31 UTC",
  "names": {
   "sp500_trend": "S&P 500 trend",
   "nasdaq_trend": "Nasdaq-100 trend",
@@ -325,20 +325,20 @@
  },
  "started": true,
  "start_date": "2026-12-08",
- "today": "2026-12-10",
+ "today": "2026-12-11",
  "regime": "bear",
  "regime_label": "Downtrend",
  "features": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "regime": "bear",
-  "spy_vs_50d": -0.0353,
-  "spy_vs_200d": -0.0113,
-  "spy_vol_20d": 0.2651,
-  "spy_from_52w_high": -0.0697,
-  "spy_3m": -0.0413,
-  "qqq_vs_200d": -0.0457,
-  "bonds_3m": 0.0111,
-  "gold_3m": -0.1101
+  "spy_vs_50d": -0.0621,
+  "spy_vs_200d": -0.0404,
+  "spy_vol_20d": 0.2764,
+  "spy_from_52w_high": -0.097,
+  "spy_3m": -0.0773,
+  "qqq_vs_200d": -0.0766,
+  "bonds_3m": 0.0159,
+  "gold_3m": -0.152
  },
  "kept": [
   "nasdaq_trend",
@@ -410,7 +410,7 @@
   "BIL": 1.0
  },
  "account": {
-  "value_now": 998.09,
+  "value_now": 998.44,
   "real_capital": 1000.0,
   "fees": 1.99,
   "api_cost": 0.0593,
@@ -430,12 +430,22 @@
   {
    "date": "2026-12-09",
    "account": 998.06,
-   "nasdaq_trend": 997.61,
    "defensive": 997.61,
-   "sp500_x2": 997.61,
+   "nasdaq_trend": 997.61,
    "nasdaq_x2": 997.61,
+   "sp500_x2": 997.61,
    "spy_hold": 1000.21,
    "switcher": 997.61
+  },
+  {
+   "date": "2026-12-10",
+   "account": 998.17,
+   "nasdaq_trend": 997.72,
+   "defensive": 997.72,
+   "sp500_x2": 997.72,
+   "nasdaq_x2": 997.72,
+   "spy_hold": 970.88,
+   "switcher": 997.72
   }
  ],
  "days": [
@@ -481,6 +491,21 @@
   },
   {
    "date": "2026-12-10",
+   "status": "ok",
+   "regime": "bear",
+   "asked": false,
+   "why": null,
+   "decision_status": null,
+   "mix": {
+    "nasdaq_trend": 0.4,
+    "nasdaq_x2": 0.6
+   },
+   "mix_source": "Claude's last split",
+   "orders": [],
+   "api_cost_usd": 0.0
+  },
+  {
+   "date": "2026-12-11",
    "status": "ok",
    "regime": "bear",
    "asked": false,

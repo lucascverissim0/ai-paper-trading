@@ -194,6 +194,55 @@
       },
       "trade": "targets unchanged since 2026-12-08: no trade (as in the lab)",
       "unpriced": []
+    },
+    {
+      "account_value": 998.17,
+      "api_cost_usd": 0.0,
+      "as_of": "2026-12-10",
+      "asked": false,
+      "date": "2026-12-11",
+      "equity": 98157.75,
+      "features": {
+        "bonds_3m": 0.0159,
+        "date": "2026-12-10",
+        "gold_3m": -0.152,
+        "qqq_vs_200d": -0.0766,
+        "regime": "bear",
+        "spy_3m": -0.0773,
+        "spy_from_52w_high": -0.097,
+        "spy_vol_20d": 0.2764,
+        "spy_vs_200d": -0.0404,
+        "spy_vs_50d": -0.0621
+      },
+      "feed": "sip",
+      "kept": [
+        "nasdaq_trend",
+        "defensive",
+        "sp500_x2",
+        "nasdaq_x2"
+      ],
+      "mix": {
+        "nasdaq_trend": 0.4,
+        "nasdaq_x2": 0.6
+      },
+      "mix_source": "Claude's last split",
+      "orders": [],
+      "regime": "bear",
+      "shadows": {
+        "defensive": 997.72,
+        "nasdaq_trend": 997.72,
+        "nasdaq_x2": 997.72,
+        "sp500_x2": 997.72,
+        "spy_hold": 970.88,
+        "switcher": 997.72
+      },
+      "status": "ok",
+      "switcher": "nasdaq_trend",
+      "targets": {
+        "BIL": 1.0
+      },
+      "trade": "targets unchanged since 2026-12-08: no trade (as in the lab)",
+      "unpriced": []
     }
   ],
   "fees_real_usd": 1.990016814804856,
