@@ -1,14 +1,14 @@
 {
- "refreshed_at": "2026-12-11T17:30:35Z",
+ "refreshed_at": "2026-12-11T17:45:29Z",
  "market_open": true,
  "next_open": "2026-12-14T09:30:00-05:00",
  "next_close": "2026-12-11T16:00:00-05:00",
  "errors": [],
  "account": {
   "value_real_usd": 982.12,
-  "today_real_usd": 0.9,
-  "today_pct": 0.0009222708824880854,
-  "cash_weight": 0.8976386157125362,
+  "today_real_usd": 0.91,
+  "today_pct": 0.0009262820974336172,
+  "cash_weight": 0.8976350184232099,
   "open_pl_real_usd": 1.42
  },
  "positions": [
@@ -18,13 +18,13 @@
    "stop": 120.0,
    "qty": 79.0,
    "avg_entry_price": 124.32,
-   "price": 126.095,
-   "weight": 0.10236133290901585,
-   "value_real_usd": 100.53,
+   "price": 126.1,
+   "weight": 0.10236498157679001,
+   "value_real_usd": 100.54,
    "pl_real_usd": 1.42,
-   "pl_pct": 0.01428,
-   "today_real_usd": 0.9,
-   "today_pct": 0.00908
+   "pl_pct": 0.01432,
+   "today_real_usd": 0.91,
+   "today_pct": 0.00912
   }
  ],
  "trades": [
@@ -247,6 +247,10 @@
   {
    "time": "2026-12-11T17:30:00Z",
    "value_real_usd": 982.12
+  },
+  {
+   "time": "2026-12-11T17:45:00Z",
+   "value_real_usd": 982.12
   }
  ],
  "daily": [
@@ -406,7 +410,7 @@
    "date": "2026-12-11",
    "ai_before_costs": 982.12,
    "ai_after_costs": 962.12,
-   "spy_after_costs": 943.75,
+   "spy_after_costs": 944.09,
    "fees_cum": 13.9244,
    "api_cum": 6.0802
   }
@@ -423,8 +427,8 @@
    "best_day": 0.007229794042001636,
    "worst_day": -0.013736430962767665,
    "up_days": 0.45,
-   "beta": 0.015759958886958688,
-   "correlation": 0.04989938829199247
+   "beta": 0.015874208241323073,
+   "correlation": 0.05029394584902546
   },
   "ai_before_costs": {
    "days": 20,
@@ -437,16 +441,16 @@
    "best_day": 0.007153448483148361,
    "worst_day": -0.011827785846447725,
    "up_days": 0.5,
-   "beta": 0.019558229020906915,
-   "correlation": 0.07648811925565632
+   "beta": 0.01964341565508252,
+   "correlation": 0.0768714293852818
   },
   "spy_after_costs": {
    "days": 20,
-   "total_return": -0.05625000000000002,
-   "annual_return": -0.5178326992085875,
-   "volatility": 0.28113402298084517,
-   "sharpe": -2.609504096621276,
-   "sortino": -3.5132529218555155,
+   "total_return": -0.055910000000000015,
+   "annual_return": -0.515639399741751,
+   "volatility": 0.2813175992422042,
+   "sharpe": -2.5915392925617584,
+   "sortino": -3.4913446797472187,
    "max_drawdown": 0.08575126954097378,
    "best_day": 0.04718029144612168,
    "worst_day": -0.03647658824270161,
