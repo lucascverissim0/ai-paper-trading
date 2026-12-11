@@ -1,15 +1,15 @@
 {
- "refreshed_at": "2026-12-11T15:31:07Z",
+ "refreshed_at": "2026-12-11T15:45:14Z",
  "market_open": true,
  "next_open": "2026-12-14T09:30:00-05:00",
  "next_close": "2026-12-11T16:00:00-05:00",
  "errors": [],
  "account": {
-  "value_real_usd": 981.65,
-  "today_real_usd": 0.43,
-  "today_pct": 0.0004387652040473977,
-  "cash_weight": 0.8980724387339742,
-  "open_pl_real_usd": 0.94
+  "value_real_usd": 982.06,
+  "today_real_usd": 0.84,
+  "today_pct": 0.0008572686300365451,
+  "cash_weight": 0.8976969142669232,
+  "open_pl_real_usd": 1.35
  },
  "positions": [
   {
@@ -18,13 +18,13 @@
    "stop": 120.0,
    "qty": 79.0,
    "avg_entry_price": 124.32,
-   "price": 125.5,
-   "weight": 0.10192756126602574,
-   "value_real_usd": 100.06,
-   "pl_real_usd": 0.94,
-   "pl_pct": 0.00949,
-   "today_real_usd": 0.43,
-   "today_pct": 0.00432
+   "price": 126.015,
+   "weight": 0.10230303435129212,
+   "value_real_usd": 100.47,
+   "pl_real_usd": 1.35,
+   "pl_pct": 0.01363,
+   "today_real_usd": 0.84,
+   "today_pct": 0.00844
   }
  ],
  "trades": [
@@ -215,6 +215,10 @@
   {
    "time": "2026-12-11T15:30:00Z",
    "value_real_usd": 981.65
+  },
+  {
+   "time": "2026-12-11T15:45:00Z",
+   "value_real_usd": 982.06
   }
  ],
  "daily": [
@@ -372,9 +376,9 @@
   },
   {
    "date": "2026-12-11",
-   "ai_before_costs": 981.65,
-   "ai_after_costs": 961.64,
-   "spy_after_costs": 940.37,
+   "ai_before_costs": 982.06,
+   "ai_after_costs": 962.05,
+   "spy_after_costs": 940.93,
    "fees_cum": 13.9244,
    "api_cum": 6.0802
   }
@@ -382,39 +386,39 @@
  "daily_metrics": {
   "ai_after_costs": {
    "days": 20,
-   "total_return": -0.03836000000000006,
-   "annual_return": -0.38911740835761366,
-   "volatility": 0.08864427634897852,
-   "sharpe": -5.992679679127588,
-   "sortino": -6.087168756254318,
-   "max_drawdown": 0.03836000000000006,
+   "total_return": -0.03795000000000004,
+   "annual_return": -0.3858275752258513,
+   "volatility": 0.08876817053842044,
+   "sharpe": -5.923809613836639,
+   "sortino": -6.0262927544141505,
+   "max_drawdown": 0.038169999999999926,
    "best_day": 0.007229794042001636,
    "worst_day": -0.013736430962767665,
-   "up_days": 0.4,
-   "beta": 0.01397132031355742,
-   "correlation": 0.04407211372711914
+   "up_days": 0.45,
+   "beta": 0.014681769487200446,
+   "correlation": 0.04628328397698779
   },
   "ai_before_costs": {
    "days": 20,
-   "total_return": -0.018349999999999977,
-   "annual_return": -0.20812970176305057,
-   "volatility": 0.07174595185125006,
-   "sharpe": -3.8106015205701462,
-   "sortino": -4.235074434867594,
+   "total_return": -0.017940000000000067,
+   "annual_return": -0.20395232044482137,
+   "volatility": 0.07186656611328164,
+   "sharpe": -3.730946387495568,
+   "sortino": -4.15351719007129,
    "max_drawdown": 0.023924158924059413,
    "best_day": 0.007153448483148361,
    "worst_day": -0.011827785846447725,
    "up_days": 0.5,
-   "beta": 0.018077449609057737,
-   "correlation": 0.07045582218813522
+   "beta": 0.018732579950581807,
+   "correlation": 0.07294133963072916
   },
   "spy_after_costs": {
    "days": 20,
-   "total_return": -0.05962999999999996,
-   "annual_return": -0.5391448475150824,
-   "volatility": 0.2796257290529196,
-   "sharpe": -2.786220740372861,
-   "sortino": -3.73104662281448,
+   "total_return": -0.05907000000000007,
+   "annual_return": -0.5356748844287684,
+   "volatility": 0.27983564574618647,
+   "sharpe": -2.757204445092925,
+   "sortino": -3.6949624593419994,
    "max_drawdown": 0.08575126954097378,
    "best_day": 0.04718029144612168,
    "worst_day": -0.03647658824270161,
