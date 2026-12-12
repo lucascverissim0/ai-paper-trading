@@ -29,8 +29,8 @@ Simple rules on the same days, prices and fees (no AI cost):
 |---|---|
 | Buy and hold QQQ (Nasdaq-100) | -$59.15 (-5.92%) |
 | 60% SPY / 40% IEF | -$31.79 (-3.18%) |
-| Equal weight, 8 ETFs | -$42.34 (-4.23%) |
-| Trend rule (above 200-day average) | -$51.68 (-5.17%) |
+| Equal weight, 8 ETFs | -$42.32 (-4.23%) |
+| Trend rule (above 200-day average) | -$51.75 (-5.17%) |
 
 Last decision (2026-12-11): HAE 10%.
 
