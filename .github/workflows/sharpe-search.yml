@@ -4,7 +4,12 @@ name: sharpe-search
 # data only: no order, no AI, no cost. Results apart from the lab: the orchestrator and the February decision do not change.
 # Start it by hand: Actions > sharpe-search > Run workflow.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      round:
+        description: "Round to replay (empty: the latest)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -33,13 +38,14 @@ jobs:
         env:
           ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          SHARPE_ROUND: ${{ inputs.round }}
         run: python -m bot.sharpe_search
 
       - name: Publish
         run: |
           git config user.name "sharpe-search"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/sharpe_search.json
+          git add docs/data/sharpe_search_round*.json
           if ! git diff --cached --quiet; then
             git commit -q -m "Sharpe search $(date -u +%F)"
             # Other runs may push at the same moment: replay on top of them and retry.
