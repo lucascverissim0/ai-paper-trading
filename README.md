@@ -281,7 +281,8 @@ volatility-managed, 0.91 (worst fall 20.4%); SPY held 0.68, Nasdaq-100 trend 0.8
 
 **Round 5** (fixed on 2026-12-14 after round 4's result and before its run; Lucas: "Keep going"): rules that change
 their weights and leave falling markets early. Momentum 13612W = (12 x 1-month + 4 x 3-month + 2 x 6-month +
-12-month return) / 4. Settings from the author's own pages.
+12-month return) / 4, a month being 21 trading days. Settings from the author's own pages. Small counts (T=2, B=1)
+are also checked at one less and one more in check 5.
 
 | Candidate | Rule | Source |
 |---|---|---|
@@ -290,8 +291,9 @@ their weights and leave falling markets early. Momentum 13612W = (12 x 1-month +
 | DAA-G12 | the same 12 funds; canaries VWO and BND both above 0: the best 6; one not: the best 3 and half in cash; both not: all in cash | Keller and Keuning 2018 |
 | Nasdaq-100 vol-managed + gold trend | half round 4's best rule, half gold above its 200-day average (else T-bills); chosen with hindsight after round 4 | Moreira and Muir 2017; Faber 2007 |
 
-Honest arithmetic: with check 6, a Sharpe of 2 needs yearly swings of at most half the gain above T-bills (for
-example 10% a year above T-bills with swings of 5% or less). No long-only rule tried so far comes near that.
+Honest arithmetic: a Sharpe of 2 needs yearly swings of at most half the gain above T-bills, and check 6 asks a gain
+of at least 5 points (for example 10% a year above T-bills with swings of 5% or less). No long-only rule tried so far
+comes near that.
 
 Run it: *Actions* > *sharpe-search* > *Run workflow* (a few minutes, no cost; the latest round unless one is given).
 

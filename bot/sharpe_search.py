@@ -97,16 +97,19 @@ gives them on his own pages (indexswingtrader.blogspot.com, 2017-07 and 2018-07)
   Allocation (VAA)" (SSRN 3002624, 2017); the author names T=2/B=1 the best risk-adjusted for G4.
 - VAA-G12: the same rule on SPY, IWM, QQQ, VGK, EWJ, VWO, VNQ, GSG, GLD, TLT, HYG, LQD with T=2, B=4 (the first of
   the author's settings for G12).
-- DAA-G12: the same 12 risky funds and cash funds; canaries VWO and BND. No canary with momentum 0 or less: the best
-  T=6 risky funds, 1/T each; one: the best T/2 (rounded down) risky funds, 1/T each, and 50% in the best cash fund;
-  two: 100% in the best cash fund. Keller and Keuning, "Breadth Momentum and the Canary Universe: Defensive Asset
+- DAA-G12: the same 12 risky funds and cash funds; canaries VWO and BND. b = the canaries with momentum 0 or less;
+  cash share = (1/T) x floor(b T / 2) in the best cash fund, the rest equally in the best risky funds, T=6: no bad
+  canary, the best 6, a sixth each; one, the best 3 and half in cash; two, all in cash. Keller and Keuning, "Breadth Momentum and the Canary Universe: Defensive Asset
   Allocation (DAA)" (SSRN 3212862, 2018).
 - Nasdaq-100 volatility-managed and gold trend: half round 4's Nasdaq-100 trend, volatility-managed (same settings),
   half gold (GLD while above its 200-day average, else T-bills). Chosen after round 4 with hindsight: the ceiling's
   best fixed mix was mostly QQQ and gold. Its result is the least trustworthy of the round.
-T and B are counts: a move of 20% that rounds back to the same count is not a neighbour.
-Honest arithmetic: with check 6, a Sharpe of 2 needs yearly swings of at most half the yearly gain above T-bills (10%
-above T-bills with swings of 5% or less). No long-only rule tried so far has swings that low with such a gain.
+Months are 21 trading days, not calendar month ends (a small difference from the papers' month-end returns).
+Neighbours of whole-number settings (T, B): a 20% move that rounds back to the same number moves it by 1 instead, down
+(never below 1) and up, so T=2 and B=1 are also checked at T=1, T=3 and B=2 (decided before the run, after review).
+Honest arithmetic: a Sharpe of 2 needs yearly swings of at most half the yearly gain above T-bills; with check 6 that
+gain is at least 5 points (for example 10% a year above T-bills with swings of 5% or less). No long-only rule tried
+so far has swings that low with such a gain.
 
 Honest limits: this is about 10 years of prices (Alpaca serves from 2016), with one big crash (2020) and one bear
 market (2022). A Sharpe of 2 means a yearly return 2 times its yearly swings: the US stock market's long-run Sharpe is
@@ -319,16 +322,11 @@ def daa(risky: tuple, cash: tuple, canary: tuple) -> Callable[[dict], Callable[[
                 return None
             top = p["top"]
             bad = sum(1 for s in canary if km[s] <= 0)
+            cash_slots = min(top, (bad * top) // len(canary))  # Keller's floor(b T / B), with B = the 2 canaries
             out: Targets = {}
-            if bad == 0:
-                for s in _ranked(rm, risky)[:top]:
-                    _add(out, s, 1.0 / top)
-            elif bad == 1:
-                for s in _ranked(rm, risky)[:top // 2]:
-                    _add(out, s, 1.0 / top)
-                _add(out, _ranked(cm, cash)[0], 1.0 - (top // 2) / top)
-            else:
-                _add(out, _ranked(cm, cash)[0], 1.0)
+            for s in _ranked(rm, risky)[:top - cash_slots]:
+                _add(out, s, 1.0 / top)
+            _add(out, _ranked(cm, cash)[0], cash_slots / top)
             return tidy(out)
         return decide
     return factory
@@ -689,12 +687,20 @@ def ready_day(series: list) -> int | None:
 
 
 def neighbours(spec: Spec) -> list[dict]:
-    """Each numeric setting at NEIGHBOUR_FACTORS times its value, one at a time (whole numbers stay whole)."""
+    """Each numeric setting at NEIGHBOUR_FACTORS times its value, one at a time (whole numbers stay whole). A whole
+    number that such a move rounds back to itself (a small count such as 1 or 2) moves by 1 instead, never below 1."""
     out = []
     for k, v in spec.params.items():
         for f in NEIGHBOUR_FACTORS:
-            nv = round(v * f) if isinstance(v, int) else round(v * f, 6)
-            if nv != v:
+            if isinstance(v, int):
+                nv = round(v * f)
+                if nv == v:
+                    nv = v - 1 if f < 1 else v + 1
+                if nv < 1:
+                    continue
+            else:
+                nv = round(v * f, 6)
+            if nv != v and {k: nv} not in out:
                 out.append({k: nv})
     return out
 

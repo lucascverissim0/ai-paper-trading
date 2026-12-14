@@ -391,6 +391,7 @@ class RoundFiveRulesTest(unittest.TestCase):
         self.assertEqual(rule(self.series(self.g12(("SPY",)))), {"IWM": 0.5, "QQQ": 0.5})  # b=1: fully risky
         half = rule(self.series(self.g12(("SPY", "IWM"))))  # b=2: one slot to the best cash fund
         self.assertEqual(half, {"QQQ": 0.5, "IEF": 0.5})
+        self.assertEqual(rule(self.series(self.g12(("SPY", "IWM", "QQQ")))), {"VGK": 0.5, "IEF": 0.5})  # b=3
         self.assertEqual(rule(self.series(self.g12(("SPY", "IWM", "QQQ", "VGK")))), {"IEF": 1.0})
 
     def ranked(self) -> list[str]:
@@ -407,6 +408,20 @@ class RoundFiveRulesTest(unittest.TestCase):
         one = rule(self.series(self.g12(("BND",))))
         self.assertEqual(one, {**{s: 0.1667 for s in best[:3]}, "IEF": 0.5})
         self.assertEqual(rule(self.series(self.g12(("BND", "VWO")))), {"IEF": 1.0})
+        odd = ss.daa(ss.KELLER_G12, ss.KELLER_CASH, ss.DAA_CANARY)({"month_days": 21, "top": 5})
+        self.assertEqual(odd(self.series(self.g12(("BND",)))), {**{s: 0.2 for s in best[:3]}, "IEF": 0.4})
+
+    def test_small_counts_move_by_one(self):
+        g4 = ss.candidates(5)["vaa_g4"]
+        self.assertEqual(ss.neighbours(g4), [{"month_days": 17}, {"month_days": 25}, {"top": 1}, {"top": 3},
+                                             {"breadth": 2}])
+        for r in (3, 4):  # earlier rounds keep their neighbours: none of their whole numbers is that small
+            for spec in ss.candidates(r).values():
+                for change in ss.neighbours(spec):
+                    (k, nv), = change.items()
+                    v = spec.params[k]
+                    if isinstance(v, int):
+                        self.assertEqual(nv, round(v * 0.8) if nv < v else round(v * 1.2))
 
     def test_nasdaq_vm_gold(self):
         p = {**{f"nasdaq.{k}": v for k, v in ss.VMT_PARAMS.items()}, "gold.trend_days": 200}
