@@ -10,10 +10,17 @@
     "price_eur": 60.75,
     "price_date": "2026-10-27",
     "price_source": "Lang & Schwarz quote shown by easybank.at",
-    "listed": null,
+    "listed": true,
     "fractional": null
   },
   "safe_asset": "cash at Trade Republic (no order, no currency risk), in place of US T-bills (BIL)",
-  "listed": {},
-  "fractional": {}
+  "listed": {
+    "ANDG": true,
+    "APPN": true,
+    "GKOS": true,
+    "HAE": true,
+    "HNGE": false
+  },
+  "fractional": {},
+  "checked_by_lucas": "2026-12-14: twin and ANDG, APPN, GKOS, HAE listed at Trade Republic; HNGE not listed"
 }
