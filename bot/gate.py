@@ -394,11 +394,12 @@ def outcome(stock: dict, trend: dict, final: bool) -> str:
 
 def build(ledger: dict | None, orch: dict | None, summary: dict | None, real: dict, trading_days: list[str],
           now: datetime, rate: dict, previous: dict | None = None) -> dict:
-    """The page data. The decision is taken once, at the first run after the decision day's deadline, and
-    kept from then on (`previous` is the last page written): later data never changes it."""
-    counted = due_days(trading_days, now)
+    """The page data. The decision is taken once, at the first run WATCHDOG_GRACE_MIN after the decision day's
+    deadline, and kept from then on (`previous` is the last page written): later data never changes it."""
+    checked = now - timedelta(minutes=config.WATCHDOG_GRACE_MIN)   # a run deciding just in time may still push
+    counted = due_days(trading_days, checked)
     today = now.date().isoformat()
-    final = now >= deadline(config.GATE_DECISION_DAY)
+    final = checked >= deadline(config.GATE_DECISION_DAY)
     fx = float(rate.get("rate") or config.GATE_FALLBACK_EUR_USD)
 
     stock_result = check_result_stock(summary)

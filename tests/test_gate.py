@@ -243,7 +243,7 @@ class Build(unittest.TestCase):
         days = DAYS + ["2027-02-17"]
         ledger["days"].append(stock_day("2027-02-17", weights={"XYZ": 0.2}, prices={"XYZ": 10.8}))
         orch["days"].append(orch_day("2027-02-17", shadows={"nasdaq_trend": 1001.0, "spy_hold": 990.0}))
-        after = utc("2027-02-17T17:00")
+        after = utc("2027-02-17T17:45")
         # Days between 2027-01-04 and the decision day are missing from this short calendar: none is counted.
         page = gate.build(ledger, orch, summary, real, days, after, RATE)
         self.assertTrue(page["final"])
@@ -264,7 +264,9 @@ class Build(unittest.TestCase):
         days = DAYS + ["2027-02-17"]
         ledger["days"].append(stock_day("2027-02-17", weights={"XYZ": 0.2}, prices={"XYZ": 10.8}))
         orch["days"].append(orch_day("2027-02-17", shadows={"nasdaq_trend": 1001.0, "spy_hold": 990.0}))
-        first = gate.build(ledger, orch, summary, real, days, utc("2027-02-17T17:00"), RATE)
+        early = gate.build(ledger, orch, summary, real, days, utc("2027-02-17T17:44"), RATE)
+        self.assertIsNone(early["decision"])                  # within the grace: not taken yet
+        first = gate.build(ledger, orch, summary, real, days, utc("2027-02-17T17:45"), RATE)
         self.assertEqual(first["decision"]["verdicts"], {gate.STOCK: gate.PASS, gate.TREND: gate.PASS})
         worse = {**summary, "strat_net_usd": -50.0}           # later data: the stock picker falls behind SPY
         later = gate.build(ledger, orch, worse, real, days, utc("2027-02-20T12:00"), RATE, previous=first)

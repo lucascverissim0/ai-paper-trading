@@ -197,7 +197,8 @@ GATE_TREND_KEY = "nasdaq_trend"         # the trend-rule candidate: a strategy t
 GATE_MAX_GAP = 0.10                     # whole shares must buy at least 90% of every target amount
 GATE_BUDGET_LOOKBACK_DAYS = 20          # latest runs averaged to project the API spend
 GATE_CALENDAR_AHEAD_DAYS = 45           # market calendar read this far ahead (the real phase goes on after)
-WATCHDOG_GRACE_MIN = 45                 # a day is checked this long after its deadline (time to push the ledger)
+WATCHDOG_GRACE_MIN = 45                 # a day is checked (and the decision taken) this long after its deadline:
+                                        # time for a run that decided just in time to push its ledger
 GATE_FALLBACK_EUR_USD = 1.08            # used only if the ECB rate was never read (shown as such)
 GATE_ECB_URL = ("https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A"
                 "?lastNObservations=1&format=csvdata")  # official euro reference rate, US dollars per euro

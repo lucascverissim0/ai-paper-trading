@@ -432,8 +432,8 @@ trading days run from 2026-12-15 to 2027-02-17 (US market closed 2026-12-25, 202
 
 **Outcome:** both pass: the 1,000 EUR goes to the trend rule, and the stock picker stays on paper and is
 judged again on 2027-05-13 (splitting 1,000 EUR would double the weight of the fees). One passes: it gets
-the 1,000 EUR. Neither: no real money in February. The decision is taken once, at the first check after
-17:00 UTC on the decision day, and kept: later data never changes it.
+the 1,000 EUR. Neither: no real money in February. The decision is taken once, at the first check 45
+minutes after 17:00 UTC on the decision day, and kept: later data never changes it.
 
 **At Trade Republic:** EU private investors usually cannot buy US-listed funds (QQQ, BIL). The trend rule
 keeps its signal on QQQ prices and holds the **Xtrackers Nasdaq 100 UCITS ETF 1C (IE00BMFKG444)**, about
