@@ -126,13 +126,17 @@ paid for selling insurance against market swings.
   futures until February 2018, -0.5x since) while it is above its 200-day average, else T-bills. Monthly. The
   volatility risk premium: Carr and Wu, "Variance Risk Premiums" (Review of Financial Studies, 2009); Faber's filter.
 - Short volatility on the futures curve: SVXY on days when VIXY (short-term VIX futures) rose less than VIXM
-  (mid-term VIX futures) over the last 10 trading days, else T-bills; decided every day. Short-term futures falling
-  behind mid-term ones means the curve slopes up (calm markets). Simon and Campasano, "The VIX Futures Basis:
-  Evidence and Trading Strategies" (Journal of Derivatives, 2014), trade the basis of the futures; VIXY against VIXM
-  is a proxy for it from fund prices, and the 10 days are a setting chosen here, not from the paper.
-Warning written before the run: on 2018-02-05 short-volatility funds lost most of their value overnight (the
-volatility jump of February 2018). The two SVXY rules were most likely in SVXY that day, so check 4 (worst fall at most 25%) will most likely fail
-them. They are tried because Lucas asked for this family.
+  (mid-term VIX futures) over the last 10 trading days, else T-bills; decided every day. A rough proxy: VIXY moves
+  about twice as much as VIXM, so the signal mostly says whether volatility futures are falling, not exactly whether
+  the curve slopes up. After Simon and Campasano, "The VIX Futures Basis: Evidence and Trading Strategies" (Journal
+  of Derivatives, 2014), who trade the futures basis itself (with a stock-futures hedge, and long in backwardation);
+  the 10 days are a setting chosen here, not from the paper.
+Warning written before the run: on 2018-02-05 short-volatility funds lost most of their value overnight. The trend
+rule was most likely in SVXY that day, so check 4 (worst fall at most 25%) will most likely fail it; the curve rule
+may have left before (volatility futures rose in the days before). They are tried because Lucas asked for them.
+Extra check for the two SVXY rules (check 7, written before the run): SVXY was -1x until 2018-02-27 and is -0.5x since,
+so a rule must also pass checks 1, 4 and 6 from 2018-03-01 on, the fund as it is today. The 0.05% slippage at the open
+may be too low for a daily switch of SVXY.
 
 Honest limits: this is about 10 years of prices (Alpaca serves from 2016), with one big crash (2020) and one bear
 market (2022). A Sharpe of 2 means a yearly return 2 times its yearly swings: the US stock market's long-run Sharpe is
@@ -552,6 +556,7 @@ class Spec:
     params: dict = field(repr=False)
     build: Callable[[dict], Callable[[History], Targets | None]] = field(repr=False)
     rebalance: str = "monthly"   # or "daily": decided every trading day
+    also_from: str | None = None  # checks 1, 4 and 6 must hold from this day on too (the fund changed before it)
 
     def strategy(self, params: dict | None = None) -> Strategy:
         p = {**self.params, **(params or {})}
@@ -666,12 +671,12 @@ def round6() -> tuple[Spec, ...]:
              {"lookback": 252}, tsmom_inverse("QQQ", "PSQ")),
         Spec("short_vol_trend", "Short volatility, trend", "SVXY while above its 200-day average, else T-bills. "
              "Monthly.", VRP_SRC + "; trend filter: " + FABER_SRC, (SHORT_VOL, CASH_ETF), {"trend_days": 200},
-             short_vol_trend),
+             short_vol_trend, also_from="2018-03-01"),
         Spec("short_vol_curve", "Short volatility, futures curve", "SVXY on days when VIXY rose less than VIXM over "
              "the last 10 trading days, else T-bills. Daily.",
              "Simon and Campasano, The VIX Futures Basis: Evidence and Trading Strategies (Journal of Derivatives, "
              "2014); VIXY against VIXM is a proxy for the basis, the 10 days a setting chosen here",
-             (SHORT_VOL, VIX_SHORT, VIX_MID, CASH_ETF), {"days": 10}, short_vol_curve, "daily"),
+             (SHORT_VOL, VIX_SHORT, VIX_MID, CASH_ETF), {"days": 10}, short_vol_curve, "daily", "2018-03-01"),
     )
 
 
@@ -930,6 +935,20 @@ def run_search(table: Table, round_: int = LATEST) -> dict:
                 "growth_above_bills": {"value": None if growth is None else round(growth, 4),
                                        "passes": growth is not None and growth >= MIN_EXCESS_GROWTH},
             }
+            since = specs[k].also_from
+            if since is not None:
+                checks["same_fund_since"] = {"value": None, "passes": False, "from": since}
+                i = next((j for j in range(start, n) if table.dates[j] >= since), None)
+                if i is not None and i < n - 2:
+                    later = score(table, current[k], (i, n - 1), small, rf)
+                    s2 = sharpe(later["excess"])
+                    f2 = accounting.max_drawdown([small] + later["run"].values)
+                    g2 = excess_growth(later["run"].values, small, rf[i:])
+                    checks["same_fund_since"]["value"] = {
+                        "sharpe": None if s2 is None else round(s2, 2), "max_fall": round(f2, 4),
+                        "growth_above_bills": None if g2 is None else round(g2, 4)}
+                    checks["same_fund_since"]["passes"] = (s2 is not None and s2 >= MIN_SHARPE and f2 <= MAX_FALL
+                                                           and g2 is not None and g2 >= MIN_EXCESS_GROWTH)
             if all(c["passes"] for c in checks.values()):
                 rows = check_neighbours(table, specs[k], small, rf, start)
                 checks["neighbours"] = {"value": rows, "passes": bool(rows) and all(r["passes"] for r in rows)}

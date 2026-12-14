@@ -309,7 +309,11 @@ funds):
 | Short volatility, trend | SVXY while above its 200-day average, else T-bills; monthly | Carr and Wu 2009; Faber 2007 |
 | Short volatility, futures curve | SVXY on days when VIXY rose less than VIXM over 10 days, else T-bills; daily | Simon and Campasano 2014 (proxy; 10 days chosen here) |
 
-Warning written before the run: on 2018-02-05 short-volatility funds lost most of their value overnight, so the worst-fall check will most likely fail the two SVXY rules.
+Warning written before the run: on 2018-02-05 short-volatility funds lost most of their value overnight; the
+worst-fall check will most likely fail the trend rule (the curve rule may have left before). SVXY was -1x until
+2018-02-27 and is -0.5x since, so an SVXY rule must also reach a Sharpe of 2, a worst fall of at most 25% and 5 points
+above T-bills from 2018-03-01 on (check 7, written before the run). The curve signal is a rough proxy: it mostly
+follows whether volatility futures fall.
 
 Run it: *Actions* > *sharpe-search* > *Run workflow* (a few minutes, no cost; the latest round unless one is given).
 

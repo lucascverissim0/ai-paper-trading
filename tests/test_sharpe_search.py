@@ -476,7 +476,7 @@ class RoundSixRulesTest(unittest.TestCase):
         self.assertEqual(targets[39], {"SVXY": 1.0})
         self.assertEqual(targets[40], {"SVXY": 1.0})  # day 40 decides from closes before it: no fear seen yet
         switched = next(i for i in range(40, n) if targets[i] == {CASH_ETF: 1.0})
-        self.assertLess(switched, 52)  # it changes within days of the fear, not at the next month's start
+        self.assertEqual(switched, 42)  # day 41's 10-day VIXY return is still below VIXM's; day 42 sees the fear
         self.assertEqual([s.rebalance for s in ss.candidates(6).values()], ["monthly"] * 3 + ["daily"])
 
     def test_trials(self):
@@ -484,6 +484,26 @@ class RoundSixRulesTest(unittest.TestCase):
         out = ss.run_search(table(world(700, 0.0003, 0.01)), 6)
         json.dumps(out)
         self.assertEqual(out["trials"], {"before": 35, "this_round": 4, "total": 39})
+        for k in ("short_vol_trend", "short_vol_curve"):
+            self.assertIn("same_fund_since", out["portfolios"][k]["checks"])
+        self.assertNotIn("same_fund_since", out["portfolios"]["tsmom_sp500"]["checks"])
+
+    def test_same_fund_check_can_fail_a_rule(self):
+        saved = (ss.MIN_SHARPE, ss.MIN_DEFLATED, ss.MIN_HALF_SHARPE, ss.MAX_FALL, ss.MIN_EXCESS_GROWTH)
+        try:  # checks 1-6 made easy: check 7 still holds the rule to MIN_SHARPE from 2018-03-01
+            ss.MIN_DEFLATED, ss.MIN_HALF_SHARPE, ss.MAX_FALL, ss.MIN_EXCESS_GROWTH = 0.0, -100.0, 1.0, -100.0
+            ss.MIN_SHARPE = -100.0
+            out = ss.run_search(table(world(900, 0.0003, 0.01)), 6)
+            c = out["portfolios"]["short_vol_trend"]["checks"]
+            self.assertTrue(all(c[k]["passes"] for k in ("sharpe", "halves", "worst_fall", "growth_above_bills")))
+            self.assertEqual(c["same_fund_since"]["from"], "2018-03-01")
+            self.assertTrue(c["same_fund_since"]["passes"])  # with the easy bar
+            ss.MIN_SHARPE = 1000.0
+            out = ss.run_search(table(world(900, 0.0003, 0.01)), 6)
+            self.assertFalse(out["portfolios"]["short_vol_trend"]["checks"]["same_fund_since"]["passes"])
+            self.assertFalse(out["portfolios"]["short_vol_trend"]["passes"])
+        finally:
+            ss.MIN_SHARPE, ss.MIN_DEFLATED, ss.MIN_HALF_SHARPE, ss.MAX_FALL, ss.MIN_EXCESS_GROWTH = saved
 
 
 class CeilingTest(unittest.TestCase):
