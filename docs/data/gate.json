@@ -105,18 +105,14 @@
      ]
     },
     {
-     "detail": "Every share it bought: Lucas to check in the app: ANDG, APPN, GKOS, HAE, HNGE.",
+     "detail": "Every share it bought: not at the broker: HNGE.",
      "n": 5,
      "name": "Buyable",
-     "pending": [
-      "ANDG",
-      "APPN",
-      "GKOS",
-      "HAE",
+     "pending": [],
+     "refused": [
       "HNGE"
      ],
-     "refused": [],
-     "status": "waiting",
+     "status": "fail",
      "symbols": [
       "ANDG",
       "APPN",
@@ -197,14 +193,12 @@
      "status": "pass"
     },
     {
-     "detail": "Xtrackers Nasdaq 100 UCITS ETF 1C: Lucas to check in the app: IE00BMFKG444.",
+     "detail": "Xtrackers Nasdaq 100 UCITS ETF 1C: all confirmed by Lucas.",
      "n": 5,
      "name": "Buyable",
-     "pending": [
-      "IE00BMFKG444"
-     ],
+     "pending": [],
      "refused": [],
-     "status": "waiting",
+     "status": "pass",
      "symbols": [
       "IE00BMFKG444"
      ]
@@ -236,7 +230,7 @@
     "order": null,
     "signal": null
    },
-   "passed": 3,
+   "passed": 4,
    "since": "2026-12-08",
    "verdict": "open"
   }
@@ -306,5 +300,5 @@
   "2027-02-17"
  ],
  "trading_days_left": 43,
- "updated_at": "2026-12-14 14:26 UTC"
+ "updated_at": "2026-12-14 14:49 UTC"
 }
