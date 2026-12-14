@@ -217,15 +217,23 @@ paper or real money only if Lucas decides so.
 
 1. A Sharpe ratio of at least 2.0 (mean daily return above T-bills / its standard deviation x the square root of 252).
 2. A deflated Sharpe ratio of at least 0.95 (Bailey and Lopez de Prado 2014): the result is corrected for luck,
-   counting every rule and mix ever tried in this repo (18 before this search).
+   counting every rule and mix ever tried on past prices in this repo (19 before this search).
 3. A Sharpe of at least 1.0 in each half of the days.
 4. A worst fall of at most 25%.
-5. Each setting moved 20% down or up keeps a Sharpe of at least 1.5.
+5. Each setting moved 20% down or up keeps a Sharpe of at least 1.5 over the same days.
 
-No design/test split: the rules come from published papers with their published settings, nothing is tuned on
-results, and check 2 pays for the number of tries.
+Then, before any real money, a rule that passes runs on paper for at least 3 months and its paper result must match
+its back-test (same orders, fees and value within 1%). Three months cannot prove a Sharpe of 2; they catch faults.
+Lucas decides each step.
 
-**Round 3** (fixed on 2026-12-14 before its run; monthly decisions, stocks chosen each quarter):
+No design/test split: Alpaca's prices start in 2016 and every year since 2022 was already used by 18 rules and
+mixes, so no untouched years are left. The protection is the rules fixed before the run, checks 2, 3 and 5 and the
+paper months. Honest limit: over about 10 years, a measured Sharpe of 2 is far above what luck gives with 26 tries,
+so check 2 seldom fails a rule that passes check 1; it does not replace untouched years.
+
+**Round 3** (fixed on 2026-12-14 before its run; monthly decisions, stocks chosen each quarter; the papers'
+settings where the prices allow, but 63 and 252 days of volatility where risk parity and low volatility use 3 years,
+which would push the start to 2019):
 
 | Candidate | Rule | Source |
 |---|---|---|
@@ -238,7 +246,7 @@ results, and check 2 pays for the number of tries.
 | Blend | a third each of GTAA 5 volatility target, risk parity with trend and low-volatility stocks | mix of different sources of return |
 
 The Dow Jones list is the one known on the start day (no survivor chosen with hindsight), without DuPont and United
-Technologies, whose tickers do not give one continuous price history.
+Technologies, whose tickers do not give one continuous price history (a small choice made knowing their fate).
 
 **Honest limits:** about 10 years of prices (Alpaca serves from 2016), with one crash (2020) and one bear market
 (2022). The US stock market's long-run Sharpe is about 0.3-0.5, and the best of the 18 rules before had 0.46 on

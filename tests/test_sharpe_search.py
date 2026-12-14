@@ -165,9 +165,32 @@ class StockRulesTest(unittest.TestCase):
         h = History(t.dates, t.closes, q)
         scores = sorted(((h.closes(s)[-22] / h.closes(s)[-253] - 1, s) for s in ss.DOW_2016), reverse=True)
         self.assertEqual(sorted(got), sorted(s for _, s in scores[:10]))
+        # in the middle of the quarter: the same stocks, chosen on the quarter's first day
+        self.assertEqual(ss.momentum_stocks(p)(History(t.dates, t.closes, t.dates.index("2017-08-15"))), got)
+
+
+class NoLookAheadTest(unittest.TestCase):
+    def test_changing_later_bars_never_changes_a_decision(self):
+        n = 700
+        series = {s: walk(n, 0.0003, 0.012, seed=i) for i, s in enumerate(ss.search_symbols())}
+        dates = business_days("2016-01-04", n)
+        rng = random.Random(11)
+        specs = ss.candidates()
+        for k in (400, 455, 600, 699):  # inside quarters, and day 455 is a quarter's first day (2017-10-02)
+            before = {key: s.strategy().targets(History(dates, series, k)) for key, s in specs.items()}
+            shaken = {s: v[:k] + [x * rng.uniform(0.5, 1.5) for x in v[k:]] for s, v in series.items()}
+            after = {key: s.strategy().targets(History(dates, shaken, k)) for key, s in specs.items()}
+            self.assertEqual(before, after, f"day {k}")
+            self.assertTrue(all(v is not None for v in before.values()), f"day {k}")
 
 
 class DeflatedSharpeTest(unittest.TestCase):
+    def test_expected_best_of_many_matches_a_simulation(self):
+        rng = random.Random(3)
+        sd, trials, draws = 0.02, 26, 20000
+        best = statistics.mean(max(rng.gauss(0, sd) for _ in range(trials)) for _ in range(draws))
+        self.assertAlmostEqual(ss.expected_max_sharpe(trials, sd ** 2) / best, 1.0, delta=0.03)
+
     def test_luck_grows_with_the_number_of_tries(self):
         self.assertEqual(ss.expected_max_sharpe(1, 0.01), 0.0)
         self.assertEqual(ss.expected_max_sharpe(10, 0.0), 0.0)
@@ -213,7 +236,8 @@ class RunSearchTest(unittest.TestCase):
         out = ss.run_search(table(world(1300, 0.0002, 0.012)))
         json.dumps(out)  # the output can be saved
         self.assertEqual(out["round"], 3)
-        self.assertEqual(out["trials"], {"before": 18, "this_search": 7, "total": 25})
+        self.assertEqual(out["trials"], {"before": 19, "this_search": 7, "total": 26})
+        self.assertEqual(out["passed"], [])
         cands = {k: p for k, p in out["portfolios"].items() if p["kind"] == "candidate"}
         self.assertEqual(set(cands), set(ss.candidates()))
         for k, p in cands.items():
@@ -231,7 +255,42 @@ class RunSearchTest(unittest.TestCase):
         rows = g["checks"]["neighbours"]["value"]
         self.assertEqual(len(rows), 2)
         self.assertTrue(all(r["sharpe"] is not None for r in rows))
+        self.assertTrue(all(r["from"] >= out["period"][0] for r in rows))  # the same days as the rule
         self.assertIn("gtaa5", out["passed"])
+
+
+class EachCheckCanFailTest(unittest.TestCase):
+    """In a steady rise GTAA 5 passes everything (above); moving one bar must fail it."""
+
+    def setUp(self):
+        self.saved = (ss.MIN_HALF_SHARPE, ss.MAX_FALL, ss.MIN_NEIGHBOUR_SHARPE)
+        self.prices = table(world(900, 0.001, 0.002))
+
+    def tearDown(self):
+        ss.MIN_HALF_SHARPE, ss.MAX_FALL, ss.MIN_NEIGHBOUR_SHARPE = self.saved
+
+    def gtaa5(self) -> dict:
+        out = ss.run_search(self.prices)
+        self.assertNotIn("gtaa5", out["passed"])
+        return out["portfolios"]["gtaa5"]
+
+    def test_halves(self):
+        ss.MIN_HALF_SHARPE = 1000.0
+        g = self.gtaa5()
+        self.assertFalse(g["checks"]["halves"]["passes"])
+        self.assertIsNone(g["checks"]["neighbours"]["value"])
+
+    def test_worst_fall(self):
+        ss.MAX_FALL = 0.0
+        g = self.gtaa5()
+        self.assertFalse(g["checks"]["worst_fall"]["passes"])
+        self.assertIsNone(g["checks"]["neighbours"]["value"])
+
+    def test_neighbours(self):
+        ss.MIN_NEIGHBOUR_SHARPE = 1000.0
+        g = self.gtaa5()
+        self.assertTrue(all(g["checks"][c]["passes"] for c in ("sharpe", "deflated", "halves", "worst_fall")))
+        self.assertFalse(g["checks"]["neighbours"]["passes"])
 
 
 if __name__ == "__main__":

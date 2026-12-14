@@ -10,17 +10,27 @@ The bar, fixed on 2026-12-14 before any run. A rule passes only if all 5 checks 
    divided by its standard deviation, times the square root of 252).
 2. A deflated Sharpe ratio of at least 0.95 (Bailey and Lopez de Prado, "The Deflated Sharpe Ratio", Journal of
    Portfolio Management, 2014): the chance that the true Sharpe is above what the best of N rules with no skill would
-   show by luck. N counts every rule and mix ever tried in this repo: TRIALS_BEFORE plus this search's.
+   show by luck. N counts every rule and mix ever tried in this repo: TRIALS_BEFORE plus this search's. The spread
+   of Sharpe ratios that luck draws from is that of this round's candidates (earlier rules were run on other days),
+   never less than the spread that pure noise gives over these days.
 3. A Sharpe of at least 1.0 in each half of the days (not one lucky stretch).
 4. A worst fall of at most 25%.
 5. Neighbours: each numeric setting at 0.8 and at 1.2 times its value (one setting at a time) keeps a Sharpe of at
-   least 1.5 (a rule that works only with its exact settings is luck). Checked only for a rule that passes 1-4.
+   least 1.5 over the same days (a rule that works only with its exact settings is luck). Checked only for a rule
+   that passes 1-4.
+After that, before any real money: a rule that passes runs on paper from the day it passes, for at least 3 months, and
+its paper result must match its back-test (same orders, fees and value within 1%). Three months cannot prove a Sharpe
+of 2; they catch faults and a back-test that cannot be copied in real trading. Lucas decides each step.
 
-Why the whole history and no design/test split: each round's rules come from published papers with their published
-settings, fixed before any run. Nothing is tuned on results, and the deflated Sharpe pays for the number of tries.
-The 2022+ test period is no longer clean anyway: 18 rules and mixes were tried on it before this search.
+Why the whole history and no design/test split: Alpaca's prices start in 2016, and every year since 2022 was already
+used to test 18 rules and mixes before this search, so no untouched years are left. The protection is: rules fixed
+before any run from published papers, the deflated Sharpe (check 2), the two halves (check 3), the neighbours
+(check 5) and the paper months. Honest limit of check 2: over about 10 years, a measured Sharpe of 2 is far above
+what luck gives with 26 tries, so check 2 seldom fails a rule that passes check 1; it does not replace untouched years.
 
-Round 3, fixed on 2026-12-14 before any run (rounds 1-2 are bot/search.py). All decide on the first trading day of
+Round 3, fixed on 2026-12-14 before any run (rounds 1-2 are bot/search.py). Settings are the papers' where the
+prices allow; risk parity and low volatility use 63 and 252 days where the papers use 3 years, because 3 years of
+history would push the start from 2017 to 2019. All decide on the first trading day of
 each month from closes before that day, as the lab's rules do; the stock rules choose their stocks on the first
 trading day of each quarter (January, April, July, October).
 - GTAA 5: US stocks (SPY), foreign stocks (EFA), US 7-10 year Treasuries (IEF), commodities (DBC) and real estate
@@ -46,7 +56,8 @@ trading day of each quarter (January, April, July, October).
 
 The stocks are the Dow Jones Industrial Average on 31 December 2016 (known on the start day: no survivor chosen with
 hindsight), without DuPont (DD) and United Technologies (UTX): both changed into other companies (DowDuPont in 2017,
-Raytheon Technologies in 2020) and their tickers do not give one continuous price history.
+Raytheon Technologies in 2020) and their tickers do not give one continuous price history. Leaving them out is a small
+choice made knowing what happened to them.
 
 Honest limits: this is about 10 years of prices (Alpaca serves from 2016), with one big crash (2020) and one bear
 market (2022). A Sharpe of 2 means a yearly return 2 times its yearly swings: the US stock market's long-run Sharpe is
@@ -67,7 +78,7 @@ from pathlib import Path
 from statistics import NormalDist
 from typing import Callable
 
-from . import backtest, config
+from . import accounting, backtest, config
 from .backtest import CAPITALS, Table
 from .strategies import (BENCHMARKS, CASH_ETF, STRATEGIES, History, Strategy, Targets, above_trend, realized_vol)
 
@@ -81,9 +92,9 @@ MIN_HALF_SHARPE = 1.0
 MAX_FALL = 0.25
 MIN_NEIGHBOUR_SHARPE = 1.5
 NEIGHBOUR_FACTORS = (0.8, 1.2)
-# Rules and mixes tried before this search: the lab's 10 rules, its regime switcher and its equal mix (bot/backtest.py),
-# and the 6 rules of search rounds 1-2 (bot/search.py).
-TRIALS_BEFORE = 18
+# Rules and mixes tried on past prices before this search: the lab's 10 rules, its regime switcher and its equal mix
+# (bot/backtest.py), the 6 rules of search rounds 1-2 (bot/search.py) and the retired day-trading rule (bot/dt_backtest.py).
+TRIALS_BEFORE = 19
 EULER_GAMMA = 0.5772156649015329
 
 # --- round 3 ------------------------------------------------------------------------------------------------
@@ -423,11 +434,14 @@ def neighbours(spec: Spec) -> list[dict]:
     return out
 
 
-def check_neighbours(table: Table, spec: Spec, capital: float, rf: list[float]) -> list[dict]:
+def check_neighbours(table: Table, spec: Spec, capital: float, rf: list[float], first: int) -> list[dict]:
+    """Each neighbour over the same days as the rule itself (from `first`), or from its own first decision if later."""
     rows = []
     for change in neighbours(spec):
         series = backtest.current_targets(spec.strategy(change), table)
         start = ready_day(series)
+        if start is not None:
+            start = max(start, first)
         if start is None or start >= len(table.dates) - 2:
             rows.append({"change": change, "sharpe": None, "passes": False})
             continue
@@ -455,7 +469,9 @@ def run_search(table: Table) -> dict:
     trials = TRIALS_BEFORE + len(specs)
     daily = [daily_sharpe(scored[k][small]["excess"]) for k in specs]
     daily = [d for d in daily if d is not None]
-    variance = statistics.variance(daily) if len(daily) >= 2 else 0.0
+    days = n - start
+    noise = 1.0 / (days - 1)  # spread of daily Sharpe ratios that pure noise gives over these days
+    variance = max(statistics.variance(daily) if len(daily) >= 2 else 0.0, noise)
     benchmark = expected_max_sharpe(trials, variance)
 
     portfolios = {}
@@ -476,17 +492,18 @@ def run_search(table: Table) -> dict:
         if k in specs:
             deflated = probabilistic_sharpe(sc["excess"], benchmark)
             full = sharpe(sc["excess"])  # the lab's Sharpe, before rounding
+            fall = accounting.max_drawdown([small] + sc["run"].values)  # before rounding
             checks = {
                 "sharpe": {"value": m["sharpe"], "passes": full is not None and full >= MIN_SHARPE},
                 "deflated": {"value": None if deflated is None else round(deflated, 4),
                              "passes": deflated is not None and deflated >= MIN_DEFLATED},
                 "halves": {"value": row["halves"],
                            "passes": all(h is not None and h >= MIN_HALF_SHARPE for h in sc["halves"])},
-                "worst_fall": {"value": m["max_fall"], "passes": m["max_fall"] <= MAX_FALL},
+                "worst_fall": {"value": m["max_fall"], "passes": fall <= MAX_FALL},
             }
             first_four = all(c["passes"] for c in checks.values())
             if first_four:
-                rows = check_neighbours(table, specs[k], small, rf)
+                rows = check_neighbours(table, specs[k], small, rf, start)
                 checks["neighbours"] = {"value": rows, "passes": bool(rows) and all(r["passes"] for r in rows)}
             else:
                 checks["neighbours"] = {"value": None, "passes": False, "why": "not checked: fails an earlier check"}
@@ -498,7 +515,7 @@ def run_search(table: Table) -> dict:
     return {
         "round": ROUND,
         "period": [table.dates[start], table.dates[-1]],
-        "days": n - start,
+        "days": days,
         "bar": {"min_sharpe": MIN_SHARPE, "min_deflated": MIN_DEFLATED, "min_half_sharpe": MIN_HALF_SHARPE,
                 "max_fall": MAX_FALL, "min_neighbour_sharpe": MIN_NEIGHBOUR_SHARPE,
                 "neighbour_factors": list(NEIGHBOUR_FACTORS), "capital_usd": small},
@@ -523,7 +540,7 @@ def main() -> None:
     out = run_search(table)
     out = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
            "data": {"first_day": table.dates[0], "last_day": table.dates[-1], "days": len(table.dates),
-                    "feed": feed, "adjusted": "splits, dividends and spin-offs", "symbols": symbols},
+                    "feed": feed, "adjusted": "Alpaca adjustment all", "symbols": symbols},
            "costs": {"fee_per_order_usd": config.FEE_PER_ORDER_USD, "fee_rate": config.FEE_RATE,
                      "slippage": backtest.SLIPPAGE, "min_trade_fraction": config.MIN_TRADE_FRACTION},
            **out}
