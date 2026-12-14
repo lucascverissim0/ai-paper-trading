@@ -172,10 +172,10 @@ class StockRulesTest(unittest.TestCase):
 class NoLookAheadTest(unittest.TestCase):
     def test_changing_later_bars_never_changes_a_decision(self):
         n = 700
-        series = {s: walk(n, 0.0003, 0.012, seed=i) for i, s in enumerate(ss.search_symbols())}
+        series = {s: walk(n, 0.0003, 0.012, seed=i) for i, s in enumerate(every_symbol())}
         dates = business_days("2016-01-04", n)
         rng = random.Random(11)
-        specs = ss.candidates()
+        specs = {f"{r}.{k}": s for r in ss.ROUNDS for k, s in ss.candidates(r).items()}
         for k in (400, 455, 600, 699):  # inside quarters, and day 455 is a quarter's first day (2017-10-02)
             before = {key: s.strategy().targets(History(dates, series, k)) for key, s in specs.items()}
             shaken = {s: v[:k] + [x * rng.uniform(0.5, 1.5) for x in v[k:]] for s, v in series.items()}
@@ -214,7 +214,7 @@ class DeflatedSharpeTest(unittest.TestCase):
 
 class NeighboursTest(unittest.TestCase):
     def test_each_setting_moves_alone(self):
-        spec = ss.candidates()["gtaa5_vt"]
+        spec = ss.candidates(3)["gtaa5_vt"]
         rows = ss.neighbours(spec)
         self.assertIn({"trend_days": 160}, rows)
         self.assertIn({"trend_days": 240}, rows)
@@ -225,31 +225,39 @@ class NeighboursTest(unittest.TestCase):
         self.assertEqual(len(rows), 6)
 
 
+def every_symbol() -> list[str]:
+    return sorted({s for r in ss.ROUNDS for s in ss.search_symbols(r)})
+
+
 def world(n: int, drift: float, noise: float) -> dict[str, list[float]]:
-    out = {s: walk(n, drift, noise, seed=i) for i, s in enumerate(ss.search_symbols())}
+    out = {s: walk(n, drift, noise, seed=i) for i, s in enumerate(every_symbol())}
     out[CASH_ETF] = line(n, 100, 0.01)
     return out
 
 
+OTHER_CHECKS = ("sharpe", "deflated", "halves", "worst_fall", "growth_above_bills")
+
+
 class RunSearchTest(unittest.TestCase):
     def test_random_prices_pass_nothing_and_skip_the_neighbours(self):
-        out = ss.run_search(table(world(1300, 0.0002, 0.012)))
+        out = ss.run_search(table(world(1300, 0.0002, 0.012)), 3)
         json.dumps(out)  # the output can be saved
         self.assertEqual(out["round"], 3)
-        self.assertEqual(out["trials"], {"before": 19, "this_search": 7, "total": 26})
+        self.assertEqual(out["trials"], {"before": 19, "this_round": 7, "total": 26})
         self.assertEqual(out["passed"], [])
         cands = {k: p for k, p in out["portfolios"].items() if p["kind"] == "candidate"}
-        self.assertEqual(set(cands), set(ss.candidates()))
+        self.assertEqual(set(cands), set(ss.candidates(3)))
         for k, p in cands.items():
-            self.assertEqual(set(p["checks"]), {"sharpe", "deflated", "halves", "worst_fall", "neighbours"})
+            self.assertEqual(set(p["checks"]), {"sharpe", "deflated", "halves", "worst_fall", "growth_above_bills",
+                                                "neighbours"})
             self.assertEqual(p["passes"], all(c["passes"] for c in p["checks"].values()))
-            if not all(p["checks"][c]["passes"] for c in ("sharpe", "deflated", "halves", "worst_fall")):
+            if not all(p["checks"][c]["passes"] for c in OTHER_CHECKS):
                 self.assertIsNone(p["checks"]["neighbours"]["value"])
         self.assertEqual(out["passed"], [k for k, p in cands.items() if p["passes"]])
         self.assertEqual({k for k, p in out["portfolios"].items() if p["kind"] == "reference"}, set(ss.REFERENCES))
 
     def test_a_steady_rise_reaches_the_neighbour_check(self):
-        out = ss.run_search(table(world(1300, 0.001, 0.002)))
+        out = ss.run_search(table(world(1300, 0.001, 0.002)), 3)
         g = out["portfolios"]["gtaa5"]
         self.assertTrue(g["checks"]["sharpe"]["passes"])
         rows = g["checks"]["neighbours"]["value"]
@@ -263,14 +271,14 @@ class EachCheckCanFailTest(unittest.TestCase):
     """In a steady rise GTAA 5 passes everything (above); moving one bar must fail it."""
 
     def setUp(self):
-        self.saved = (ss.MIN_HALF_SHARPE, ss.MAX_FALL, ss.MIN_NEIGHBOUR_SHARPE)
+        self.saved = (ss.MIN_HALF_SHARPE, ss.MAX_FALL, ss.MIN_NEIGHBOUR_SHARPE, ss.MIN_EXCESS_GROWTH)
         self.prices = table(world(900, 0.001, 0.002))
 
     def tearDown(self):
-        ss.MIN_HALF_SHARPE, ss.MAX_FALL, ss.MIN_NEIGHBOUR_SHARPE = self.saved
+        ss.MIN_HALF_SHARPE, ss.MAX_FALL, ss.MIN_NEIGHBOUR_SHARPE, ss.MIN_EXCESS_GROWTH = self.saved
 
     def gtaa5(self) -> dict:
-        out = ss.run_search(self.prices)
+        out = ss.run_search(self.prices, 3)
         self.assertNotIn("gtaa5", out["passed"])
         return out["portfolios"]["gtaa5"]
 
@@ -286,11 +294,105 @@ class EachCheckCanFailTest(unittest.TestCase):
         self.assertFalse(g["checks"]["worst_fall"]["passes"])
         self.assertIsNone(g["checks"]["neighbours"]["value"])
 
+    def test_growth_above_bills(self):
+        ss.MIN_EXCESS_GROWTH = 10.0
+        g = self.gtaa5()
+        self.assertFalse(g["checks"]["growth_above_bills"]["passes"])
+        self.assertIsNone(g["checks"]["neighbours"]["value"])
+
     def test_neighbours(self):
         ss.MIN_NEIGHBOUR_SHARPE = 1000.0
         g = self.gtaa5()
-        self.assertTrue(all(g["checks"][c]["passes"] for c in ("sharpe", "deflated", "halves", "worst_fall")))
+        self.assertTrue(all(g["checks"][c]["passes"] for c in OTHER_CHECKS))
         self.assertFalse(g["checks"]["neighbours"]["passes"])
+
+
+class RoundFourRulesTest(unittest.TestCase):
+    def test_three_fund_trend(self):
+        n = 260
+        series = {"SPY": line(n, 100, 0.1), "IEF": line(n, 200, -0.1), "GLD": line(n, 100, 0.1),
+                  CASH_ETF: line(n, 100, 0.001)}
+        self.assertEqual(ss.trend3({"trend_days": 200})(history(series)),
+                         {"SPY": 0.3333, "GLD": 0.3333, CASH_ETF: 0.3333})
+
+    def test_permanent_portfolio(self):
+        h = history({"SPY": line(5, 100, 1)})
+        self.assertEqual(ss.permanent({"stocks": 0.25})(h), {"SPY": 0.25, "TLT": 0.25, "GLD": 0.25, CASH_ETF: 0.25})
+        self.assertEqual(ss.permanent({"stocks": 0.4})(h), {"SPY": 0.4, "TLT": 0.2, "GLD": 0.2, CASH_ETF: 0.2})
+
+    def test_volatility_managed_trend(self):
+        rule = ss.vol_managed_trend("SPY")(dict(ss.VMT_PARAMS))
+        calm_then_wild = [100 * 1.001 ** i for i in range(280)]
+        for i in range(21):  # the last month swings much more than the year before
+            calm_then_wild.append(calm_then_wild[-1] * (1.03 if i % 2 else 0.98))
+        h = history({"SPY": calm_then_wild, CASH_ETF: line(len(calm_then_wild), 100, 0.001)})
+        closes = h.closes("SPY")
+        expected = min(1.0, ss.realized_vol(closes, 252) / ss.realized_vol(closes, 21))
+        expected = math.floor(expected / 0.25 + 1e-9) * 0.25
+        got = rule(h)
+        self.assertLess(expected, 1.0)
+        self.assertEqual(got.get("SPY", 0.0), expected)
+        self.assertAlmostEqual(sum(got.values()), 1.0)
+        wild_then_calm = [100.0]
+        for i in range(299):  # rising; the last month swings much less than the year before
+            swing = 0.0005 if i >= 278 else 0.01
+            wild_then_calm.append(wild_then_calm[-1] * 1.001 * (1 + swing if i % 2 else 1 - swing))
+        h2 = history({"SPY": wild_then_calm, CASH_ETF: line(300, 100, 0.001)})
+        self.assertEqual(rule(h2), {"SPY": 1.0})
+        falling = [300 - 0.5 * i for i in range(300)]
+        h3 = history({"SPY": falling, CASH_ETF: line(300, 100, 0.001)})
+        self.assertEqual(rule(h3), {CASH_ETF: 1.0})
+
+    def test_trend_mix_is_half_and_half(self):
+        n = 260
+        series = {"QQQ": line(n, 100, 0.1), "SPY": line(n, 100, 0.1), "IEF": line(n, 100, 0.1),
+                  "GLD": line(n, 100, 0.1), CASH_ETF: line(n, 100, 0.001)}
+        got = ss.trend_mix({"nasdaq.trend_days": 200, "three.trend_days": 200})(history(series))
+        self.assertEqual(got, {"QQQ": 0.5, "SPY": 0.1667, "IEF": 0.1667, "GLD": 0.1667})
+
+    def test_trials_count_every_earlier_round(self):
+        self.assertEqual(ss.trials_before(3), 19)
+        self.assertEqual(ss.trials_before(4), 26)
+
+
+class CeilingTest(unittest.TestCase):
+    def test_solve(self):
+        self.assertEqual([round(x, 9) for x in ss.solve([[2.0, 1.0], [1.0, 3.0]], [3.0, 5.0])], [0.8, 1.4])
+        self.assertIsNone(ss.solve([[1.0, 2.0], [2.0, 4.0]], [1.0, 2.0]))
+
+    def test_best_mix_matches_the_two_fund_formula(self):
+        rng = random.Random(9)
+        a = [rng.gauss(0.0006, 0.010) for _ in range(800)]
+        b = [rng.gauss(0.0004, 0.005) for _ in range(800)]
+        bad = [rng.gauss(-0.0005, 0.010) for _ in range(800)]
+        got = ss.best_fixed_mix({"A": a, "B": b, "BAD": bad})
+        self.assertNotIn("BAD", got["weights"])
+        ma, mb = statistics.mean(a), statistics.mean(b)
+        cab = sum((x - ma) * (y - mb) for x, y in zip(a, b)) / (len(a) - 1)
+        cov = [[statistics.variance(a), cab], [cab, statistics.variance(b)]]
+        z = ss.solve(cov, [ma, mb])
+        self.assertAlmostEqual(got["weights"]["A"], round(z[0] / sum(z), 4))
+        self.assertAlmostEqual(got["sharpe"], round(math.sqrt((ma * z[0] + mb * z[1]) * 252), 2))
+        alone = max(ss.sharpe(a), ss.sharpe(b))
+        self.assertGreaterEqual(got["sharpe"], round(alone, 2))
+
+    def test_round_four_run_shows_the_ceiling(self):
+        out = ss.run_search(table(world(900, 0.0003, 0.01)), 4)
+        json.dumps(out)
+        self.assertEqual(out["trials"], {"before": 26, "this_round": 5, "total": 31})
+        self.assertEqual(set(k for k, p in out["portfolios"].items() if p["kind"] == "candidate"),
+                         set(ss.candidates(4)))
+        c = out["hindsight_ceiling"]
+        self.assertEqual(c["funds"], sorted(ss.CEILING_FUNDS))
+        self.assertAlmostEqual(sum(c["weights"].values()), 1.0, places=3)
+        self.assertGreaterEqual(c["sharpe"], out["portfolios"]["spy_hold"]["metrics"]["1000"]["sharpe"] - 0.05)
+
+
+class GrowthTest(unittest.TestCase):
+    def test_growth_above_bills(self):
+        values = [1000 * 1.0004 ** (i + 1) for i in range(252)]
+        rf = [0.0001] * 252
+        self.assertAlmostEqual(ss.excess_growth(values, 1000, rf), 1.0004 ** 252 - 1.0001 ** 252)
 
 
 if __name__ == "__main__":

@@ -213,7 +213,8 @@ Lucas asked on 2026-12-14 to keep looking until a rule shows a Sharpe ratio of a
 The February decision and the code that decides on the paper accounts do not change. A rule that passes goes on
 paper or real money only if Lucas decides so.
 
-**The bar** (fixed on 2026-12-14 before any run; at $1,000, after all costs, on the whole history from early 2017):
+**The bar** (fixed on 2026-12-14 before any run, check 6 added by Lucas after round 3; at $1,000, after all costs,
+on the whole history from early 2017):
 
 1. A Sharpe ratio of at least 2.0 (mean daily return above T-bills / its standard deviation x the square root of 252).
 2. A deflated Sharpe ratio of at least 0.95 (Bailey and Lopez de Prado 2014): the result is corrected for luck,
@@ -221,6 +222,8 @@ paper or real money only if Lucas decides so.
 3. A Sharpe of at least 1.0 in each half of the days.
 4. A worst fall of at most 25%.
 5. Each setting moved 20% down or up keeps a Sharpe of at least 1.5 over the same days.
+6. It performs well too: a yearly growth at least 5 points above the T-bills' over the same days (a Sharpe of 2
+   alone can come from a fund that earns 1% a year above T-bills with 0.5% swings).
 
 Then, before any real money, a rule that passes runs on paper for at least 3 months and its paper result must match
 its back-test (same orders, fees and value within 1%). Three months cannot prove a Sharpe of 2; they catch faults.
@@ -251,9 +254,27 @@ Technologies, whose tickers do not give one continuous price history (a small ch
 **Honest limits:** about 10 years of prices (Alpaca serves from 2016), with one crash (2020) and one bear market
 (2022). The US stock market's long-run Sharpe is about 0.3-0.5, and the best of the 18 rules before had 0.46 on
 2022-2026. At $1,000 each order costs at least $1, so rules with many funds pay much in fees; the output also shows
-$10,000. Results: `docs/data/sharpe_search.json`.
+$10,000. Results: `docs/data/sharpe_search_round3.json`, `..._round4.json`, ...
 
-Run it: *Actions* > *sharpe-search* > *Run workflow* (a few minutes, no cost).
+**Round 3 result (2017-04-03 to 2026-12-11):** none passes. Best Sharpe at $1,000: risk parity 0.51 (0.62 at
+$10,000); SPY held 0.66, Nasdaq-100 trend 0.75. At $1,000, fees of $155-$511 over the period cut the Sharpe of the
+many-fund rules by up to 0.44. Table on pull request #12. Lesson: at $1,000 a rule must trade little.
+
+**Round 4** (fixed on 2026-12-14 after round 3's result and before its run): few funds, few orders.
+
+| Candidate | Rule | Source |
+|---|---|---|
+| Three-fund trend | SPY, IEF, GLD, a third each; a third below its 200-day average to T-bills | Faber 2007 |
+| Permanent portfolio | a quarter each in SPY, TLT, GLD and T-bills, always held | Browne 1999 |
+| S&P 500 trend, volatility-managed | SPY while above its 200-day average, exposure = volatility over 252 days / over 21 days, at most 1, steps of 0.25 | Faber 2007; Moreira and Muir 2017 |
+| Nasdaq-100 trend, volatility-managed | the same on QQQ (Nasdaq-100 chosen with hindsight) | the same |
+| Trend mix | half the lab's Nasdaq-100 trend, half three-fund trend | Faber 2007 |
+
+Also shown, not a rule and not counted as a try: the **hindsight ceiling**, the best Sharpe that any fixed long-only
+mix of 12 funds had over the same days, chosen knowing the whole period, with no fees. No fixed-weight rule on these
+funds can beat it, so it shows how far a Sharpe of 2 is.
+
+Run it: *Actions* > *sharpe-search* > *Run workflow* (a few minutes, no cost; the latest round unless one is given).
 
 ## Strategy orchestrator: Claude picks among the kept strategies (paper account 2, since 2026-12-08)
 

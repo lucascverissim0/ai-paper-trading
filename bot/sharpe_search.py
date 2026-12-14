@@ -3,9 +3,10 @@
 Lucas (2026-12-14): "I want to look and keep looking and doing research until you find at least a sharpe of 2", with
 funds and stocks (no crypto). This ends the freeze of 2026-12-14 for strategy searches only: the February decision
 (README) and the code that decides on the two paper accounts do not change. Results go to
-docs/data/sharpe_search.json; no rule goes on paper or real money unless Lucas decides so.
+docs/data/sharpe_search_round<N>.json; no rule goes on paper or real money unless Lucas decides so.
 
-The bar, fixed on 2026-12-14 before any run. A rule passes only if all 5 checks hold, at $1,000, after all costs:
+The bar, fixed on 2026-12-14 before any run (check 6 added by Lucas on 2026-12-14 after round 3, before round 4). A
+rule passes only if all 6 checks hold, at $1,000, after all costs:
 1. A Sharpe ratio of at least 2.0 over the whole history (the lab's Sharpe: the mean daily return above T-bills
    divided by its standard deviation, times the square root of 252).
 2. A deflated Sharpe ratio of at least 0.95 (Bailey and Lopez de Prado, "The Deflated Sharpe Ratio", Journal of
@@ -17,7 +18,9 @@ The bar, fixed on 2026-12-14 before any run. A rule passes only if all 5 checks 
 4. A worst fall of at most 25%.
 5. Neighbours: each numeric setting at 0.8 and at 1.2 times its value (one setting at a time) keeps a Sharpe of at
    least 1.5 over the same days (a rule that works only with its exact settings is luck). Checked only for a rule
-   that passes 1-4.
+   that passes all the other checks.
+6. It must perform well too (Lucas): a yearly growth after all costs at least 5 points above the T-bills' over the
+   same days (a Sharpe of 2 alone can come from a fund that earns 1% a year above T-bills with 0.5% swings).
 After that, before any real money: a rule that passes runs on paper from the day it passes, for at least 3 months, and
 its paper result must match its back-test (same orders, fees and value within 1%). Three months cannot prove a Sharpe
 of 2; they catch faults and a back-test that cannot be copied in real trading. Lucas decides each step.
@@ -59,12 +62,32 @@ hindsight), without DuPont (DD) and United Technologies (UTX): both changed into
 Raytheon Technologies in 2020) and their tickers do not give one continuous price history. Leaving them out is a small
 choice made knowing what happened to them.
 
+Round 3 result (run of 2026-12-14, 2017-04-03 to 2026-12-11): none passed. Best Sharpe at $1,000: risk parity 0.51;
+SPY held 0.66, Nasdaq-100 trend 0.75. Fees at $1,000 cut the many-fund rules by up to 0.44 (blend 0.13, 0.57 at
+$10,000). Lesson: at $1,000 a rule must trade little.
+
+Round 4, fixed on 2026-12-14 after round 3's result and before any round-4 run: few funds, few orders.
+- Three-fund trend: US stocks (SPY), US 7-10 year Treasuries (IEF) and gold (GLD), a third each; a third whose fund
+  is below its 200-day average goes to T-bills. Faber (2007)'s filter on the three main kinds of asset.
+- Permanent portfolio: a quarter each in US stocks (SPY), US 20+ year Treasuries (TLT), gold (GLD) and T-bills (BIL),
+  always held. Browne, "Fail-Safe Investing" (1999).
+- S&P 500 trend, volatility-managed: SPY while it is above its 200-day average, at an exposure of (its volatility over
+  the last 252 days / its volatility over the last 21 days), at most 1, rounded down to a step of 0.25; the rest and
+  the days below the average in T-bills. Faber (2007); Moreira and Muir, "Volatility-Managed Portfolios" (Journal of
+  Finance, 2017), with the last year's volatility as the normal level.
+- Nasdaq-100 trend, volatility-managed: the same on QQQ (the Nasdaq-100 was chosen in 2026, with hindsight).
+- Trend mix: half the lab's Nasdaq-100 trend (QQQ above its 200-day average, else T-bills), half three-fund trend.
+Also shown, not a rule and not counted as a try: the hindsight ceiling, the best Sharpe that any fixed long-only mix of
+12 funds (SPY, QQQ, IWM, EFA, EEM, IEF, TLT, AGG, LQD, GLD, DBC, VNQ) had over the same days, chosen knowing the
+whole history, with no fees and rebalanced every day. No rule built on these funds that holds fixed weights can beat
+it, so it shows how far a Sharpe of 2 is.
+
 Honest limits: this is about 10 years of prices (Alpaca serves from 2016), with one big crash (2020) and one bear
 market (2022). A Sharpe of 2 means a yearly return 2 times its yearly swings: the US stock market's long-run Sharpe is
 about 0.3-0.5. At $1,000, each order costs at least $1, so rules with many funds pay much in fees; the output shows
 $10,000 too.
 
-Run with:  python -m bot.sharpe_search   (GitHub workflow sharpe-search; writes docs/data/sharpe_search.json)
+Run with:  python -m bot.sharpe_search   (GitHub workflow sharpe-search; the latest round, or SHARPE_ROUND=3)
 """
 from __future__ import annotations
 
@@ -82,8 +105,7 @@ from . import accounting, backtest, config
 from .backtest import CAPITALS, Table
 from .strategies import (BENCHMARKS, CASH_ETF, STRATEGIES, History, Strategy, Targets, above_trend, realized_vol)
 
-OUTPUT_PATH = os.environ.get("SHARPE_SEARCH_PATH") or "docs/data/sharpe_search.json"
-ROUND = 3
+OUTPUT_DIR = "docs/data"
 
 # --- the bar (fixed on 2026-12-14 before any run) ---------------------------------------------------------
 MIN_SHARPE = 2.0
@@ -92,6 +114,7 @@ MIN_HALF_SHARPE = 1.0
 MAX_FALL = 0.25
 MIN_NEIGHBOUR_SHARPE = 1.5
 NEIGHBOUR_FACTORS = (0.8, 1.2)
+MIN_EXCESS_GROWTH = 0.05   # Lucas, 2026-12-14 after round 3: yearly growth at least 5 points above T-bills
 # Rules and mixes tried on past prices before this search: the lab's 10 rules, its regime switcher and its equal mix
 # (bot/backtest.py), the 6 rules of search rounds 1-2 (bot/search.py) and the retired day-trading rule (bot/dt_backtest.py).
 TRIALS_BEFORE = 19
@@ -104,6 +127,8 @@ DOW_2016 = ("MMM", "AXP", "AAPL", "BA", "CAT", "CVX", "CSCO", "KO", "XOM", "GE",
             "JPM", "MCD", "MRK", "MSFT", "NKE", "PFE", "PG", "TRV", "UNH", "VZ", "V", "WMT", "DIS")
 QUARTER_MONTHS = (1, 4, 7, 10)
 REFERENCES = ("spy_hold", "qqq_hold", "bills_hold", "nasdaq_trend")
+THREE = ("SPY", "IEF", "GLD")
+CEILING_FUNDS = ("SPY", "QQQ", "IWM", "EFA", "EEM", "IEF", "TLT", "AGG", "LQD", "GLD", "DBC", "VNQ")
 
 
 # --- building blocks ----------------------------------------------------------------------------------------
@@ -159,15 +184,63 @@ def quarter_start(dates: list[str], i: int) -> int:
 
 
 # --- the rules (factories: settings in, decision function out) ----------------------------------------------
+def _trend_slots(hist: History, funds: tuple, trend_days: int) -> Targets | None:
+    """An equal slot per fund; a slot whose fund is below its trend_days average goes to T-bills."""
+    out: Targets = {}
+    for s in funds:
+        up = above_trend(hist.closes(s), trend_days)
+        if up is None:
+            return None
+        key = s if up else CASH_ETF
+        out[key] = out.get(key, 0.0) + 1.0 / len(funds)
+    return out
+
+
+def _tidy_or_none(t: Targets | None) -> Targets | None:
+    return None if t is None else tidy(t)
+
+
 def gtaa(p: dict) -> Callable[[History], Targets | None]:
-    def decide(hist: History) -> Targets | None:
-        out: Targets = {}
-        for s in GTAA:
-            up = above_trend(hist.closes(s), p["trend_days"])
-            if up is None:
+    return lambda hist: _tidy_or_none(_trend_slots(hist, GTAA, p["trend_days"]))
+
+
+def trend3(p: dict) -> Callable[[History], Targets | None]:
+    return lambda hist: _tidy_or_none(_trend_slots(hist, THREE, p["trend_days"]))
+
+
+def permanent(p: dict) -> Callable[[History], Targets | None]:
+    """`stocks` in SPY, the rest in equal parts of TLT, GLD and T-bills (Browne: a quarter each)."""
+    rest = (1.0 - p["stocks"]) / 3
+    return lambda hist: tidy({"SPY": p["stocks"], "TLT": rest, "GLD": rest, CASH_ETF: rest})
+
+
+def vol_managed_trend(fund: str) -> Callable[[dict], Callable[[History], Targets | None]]:
+    def factory(p: dict) -> Callable[[History], Targets | None]:
+        def decide(hist: History) -> Targets | None:
+            closes = hist.closes(fund)
+            up = above_trend(closes, p["trend_days"])
+            short, normal = realized_vol(closes, p["vol_short"]), realized_vol(closes, p["vol_long"])
+            if up is None or short is None or normal is None:
                 return None
-            key = s if up else CASH_ETF
-            out[key] = out.get(key, 0.0) + 1.0 / len(GTAA)
+            if not up:
+                return {CASH_ETF: 1.0}
+            exposure = 1.0 if short <= 0 else min(1.0, normal / short)
+            exposure = math.floor(exposure / p["step"] + 1e-9) * p["step"]
+            return tidy({fund: exposure, CASH_ETF: 1.0 - exposure})
+        return decide
+    return factory
+
+
+def trend_mix(p: dict) -> Callable[[History], Targets | None]:
+    def decide(hist: History) -> Targets | None:
+        a = _trend_slots(hist, ("QQQ",), p["nasdaq.trend_days"])
+        b = _trend_slots(hist, THREE, p["three.trend_days"])
+        if a is None or b is None:
+            return None
+        out: Targets = {}
+        for t in (a, b):
+            for s, w in t.items():
+                out[s] = out.get(s, 0.0) + w / 2
         return tidy(out)
     return decide
 
@@ -322,8 +395,8 @@ RPT_PARAMS = {"vol_days": 63, "trend_days": 200}
 LV_PARAMS = {"vol_days": 252, "count": 10}
 
 
-def candidates() -> dict[str, Spec]:
-    every = (
+def round3() -> tuple[Spec, ...]:
+    return (
         Spec("gtaa5", "GTAA 5", "SPY, EFA, IEF, DBC and VNQ, a fifth each; a fifth whose fund is below its 200-day "
              "average goes to T-bills (BIL). Monthly.", GTAA_SRC, GTAA + (CASH_ETF,), {"trend_days": 200}, gtaa),
         Spec("gtaa5_vt", "GTAA 5, volatility target", "The same 5 funds weighted by 1 / volatility (63 days), a fund "
@@ -347,12 +420,52 @@ def candidates() -> dict[str, Spec]:
              {**{f"gtaa_vt.{k}": v for k, v in VT_PARAMS.items()}, **{f"parity_trend.{k}": v for k, v in RPT_PARAMS.items()},
               **{f"low_vol.{k}": v for k, v in LV_PARAMS.items()}}, blend),
     )
-    return {s.key: s for s in every}
 
 
-def search_symbols() -> list[str]:
-    out = {"SPY", CASH_ETF}
-    for s in candidates().values():
+FABER_SRC = "Faber, A Quantitative Approach to Tactical Asset Allocation (Journal of Wealth Management, 2007)"
+VM_SRC = ("Moreira and Muir, Volatility-Managed Portfolios (Journal of Finance, 2017), with the last year's volatility "
+          "as the normal level; trend filter: " + FABER_SRC)
+VMT_PARAMS = {"trend_days": 200, "vol_short": 21, "vol_long": 252, "step": 0.25}
+
+
+def round4() -> tuple[Spec, ...]:
+    return (
+        Spec("trend3", "Three-fund trend", "SPY, IEF and GLD, a third each; a third whose fund is below its 200-day "
+             "average goes to T-bills (BIL). Monthly.", FABER_SRC, THREE + (CASH_ETF,), {"trend_days": 200}, trend3),
+        Spec("permanent", "Permanent portfolio", "A quarter each in SPY, TLT, GLD and T-bills (BIL), always held.",
+             "Browne, Fail-Safe Investing (1999)", ("SPY", "TLT", "GLD", CASH_ETF), {"stocks": 0.25}, permanent),
+        Spec("sp500_trend_vm", "S&P 500 trend, volatility-managed", "SPY while above its 200-day average, at an "
+             "exposure of (volatility over 252 days / volatility over 21 days), at most 1, in steps of 0.25; the rest "
+             "in T-bills. Monthly.", VM_SRC, ("SPY", CASH_ETF), dict(VMT_PARAMS), vol_managed_trend("SPY")),
+        Spec("nasdaq_trend_vm", "Nasdaq-100 trend, volatility-managed", "The same on QQQ. Monthly.",
+             VM_SRC + ". The Nasdaq-100 was chosen in 2026, with hindsight", ("QQQ", CASH_ETF), dict(VMT_PARAMS),
+             vol_managed_trend("QQQ")),
+        Spec("trend_mix", "Trend mix", "Half the lab's Nasdaq-100 trend (QQQ above its 200-day average, else T-bills), "
+             "half three-fund trend. Monthly.", FABER_SRC + ". The Nasdaq-100 was chosen in 2026, with hindsight",
+             ("QQQ",) + THREE + (CASH_ETF,), {"nasdaq.trend_days": 200, "three.trend_days": 200}, trend_mix),
+    )
+
+
+ROUNDS: dict[int, Callable[[], tuple]] = {3: round3, 4: round4}
+LATEST = max(ROUNDS)
+
+
+def candidates(round_: int = LATEST) -> dict[str, Spec]:
+    return {s.key: s for s in ROUNDS[round_]()}
+
+
+def trials_before(round_: int) -> int:
+    """Rules and mixes tried before this round: those before the Sharpe search and the earlier rounds'."""
+    return TRIALS_BEFORE + sum(len(ROUNDS[r]()) for r in ROUNDS if r < round_)
+
+
+def output_path(round_: int) -> str:
+    return os.environ.get("SHARPE_SEARCH_PATH") or f"{OUTPUT_DIR}/sharpe_search_round{round_}.json"
+
+
+def search_symbols(round_: int = LATEST) -> list[str]:
+    out = {"SPY", CASH_ETF, *CEILING_FUNDS}
+    for s in candidates(round_).values():
         out.update(s.symbols)
     for k in REFERENCES:
         out.update({**STRATEGIES, **BENCHMARKS}[k].symbols)
@@ -451,9 +564,82 @@ def check_neighbours(table: Table, spec: Spec, capital: float, rf: list[float], 
     return rows
 
 
-def run_search(table: Table) -> dict:
-    """Every candidate and reference over the same days. Pure: no network."""
-    specs = candidates()
+def solve(a: list[list[float]], b: list[float]) -> list[float] | None:
+    """x with a x = b (Gauss elimination with partial pivoting); None if `a` is singular."""
+    n = len(b)
+    m = [row[:] + [b[i]] for i, row in enumerate(a)]
+    for col in range(n):
+        piv = max(range(col, n), key=lambda r: abs(m[r][col]))
+        if abs(m[piv][col]) < 1e-18:
+            return None
+        m[col], m[piv] = m[piv], m[col]
+        for r in range(n):
+            if r != col:
+                f = m[r][col] / m[col][col]
+                for c in range(col, n + 1):
+                    m[r][c] -= f * m[col][c]
+    return [m[i][n] / m[i][i] for i in range(n)]
+
+
+def best_fixed_mix(excess: dict[str, list[float]]) -> dict | None:
+    """Highest yearly Sharpe of a fixed long-only mix (weights >= 0, summing to 1, rebalanced daily, no fees) of the
+    funds' daily returns above T-bills. Exact: the best long-only mix is the best unconstrained one of some group of
+    funds whose weights all come out positive, so every group is tried."""
+    funds = sorted(excess)
+    n = len(funds)
+    if n == 0:
+        return None
+    days = len(excess[funds[0]])
+    mean = {s: sum(excess[s]) / days for s in funds}
+    cov = {(a, b): sum((x - mean[a]) * (y - mean[b]) for x, y in zip(excess[a], excess[b])) / (days - 1)
+           for a in funds for b in funds}
+    best = None
+    for mask in range(1, 1 << n):
+        group = [funds[i] for i in range(n) if mask >> i & 1]
+        z = solve([[cov[(a, b)] for b in group] for a in group], [mean[a] for a in group])
+        if z is None or any(x <= 0 for x in z):
+            continue
+        sr2 = sum(mean[a] * x for a, x in zip(group, z))
+        if sr2 <= 0:
+            continue
+        sr = math.sqrt(sr2 * 252)
+        if best is None or sr > best["sharpe"]:
+            total = sum(z)
+            best = {"sharpe": round(sr, 2), "weights": {a: round(x / total, 4) for a, x in zip(group, z)}}
+    return best
+
+
+def hindsight_ceiling(table: Table, bounds: tuple[int, int], rf: list[float]) -> dict | None:
+    """best_fixed_mix of CEILING_FUNDS over `bounds`, from closes (the day before `bounds` to its end)."""
+    start, end = bounds
+    excess = {}
+    for s in CEILING_FUNDS:
+        c = table.closes.get(s)
+        if not c or any(v is None or v <= 0 for v in c[max(start - 1, 0):end + 1]):
+            continue
+        excess[s] = [c[i] / c[i - 1] - 1 - rf[i] for i in range(max(start, 1), end + 1)]
+    out = best_fixed_mix(excess)
+    if out is not None:
+        out["funds"] = sorted(excess)
+        out["note"] = ("Not a rule: the best fixed mix of these funds, chosen knowing the whole period, no fees, "
+                       "rebalanced daily. Not counted as a try.")
+    return out
+
+
+def excess_growth(values: list[float], capital: float, rf: list[float]) -> float | None:
+    """Yearly growth of `values` minus that of T-bills over the same days (rf: T-bill daily returns, same days)."""
+    days = len(values)
+    if days == 0 or values[-1] <= 0:
+        return None
+    bills = 1.0
+    for f in rf:
+        bills *= 1 + f
+    return (values[-1] / capital) ** (252 / days) - bills ** (252 / days)
+
+
+def run_search(table: Table, round_: int = LATEST) -> dict:
+    """Every candidate of `round_` and the references over the same days. Pure: no network."""
+    specs = candidates(round_)
     refs = {k: {**STRATEGIES, **BENCHMARKS}[k] for k in REFERENCES}
     current = {k: backtest.current_targets(s.strategy(), table) for k, s in specs.items()}
     current.update({k: backtest.current_targets(s, table) for k, s in refs.items()})
@@ -466,7 +652,8 @@ def run_search(table: Table) -> dict:
     small = CAPITALS[0]
     scored = {k: {c: score(table, current[k], bounds, c, rf) for c in CAPITALS} for k in current}
 
-    trials = TRIALS_BEFORE + len(specs)
+    before = trials_before(round_)
+    trials = before + len(specs)
     daily = [daily_sharpe(scored[k][small]["excess"]) for k in specs]
     daily = [d for d in daily if d is not None]
     days = n - start
@@ -493,6 +680,7 @@ def run_search(table: Table) -> dict:
             deflated = probabilistic_sharpe(sc["excess"], benchmark)
             full = sharpe(sc["excess"])  # the lab's Sharpe, before rounding
             fall = accounting.max_drawdown([small] + sc["run"].values)  # before rounding
+            growth = excess_growth(sc["run"].values, small, rf[start:])
             checks = {
                 "sharpe": {"value": m["sharpe"], "passes": full is not None and full >= MIN_SHARPE},
                 "deflated": {"value": None if deflated is None else round(deflated, 4),
@@ -500,9 +688,10 @@ def run_search(table: Table) -> dict:
                 "halves": {"value": row["halves"],
                            "passes": all(h is not None and h >= MIN_HALF_SHARPE for h in sc["halves"])},
                 "worst_fall": {"value": m["max_fall"], "passes": fall <= MAX_FALL},
+                "growth_above_bills": {"value": None if growth is None else round(growth, 4),
+                                       "passes": growth is not None and growth >= MIN_EXCESS_GROWTH},
             }
-            first_four = all(c["passes"] for c in checks.values())
-            if first_four:
+            if all(c["passes"] for c in checks.values()):
                 rows = check_neighbours(table, specs[k], small, rf, start)
                 checks["neighbours"] = {"value": rows, "passes": bool(rows) and all(r["passes"] for r in rows)}
             else:
@@ -513,13 +702,15 @@ def run_search(table: Table) -> dict:
         portfolios[k] = row
 
     return {
-        "round": ROUND,
+        "round": round_,
         "period": [table.dates[start], table.dates[-1]],
         "days": days,
         "bar": {"min_sharpe": MIN_SHARPE, "min_deflated": MIN_DEFLATED, "min_half_sharpe": MIN_HALF_SHARPE,
                 "max_fall": MAX_FALL, "min_neighbour_sharpe": MIN_NEIGHBOUR_SHARPE,
-                "neighbour_factors": list(NEIGHBOUR_FACTORS), "capital_usd": small},
-        "trials": {"before": TRIALS_BEFORE, "this_search": len(specs), "total": trials},
+                "neighbour_factors": list(NEIGHBOUR_FACTORS), "min_growth_above_bills": MIN_EXCESS_GROWTH,
+                "capital_usd": small},
+        "trials": {"before": before, "this_round": len(specs), "total": trials},
+        "hindsight_ceiling": hindsight_ceiling(table, bounds, rf),
         "luck_sharpe_yearly": round(benchmark * math.sqrt(252), 2),
         "passed": [k for k in specs if portfolios[k]["passes"]],
         "portfolios": portfolios,
@@ -530,30 +721,36 @@ def main() -> None:
     from .alpaca import AlpacaPaper
 
     broker = AlpacaPaper(os.environ.get("ALPACA_KEY_ID", ""), os.environ.get("ALPACA_SECRET_KEY", ""))
-    symbols = search_symbols()
+    round_ = int(os.environ.get("SHARPE_ROUND") or LATEST)
+    if round_ not in ROUNDS:
+        raise SystemExit(f"No round {round_}: rounds are {sorted(ROUNDS)}.")
+    symbols = search_symbols(round_)
     today = datetime.now(timezone.utc).date().isoformat()
     raw, feed = backtest.fetch_bars(broker, symbols, "2015-01-01T00:00:00Z", today + "T00:00:00Z")
     missing = [s for s in symbols if not raw.get(s)]
     if missing:
         raise SystemExit(f"No prices for {', '.join(missing)}: the search needs every symbol.")
     table = backtest.load_table(raw)
-    out = run_search(table)
+    out = run_search(table, round_)
     out = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
            "data": {"first_day": table.dates[0], "last_day": table.dates[-1], "days": len(table.dates),
                     "feed": feed, "adjusted": "Alpaca adjustment all", "symbols": symbols},
            "costs": {"fee_per_order_usd": config.FEE_PER_ORDER_USD, "fee_rate": config.FEE_RATE,
                      "slippage": backtest.SLIPPAGE, "min_trade_fraction": config.MIN_TRADE_FRACTION},
            **out}
-    path = Path(OUTPUT_PATH)
+    path = Path(output_path(round_))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=1) + "\n")
-    print(f"Round {ROUND}, {out['period'][0]} to {out['period'][1]}, {out['trials']['total']} rules tried in all; "
+    print(f"Round {round_}, {out['period'][0]} to {out['period'][1]}, {out['trials']['total']} rules tried in all; "
           f"best Sharpe of that many rules with no skill: about {out['luck_sharpe_yearly']}.")
     for k, p in out["portfolios"].items():
         m = p["metrics"]["1000"]
         tag = ("PASSES" if p["passes"] else "fails") if p["kind"] == "candidate" else "reference"
         print(f"- {p['label']}: Sharpe {m['sharpe']}, halves {p['halves']}, return {backtest._pct(m['total_return'])}, "
               f"worst fall {backtest._pct(-m['max_fall'])}, fees ${m['fees']}: {tag}")
+    ceiling = out["hindsight_ceiling"]
+    if ceiling:
+        print(f"Hindsight ceiling (not a rule): Sharpe {ceiling['sharpe']} with {ceiling['weights']}")
     print(f"Passed: {', '.join(out['passed']) or 'none'}")
 
 
