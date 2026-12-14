@@ -6,7 +6,8 @@ funds and stocks (no crypto). This ends the freeze of 2026-12-14 for strategy se
 docs/data/sharpe_search_round<N>.json; no rule goes on paper or real money unless Lucas decides so.
 
 The bar, fixed on 2026-12-14 before any run (check 6 added by Lucas on 2026-12-14 after round 3, before round 4). A
-rule passes only if all 6 checks hold, at $1,000, after all costs:
+rule passes only if all 6 checks hold, at $1,000, after all costs (a rule on a fund that changed, such as SVXY,
+must also pass check 7, written in its round's text):
 1. A Sharpe ratio of at least 2.0 over the whole history (the lab's Sharpe: the mean daily return above T-bills
    divided by its standard deviation, times the square root of 252).
 2. A deflated Sharpe ratio of at least 0.95 (Bailey and Lopez de Prado, "The Deflated Sharpe Ratio", Journal of
@@ -111,6 +112,33 @@ Honest arithmetic: a Sharpe of 2 needs yearly swings of at most half the yearly 
 gain is at least 5 points (for example 10% a year above T-bills with swings of 5% or less). No long-only rule tried
 so far has swings that low with such a gain.
 
+Round 5 result (run of 2026-12-14, 2017-01-04 to 2026-12-11): none passed. Keller's rules 0.08-0.11 (they change
+funds almost every month: $456-$705 of fees at $1,000; their bond funds fell with stocks in 2022). Nasdaq-100
+volatility-managed + gold trend 0.90 (halves 1.04 and 0.77, worst fall 17.8%). The luck Sharpe after 35 tries: 0.86.
+
+Round 6, fixed on 2026-12-14 after round 5's result and before any round-6 run (Lucas chose this round: volatility
+funds and inverse funds). Both are kinds of return not yet tried: a fund that gains in falling markets, and a fund
+paid for selling insurance against market swings.
+- Time-series momentum with an inverse fund: SPY when its return over the last 12 months (252 days) is above T-bills'
+  (BIL's), else SH (a fund that moves the opposite way to the S&P 500 each day). Monthly. Moskowitz, Ooi and Pedersen,
+  "Time Series Momentum" (Journal of Financial Economics, 2012): long when the past year beat cash, short when not.
+- The same on the Nasdaq-100: QQQ, else PSQ (the Nasdaq-100 was chosen in 2026, with hindsight).
+- Short volatility with trend: SVXY (a fund that gains when expected stock market swings fall; -1x short-term VIX
+  futures until February 2018, -0.5x since) while it is above its 200-day average, else T-bills. Monthly. The
+  volatility risk premium: Carr and Wu, "Variance Risk Premiums" (Review of Financial Studies, 2009); Faber's filter.
+- Short volatility on the futures curve: SVXY on days when VIXY (short-term VIX futures) rose less than VIXM
+  (mid-term VIX futures) over the last 10 trading days, else T-bills; decided every day. A rough proxy: VIXY moves
+  about twice as much as VIXM, so the signal mostly says whether volatility futures are falling, not exactly whether
+  the curve slopes up. After Simon and Campasano, "The VIX Futures Basis: Evidence and Trading Strategies" (Journal
+  of Derivatives, 2014), who trade the futures basis itself (with a stock-futures hedge, and long in backwardation);
+  the 10 days are a setting chosen here, not from the paper.
+Warning written before the run: on 2018-02-05 short-volatility funds lost most of their value overnight. The trend
+rule was most likely in SVXY that day, so check 4 (worst fall at most 25%) will most likely fail it; the curve rule
+may have left before (volatility futures rose in the days before). They are tried because Lucas asked for them.
+Extra check for the two SVXY rules (check 7, written before the run): SVXY was -1x until 2018-02-27 and is -0.5x since,
+so a rule must also pass checks 1, 4 and 6 from 2018-03-01 on, the fund as it is today. The 0.05% slippage at the open
+may be too low for a daily switch of SVXY.
+
 Honest limits: this is about 10 years of prices (Alpaca serves from 2016), with one big crash (2020) and one bear
 market (2022). A Sharpe of 2 means a yearly return 2 times its yearly swings: the US stock market's long-run Sharpe is
 about 0.3-0.5. At $1,000, each order costs at least $1, so rules with many funds pay much in fees; the output shows
@@ -164,6 +192,7 @@ VAA_G4 = ("VOO", "VEA", "VWO", "BND")
 KELLER_G12 = ("SPY", "IWM", "QQQ", "VGK", "EWJ", "VWO", "VNQ", "GSG", "GLD", "TLT", "HYG", "LQD")
 KELLER_CASH = ("SHY", "IEF", "LQD")
 DAA_CANARY = ("VWO", "BND")
+SHORT_VOL, VIX_SHORT, VIX_MID = "SVXY", "VIXY", "VIXM"
 
 
 # --- building blocks ----------------------------------------------------------------------------------------
@@ -332,6 +361,35 @@ def daa(risky: tuple, cash: tuple, canary: tuple) -> Callable[[dict], Callable[[
     return factory
 
 
+def tsmom_inverse(fund: str, inverse: str) -> Callable[[dict], Callable[[History], Targets | None]]:
+    def factory(p: dict) -> Callable[[History], Targets | None]:
+        def decide(hist: History) -> Targets | None:
+            r, cash = ret(hist.closes(fund), p["lookback"]), ret(hist.closes(CASH_ETF), p["lookback"])
+            if r is None or cash is None:
+                return None
+            return {fund: 1.0} if r > cash else {inverse: 1.0}
+        return decide
+    return factory
+
+
+def short_vol_trend(p: dict) -> Callable[[History], Targets | None]:
+    def decide(hist: History) -> Targets | None:
+        up = above_trend(hist.closes(SHORT_VOL), p["trend_days"])
+        if up is None:
+            return None
+        return {SHORT_VOL: 1.0} if up else {CASH_ETF: 1.0}
+    return decide
+
+
+def short_vol_curve(p: dict) -> Callable[[History], Targets | None]:
+    def decide(hist: History) -> Targets | None:
+        near, mid = ret(hist.closes(VIX_SHORT), p["days"]), ret(hist.closes(VIX_MID), p["days"])
+        if near is None or mid is None or not hist.closes(SHORT_VOL):
+            return None
+        return {SHORT_VOL: 1.0} if near < mid else {CASH_ETF: 1.0}
+    return decide
+
+
 def _sub(p: dict, prefix: str) -> dict:
     return {k[len(prefix) + 1:]: v for k, v in p.items() if k.startswith(prefix + ".")}
 
@@ -498,10 +556,13 @@ class Spec:
     symbols: tuple
     params: dict = field(repr=False)
     build: Callable[[dict], Callable[[History], Targets | None]] = field(repr=False)
+    rebalance: str = "monthly"   # or "daily": decided every trading day
+    also_from: str | None = None  # checks 1, 4 and 6 must hold from this day on too (the fund changed before it)
 
     def strategy(self, params: dict | None = None) -> Strategy:
         p = {**self.params, **(params or {})}
-        return Strategy(self.key, self.label, self.rule, self.source, (), "monthly", self.symbols, self.build(p), 0)
+        return Strategy(self.key, self.label, self.rule, self.source, (), self.rebalance, self.symbols, self.build(p),
+                        0)
 
 
 GTAA_SRC = "Faber, A Quantitative Approach to Tactical Asset Allocation (Journal of Wealth Management, 2007)"
@@ -596,7 +657,31 @@ def round5() -> tuple[Spec, ...]:
     )
 
 
-ROUNDS: dict[int, Callable[[], tuple]] = {3: round3, 4: round4, 5: round5}
+TSMOM_SRC = "Moskowitz, Ooi and Pedersen, Time Series Momentum (Journal of Financial Economics, 2012)"
+VRP_SRC = "Carr and Wu, Variance Risk Premiums (Review of Financial Studies, 2009)"
+
+
+def round6() -> tuple[Spec, ...]:
+    return (
+        Spec("tsmom_sp500", "S&P 500 momentum, inverse fund", "SPY when its 12-month return beats T-bills', else SH "
+             "(the opposite of the S&P 500 each day). Monthly.", TSMOM_SRC, ("SPY", "SH", CASH_ETF),
+             {"lookback": 252}, tsmom_inverse("SPY", "SH")),
+        Spec("tsmom_nasdaq", "Nasdaq-100 momentum, inverse fund", "QQQ when its 12-month return beats T-bills', else "
+             "PSQ (the opposite of the Nasdaq-100 each day). Monthly.",
+             TSMOM_SRC + ". The Nasdaq-100 was chosen in 2026, with hindsight", ("QQQ", "PSQ", CASH_ETF),
+             {"lookback": 252}, tsmom_inverse("QQQ", "PSQ")),
+        Spec("short_vol_trend", "Short volatility, trend", "SVXY while above its 200-day average, else T-bills. "
+             "Monthly.", VRP_SRC + "; trend filter: " + FABER_SRC, (SHORT_VOL, CASH_ETF), {"trend_days": 200},
+             short_vol_trend, also_from="2018-03-01"),
+        Spec("short_vol_curve", "Short volatility, futures curve", "SVXY on days when VIXY rose less than VIXM over "
+             "the last 10 trading days, else T-bills. Daily.",
+             "Simon and Campasano, The VIX Futures Basis: Evidence and Trading Strategies (Journal of Derivatives, "
+             "2014); VIXY against VIXM is a proxy for the basis, the 10 days a setting chosen here",
+             (SHORT_VOL, VIX_SHORT, VIX_MID, CASH_ETF), {"days": 10}, short_vol_curve, "daily", "2018-03-01"),
+    )
+
+
+ROUNDS: dict[int, Callable[[], tuple]] = {3: round3, 4: round4, 5: round5, 6: round6}
 LATEST = max(ROUNDS)
 
 
@@ -851,6 +936,20 @@ def run_search(table: Table, round_: int = LATEST) -> dict:
                 "growth_above_bills": {"value": None if growth is None else round(growth, 4),
                                        "passes": growth is not None and growth >= MIN_EXCESS_GROWTH},
             }
+            since = specs[k].also_from
+            if since is not None:
+                checks["same_fund_since"] = {"value": None, "passes": False, "from": since}
+                i = next((j for j in range(start, n) if table.dates[j] >= since), None)
+                if i is not None and i < n - 2:
+                    later = score(table, current[k], (i, n - 1), small, rf)
+                    s2 = sharpe(later["excess"])
+                    f2 = accounting.max_drawdown([small] + later["run"].values)
+                    g2 = excess_growth(later["run"].values, small, rf[i:])
+                    checks["same_fund_since"]["value"] = {
+                        "sharpe": None if s2 is None else round(s2, 2), "max_fall": round(f2, 4),
+                        "growth_above_bills": None if g2 is None else round(g2, 4)}
+                    checks["same_fund_since"]["passes"] = (s2 is not None and s2 >= MIN_SHARPE and f2 <= MAX_FALL
+                                                           and g2 is not None and g2 >= MIN_EXCESS_GROWTH)
             if all(c["passes"] for c in checks.values()):
                 rows = check_neighbours(table, specs[k], small, rf, start)
                 checks["neighbours"] = {"value": rows, "passes": bool(rows) and all(r["passes"] for r in rows)}
