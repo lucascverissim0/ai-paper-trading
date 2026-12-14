@@ -271,8 +271,9 @@ many-fund rules by up to 0.44. Table on pull request #12. Lesson: at $1,000 a ru
 | Trend mix | half the lab's Nasdaq-100 trend, half three-fund trend | Faber 2007 |
 
 Also shown, not a rule and not counted as a try: the **hindsight ceiling**, the best Sharpe that any fixed long-only
-mix of 12 funds had over the same days, chosen knowing the whole period, with no fees. No fixed-weight rule on these
-funds can beat it, so it shows how far a Sharpe of 2 is.
+mix of 12 funds had over the same days, chosen knowing the whole period, with no fees, rebalanced daily. A fixed
+mix of these funds cannot do much better, so it shows how far a Sharpe of 2 is for fixed mixes (rules that change
+their weights are not bound by it).
 
 Run it: *Actions* > *sharpe-search* > *Run workflow* (a few minutes, no cost; the latest round unless one is given).
 

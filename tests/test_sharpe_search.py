@@ -376,12 +376,30 @@ class CeilingTest(unittest.TestCase):
         alone = max(ss.sharpe(a), ss.sharpe(b))
         self.assertGreaterEqual(got["sharpe"], round(alone, 2))
 
+    def test_a_fund_with_a_positive_mean_can_drop_out(self):
+        rng = random.Random(4)
+        a = [rng.gauss(0.001, 0.01) for _ in range(800)]
+        b = [x + rng.gauss(-0.0008, 0.002) for x in a]  # A plus a losing drift: positive mean, but worse than A
+        c = [rng.gauss(0.0004, 0.01) for _ in range(800)]
+        self.assertGreater(statistics.mean(b), 0)
+        got = ss.best_fixed_mix({"A": a, "B": b, "C": c})
+        self.assertNotIn("B", got["weights"])
+        grid = 0.0
+        for i in range(101):
+            for j in range(101 - i):
+                w = (i / 100, j / 100, 1 - i / 100 - j / 100)
+                mix = [w[0] * x + w[1] * y + w[2] * z for x, y, z in zip(a, b, c)]
+                grid = max(grid, ss.sharpe(mix))
+        self.assertGreaterEqual(got["sharpe"], round(grid, 2) - 0.005)
+        self.assertLessEqual(got["sharpe"], round(grid, 2) + 0.02)
+
     def test_round_four_run_shows_the_ceiling(self):
         out = ss.run_search(table(world(900, 0.0003, 0.01)), 4)
         json.dumps(out)
         self.assertEqual(out["trials"], {"before": 26, "this_round": 5, "total": 31})
-        self.assertEqual(set(k for k, p in out["portfolios"].items() if p["kind"] == "candidate"),
-                         set(ss.candidates(4)))
+        cands = {k: p for k, p in out["portfolios"].items() if p["kind"] == "candidate"}
+        self.assertEqual(set(cands), set(ss.candidates(4)))
+        self.assertTrue(all("growth_above_bills" in p["checks"] for p in cands.values()))
         c = out["hindsight_ceiling"]
         self.assertEqual(c["funds"], sorted(ss.CEILING_FUNDS))
         self.assertAlmostEqual(sum(c["weights"].values()), 1.0, places=3)
@@ -389,6 +407,19 @@ class CeilingTest(unittest.TestCase):
 
 
 class GrowthTest(unittest.TestCase):
+    def test_bills_only_grow_like_bills_less_fees(self):
+        from bot import backtest
+        t = table(world(600, 0.0003, 0.01))
+        rf = backtest.tbill_returns(t)
+        start = 300
+        ev = backtest.evaluate(t, [{CASH_ETF: 1.0}] * len(t.dates), (start, len(t.dates) - 1), 1000.0,
+                               [None] * len(t.dates), rf)
+        g = ss.excess_growth(ev["run"].values, 1000.0, rf[start:])
+        # one order costs $1 + 0.15% = 0.25% of $1,000, spread over 300 days: about -0.21% a year
+        self.assertLess(g, -0.001)
+        self.assertGreater(g, -0.003)
+
+
     def test_growth_above_bills(self):
         values = [1000 * 1.0004 ** (i + 1) for i in range(252)]
         rf = [0.0001] * 252

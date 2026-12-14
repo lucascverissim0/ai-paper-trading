@@ -79,8 +79,9 @@ Round 4, fixed on 2026-12-14 after round 3's result and before any round-4 run: 
 - Trend mix: half the lab's Nasdaq-100 trend (QQQ above its 200-day average, else T-bills), half three-fund trend.
 Also shown, not a rule and not counted as a try: the hindsight ceiling, the best Sharpe that any fixed long-only mix of
 12 funds (SPY, QQQ, IWM, EFA, EEM, IEF, TLT, AGG, LQD, GLD, DBC, VNQ) had over the same days, chosen knowing the
-whole history, with no fees and rebalanced every day. No rule built on these funds that holds fixed weights can beat
-it, so it shows how far a Sharpe of 2 is.
+whole history, with no fees and rebalanced every day. No fixed mix of these funds rebalanced daily can beat it, and a
+fixed mix rebalanced less often lands close to it, so it shows how far a Sharpe of 2 is for fixed mixes. Rules that
+change their weights are not bound by it.
 
 Honest limits: this is about 10 years of prices (Alpaca serves from 2016), with one big crash (2020) and one bear
 market (2022). A Sharpe of 2 means a yearly return 2 times its yearly swings: the US stock market's long-run Sharpe is
@@ -88,6 +89,7 @@ about 0.3-0.5. At $1,000, each order costs at least $1, so rules with many funds
 $10,000 too.
 
 Run with:  python -m bot.sharpe_search   (GitHub workflow sharpe-search; the latest round, or SHARPE_ROUND=3)
+A replay of an earlier round uses today's bar, today's data and today's code, and overwrites that round's file.
 """
 from __future__ import annotations
 
@@ -225,7 +227,8 @@ def vol_managed_trend(fund: str) -> Callable[[dict], Callable[[History], Targets
             if not up:
                 return {CASH_ETF: 1.0}
             exposure = 1.0 if short <= 0 else min(1.0, normal / short)
-            exposure = math.floor(exposure / p["step"] + 1e-9) * p["step"]
+            if exposure < 1.0:  # rounded down to the step; fully invested stays fully invested
+                exposure = math.floor(exposure / p["step"] + 1e-9) * p["step"]
             return tidy({fund: exposure, CASH_ETF: 1.0 - exposure})
         return decide
     return factory
@@ -603,10 +606,12 @@ def best_fixed_mix(excess: dict[str, list[float]]) -> dict | None:
         if sr2 <= 0:
             continue
         sr = math.sqrt(sr2 * 252)
-        if best is None or sr > best["sharpe"]:
+        if best is None or sr > best[0]:
             total = sum(z)
-            best = {"sharpe": round(sr, 2), "weights": {a: round(x / total, 4) for a, x in zip(group, z)}}
-    return best
+            best = (sr, {a: x / total for a, x in zip(group, z)})
+    if best is None:
+        return None
+    return {"sharpe": round(best[0], 2), "weights": {a: round(w, 4) for a, w in best[1].items()}}
 
 
 def hindsight_ceiling(table: Table, bounds: tuple[int, int], rf: list[float]) -> dict | None:
@@ -751,6 +756,8 @@ def main() -> None:
     ceiling = out["hindsight_ceiling"]
     if ceiling:
         print(f"Hindsight ceiling (not a rule): Sharpe {ceiling['sharpe']} with {ceiling['weights']}")
+    else:
+        print("Hindsight ceiling: no fixed mix of the funds beat T-bills over these days.")
     print(f"Passed: {', '.join(out['passed']) or 'none'}")
 
 
