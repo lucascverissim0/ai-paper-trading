@@ -11,9 +11,10 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
-from . import accounting, analyst, brain, config, research, screener
+from . import accounting, analyst, brain, config, regime, research, screener
 from .alpaca import AlpacaError
 from .portfolio import PlannedOrder, choose_stop, fit_buys_to_cash, plan_orders
+from .strategies import History
 
 SYSTEM_PROMPT = """You are the portfolio manager in a paper-trading experiment (simulated money, nothing real).
 The owner wants real upside and accepts real risk: the target is +100% a year, far above the S&P 500.
@@ -38,8 +39,10 @@ Changes smaller than {min_trade:.0%} of the portfolio are ignored. There is no o
 
 Costs at the real size of ${real:,.0f}: each order costs about ${fee_order:.2f} plus {fee_rate:.2%} of the
 amount, so a $100 position pays about 1% to buy and 1% to sell: avoid tiny positions and needless turnover.
-You are asked every trading day; each day costs about ${api_call:.2f} in API fees. Keeping the current
-positions is a valid answer: list them again with their stops.
+You are asked on the first trading day of each week and on days when something changed (a stop-loss sold, the
+market condition changed, a price reached its stop, a position has no stop-loss order); on the other days your
+positions and stops stay as they are, so set stops you can leave for a week. Each time you are asked costs about
+${api_call:.2f} in API fees. Keeping the current positions is a valid answer: list them again with their stops.
 Your answer is one of {samples} independent answers: a stock is held only if most answers hold it, at the
 median weight.
 
@@ -266,6 +269,41 @@ def set_stops(broker, state: dict, proposed: dict, prices: dict, paper_equity: f
     return stops, forced, fees
 
 
+def market_condition(bars: dict) -> str | None:
+    """The market condition of the strategy orchestrator (bot/regime.py), from SPY's closes before today."""
+    rows = bars.get("SPY") or []
+    return regime.label(History([r[0] for r in rows], {"SPY": [r[1] for r in rows]}, len(rows)))
+
+
+def ask_reasons(state: dict, day: dict, held: dict, prices: dict, condition: str | None, today: str) -> list[str]:
+    """Why Claude is asked today; empty on a quiet day. Since 2026-12-14 (Lucas's choice) Claude decides on the
+    first trading day of each week and on days when something changed, not every day: on a quiet day nothing
+    is bought or sold and the stop-loss orders already at Alpaca stay in place. Every reason is measured
+    from the last valid decision, so a failed decision is asked again the next day."""
+    last = next((d for d in reversed(state["days"]) if d.get("decision_status") == "ok"), None)
+    if last is None:
+        return ["no valid decision yet"]
+    reasons = []
+    if date.fromisoformat(last["date"]).isocalendar()[:2] != date.fromisoformat(today).isocalendar()[:2]:
+        reasons.append("first trading day of the week")
+    since = [d for d in state["days"] if d["date"] > last["date"]] + [day]
+    sold = sorted({f["symbol"] for d in since for f in d.get("stop_fills", []) if f.get("symbol")})
+    if sold:
+        reasons.append("a stop-loss sold " + ", ".join(sold) + " since your last decision")
+    before = last.get("market_condition")
+    if before and condition and condition != before:
+        reasons.append(f"the market condition changed from {regime.LABELS[before]} to {regime.LABELS[condition]}")
+    stops = state.get("stops", {})
+    through = sorted(s for s in held if s in stops and (prices.get(s) or held[s]["price"]) <= stops[s])
+    if through:
+        reasons.append("the price reached the stop of " + ", ".join(through))
+    failed = {o["symbol"] for o in last.get("stop_orders", []) if str(o.get("status", "")).startswith("error")}
+    unprotected = sorted(s for s in held if s not in stops or s in failed)
+    if unprotected:
+        reasons.append("no stop-loss order on " + ", ".join(unprotected))
+    return reasons
+
+
 def _no_economy(today: str) -> str:
     return ""
 
@@ -360,7 +398,15 @@ def run_once(broker, ai, state: dict | None, save=lambda s: None, economy=_no_ec
         return finish("no_data", "Price history unavailable: holding, stops unchanged.")
 
     decided_before = any(d.get("decision_status") == "ok" for d in state["days"])
-    trigger = "first decision of the test" if not decided_before else "daily review"
+    weights_now = {s: p["value"] / equity for s, p in held.items()} if equity else {}
+    condition = market_condition(bars)
+    day["market_condition"] = condition
+    reasons = ask_reasons(state, day, held, prices, condition, today)
+    if decided_before and not reasons:
+        day["weights_before"] = {k: round(v, 4) for k, v in weights_now.items()}
+        return finish("waiting", "Quiet day: nothing changed since the last decision, Claude not asked, "
+                                 "positions and stops unchanged.")
+    trigger = "first decision of the test" if not decided_before else "; ".join(reasons)
     day["trigger"] = trigger
     wakes = [d for d in state["days"] if d.get("api_cost_usd", 0) > 0]
     system = _system_prompt(state["api_cost_usd"] / len(wakes) if wakes else DEFAULT_WAKE_COST_USD)
@@ -401,7 +447,6 @@ def run_once(broker, ai, state: dict | None, save=lambda s: None, economy=_no_ec
     # 5. Market briefing (web search) and economy.
     economy_text = economy(today)
     max_searches = config.NEWS_SEARCH_MAX_USES if not decided_before else config.ROUTINE_SEARCH_MAX_USES
-    weights_now = {s: p["value"] / equity for s, p in held.items()} if equity else {}
     top = ", ".join(c.symbol for c in result.candidates[:10])
     briefing = ai.research(today, holdings_text(weights_now), max_searches, top)
     spend(briefing.cost_usd - briefing.searches * config.WEB_SEARCH_USD, "research")

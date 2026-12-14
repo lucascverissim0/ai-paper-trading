@@ -456,18 +456,83 @@ class DailyRunTest(TempFilesMixin, unittest.TestCase):
         self.assertNotIn("SPY", broker.shares)
         self.assertEqual(state["days"][0]["weights_before"], {"SPY": 0.4995})
 
-    def test_second_day_reuses_cards_and_never_lowers_a_stop(self):
-        broker = FakeBroker()
+    def test_new_week_reuses_cards_and_never_lowers_a_stop(self):
+        broker = FakeBroker(day="2026-11-13")                    # a Friday
         state, _ = run.run_once(broker, ai_says({"AAA": 0.3}, stops={"AAA": 140.0}), None)
-        broker.day = "2026-11-17"
+        broker.day = "2026-11-16"                                # the Monday after
         ai = ai_says({"AAA": 0.3}, stops={"AAA": 120.0})
         state, _ = run.run_once(broker, ai, state)
         self.assertEqual(ai.card_calls, [])
         self.assertEqual(ai.max_searches, config.ROUTINE_SEARCH_MAX_USES)
-        self.assertEqual(state["days"][-1]["trigger"], "daily review")
+        self.assertEqual(state["days"][-1]["trigger"], "first trading day of the week")
+        self.assertIn("Why you are asked today: first trading day of the week.", ai.calls[0][1])
         self.assertEqual(broker.stops, [("AAA", 200, 140.0)])
         self.assertEqual(broker.orders, [("AAA", "buy", 200)])  # nothing to trade
-        self.assertIn("2026-11-16 to 2026-11-17", ai.calls[0][1])  # scorecard
+        self.assertIn("2026-11-13 to 2026-11-16", ai.calls[0][1])  # scorecard
+
+    def test_quiet_day_asks_nothing_and_keeps_positions_and_stops(self):
+        broker = FakeBroker()                                    # Monday
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}, stops={"AAA": 138.0}), None)
+        self.assertEqual(state["days"][0]["market_condition"], "bull_calm")
+        broker.day = "2026-11-17"
+        ai = ai_says({})
+        state, msg = run.run_once(broker, ai, state)
+        day = state["days"][-1]
+        self.assertEqual(day["decision_status"], "waiting", msg)
+        self.assertEqual((ai.calls, ai.research_calls, ai.card_calls), ([], [], []))
+        self.assertEqual(day["api_cost_usd"], 0.0)
+        self.assertEqual(broker.cancels, 1)                      # only Monday's
+        self.assertEqual(broker.stops, [("AAA", 200, 138.0)])
+        self.assertEqual(broker.shares, {"AAA": 200})
+        self.assertEqual(state["stops"], {"AAA": 138.0})
+        self.assertEqual(day["weights_before"], {"AAA": 0.3})
+        self.assertIn("prices", day)                             # the rule lines still get their point
+        run.write_report(state, broker.equity(), 100.0, "2026-11-17")
+        data = json.loads(Path(config.DASHBOARD_DATA_PATH).read_text())
+        self.assertEqual([e["status"] for e in data["log"]], ["waiting", "ok"])
+        self.assertEqual(data["summary"]["decisions"], 1)
+        self.assertTrue(data["candidates"][0]["held"])
+        self.assertEqual([p["date"] for p in data["series"]], ["2026-11-16", "2026-11-17"])
+
+    def test_market_condition_change_asks(self):
+        broker = FakeBroker()
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), None)
+        state["days"][-1]["market_condition"] = "bear"           # as if SPY was below its 200-day average
+        broker.day = "2026-11-17"
+        ai = ai_says({"AAA": 0.3})
+        state, _ = run.run_once(broker, ai, state)
+        self.assertEqual(state["days"][-1]["decision_status"], "ok")
+        self.assertEqual(state["days"][-1]["trigger"], "the market condition changed from Downtrend to Calm uptrend")
+
+    def test_old_decision_without_a_condition_does_not_ask(self):
+        broker = FakeBroker()
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), None)
+        del state["days"][-1]["market_condition"]                # decisions made before 2026-12-14
+        broker.day = "2026-11-17"
+        state, _ = run.run_once(broker, ai_says({}), state)
+        self.assertEqual(state["days"][-1]["decision_status"], "waiting")
+
+    def test_position_without_a_stop_order_asks(self):
+        broker = FakeBroker()
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), None)
+        state["days"][-1]["stop_orders"][0]["status"] = "error: rejected"
+        broker.day = "2026-11-17"
+        ai = ai_says({"AAA": 0.3})
+        state, _ = run.run_once(broker, ai, state)
+        self.assertEqual(state["days"][-1]["trigger"], "no stop-loss order on AAA")
+        self.assertEqual(len(ai.calls), config.ENSEMBLE_SIZE)
+
+    def test_failed_decision_is_asked_again_the_next_day(self):
+        broker = FakeBroker(day="2026-11-13")
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), None)
+        broker.day = "2026-11-16"
+        state, _ = run.run_once(broker, ai_says(None, status="refused"), state)
+        self.assertEqual(state["days"][-1]["decision_status"], "no_consensus")
+        broker.day = "2026-11-17"
+        ai = ai_says({"AAA": 0.3})
+        state, _ = run.run_once(broker, ai, state)
+        self.assertEqual(state["days"][-1]["trigger"], "first trading day of the week")
+        self.assertEqual(state["days"][-1]["decision_status"], "ok")
 
     def test_stop_fill_is_recorded_with_its_fee(self):
         broker = FakeBroker()
@@ -476,6 +541,7 @@ class DailyRunTest(TempFilesMixin, unittest.TestCase):
         broker.day = "2026-11-17"
         fees_before = state["fees_real_usd"]
         state, _ = run.run_once(broker, ai_says({}), state)
+        self.assertEqual(state["days"][-1]["trigger"], "a stop-loss sold AAA since your last decision")
         fills = state["days"][-1]["stop_fills"]
         self.assertEqual([f["symbol"] for f in fills], ["AAA"])
         self.assertAlmostEqual(state["fees_real_usd"] - fees_before, fills[0]["fee_real_usd"], places=3)
@@ -483,6 +549,7 @@ class DailyRunTest(TempFilesMixin, unittest.TestCase):
         broker.day = "2026-11-18"
         state, _ = run.run_once(broker, ai_says({}), state)
         self.assertNotIn("stop_fills", state["days"][-1])     # counted once only
+        self.assertEqual(state["days"][-1]["decision_status"], "waiting")
 
     def test_price_through_the_stop_sells_now(self):
         broker = FakeBroker()
@@ -490,13 +557,14 @@ class DailyRunTest(TempFilesMixin, unittest.TestCase):
         broker.prices["AAA"] = 141.0          # fell through the stop while no order was live
         broker.day = "2026-11-17"
         state, _ = run.run_once(broker, ai_says({"AAA": 0.3}, stops={"AAA": 140.0}), state)
+        self.assertEqual(state["days"][-1]["trigger"], "the price reached the stop of AAA")
         self.assertNotIn("AAA", broker.shares)
         self.assertEqual(broker.stops, [])
 
     def test_failed_answers_hold_and_keep_stops(self):
-        broker = FakeBroker()
+        broker = FakeBroker(day="2026-11-13")
         state, _ = run.run_once(broker, ai_says({"AAA": 0.3}, stops={"AAA": 138.0}), None)
-        broker.day = "2026-11-17"
+        broker.day = "2026-11-16"
         ai = ai_says(None, cost=0.05, status="refused")
         state, _ = run.run_once(broker, ai, state)
         self.assertEqual(len(ai.calls), 2)    # a majority is impossible after two refusals
@@ -508,7 +576,7 @@ class DailyRunTest(TempFilesMixin, unittest.TestCase):
         broker = FakeBroker()
         state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), None)
         state["api_cost_usd"] = config.API_BUDGET_USD - config.RESEARCH_WORST_CASE_USD
-        broker.day = "2026-11-17"
+        broker.day = "2026-11-23"                                # a new week: Claude would be asked
         ai = ai_says({})
         state, _ = run.run_once(broker, ai, state)
         self.assertEqual((ai.calls, ai.research_calls, ai.card_calls), ([], [], []))
@@ -540,15 +608,15 @@ class DailyRunTest(TempFilesMixin, unittest.TestCase):
         self.assertEqual(ai.calls, [])
 
     def test_dashboard_numbers_match_the_report(self):
-        broker = FakeBroker()
+        broker = FakeBroker(day="2026-11-13")
         state, _ = run.run_once(broker, ai_says({"AAA": 0.3, "DDD": 0.2}), None)
         broker.prices["SPY"], broker.prices["AAA"] = 110.0, 160.0
-        broker.day = "2026-11-17"
+        broker.day = "2026-11-16"
         state, _ = run.run_once(broker, ai_says({"AAA": 0.3, "DDD": 0.2}), state)
-        run.write_report(state, broker.equity(), broker.prices["SPY"], "2026-11-17")
+        run.write_report(state, broker.equity(), broker.prices["SPY"], "2026-11-16")
         data = json.loads(Path(config.DASHBOARD_DATA_PATH).read_text())
         last = data["series"][-1]
-        self.assertEqual([p["date"] for p in data["series"]], ["2026-11-16", "2026-11-17"])
+        self.assertEqual([p["date"] for p in data["series"]], ["2026-11-13", "2026-11-16"])
         self.assertAlmostEqual(last["ai_after_costs"], config.REAL_CAPITAL_USD + data["summary"]["strat_net_usd"], places=1)
         self.assertAlmostEqual(last["spy_after_costs"], config.REAL_CAPITAL_USD + data["summary"]["bench_net_usd"], places=1)
         self.assertAlmostEqual(last["api_cum"], state["api_cost_usd"], places=4)

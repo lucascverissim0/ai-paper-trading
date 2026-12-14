@@ -281,7 +281,7 @@ def candidates_view(state: dict) -> list[dict]:
     if not day:
         return []
     cards, names = state.get("cards", {}), state.get("names", {})
-    held = set((day.get("weights") or {}))
+    held = set(day.get("weights") or day.get("weights_before") or {})  # a quiet day keeps its holdings
     out = []
     for c in day["screen"].get("candidates", []):
         entry = cards.get(c["symbol"])
