@@ -15,6 +15,24 @@ its published settings, or a model whose settings are fixed here; nothing is tun
   Decided on the first trading day of each week, from closes before that day. The model is fitted again on the
   first trading day of each year, only on weeks whose 5-day result was already known; it needs 40 such weeks.
 
+Round 2, fixed on 2026-12-14 after round 1 failed and before any round-2 run (Lucas: "base yourself on better
+research papers"). Rules from top journals, with few trades, since fees decide everything at $1,000:
+- Halloween: SPY from November to April, T-bills (BIL) from May to October; switched on the first trading day of
+  November and of May. Bouman and Jacobsen (2002), American Economic Review: higher returns from November to April
+  in 36 of 37 markets, 1970-1998. Andrade, Chhaochharia and Fuerst (2013), Financial Analysts Journal: still
+  there in the 14 years after the paper (out of sample).
+- Halloween x2: SSO (2x) from November to April, SPY from May to October. Andrade, Chhaochharia and Fuerst
+  conclude that "reducing equity exposure starting in May and levering it up starting in November" stays
+  profitable; this version never holds less than the market.
+- Volatility-managed x2: on the first trading day of each month, market exposure = (16% / SPY's volatility over
+  the last 21 trading days) squared, at most 2, rounded down to a step of 0.25 (fewer orders). Exposure up to 1:
+  SPY and T-bills; above 1: SPY and SSO. Moreira and Muir (2017), Journal of Finance: scaling by the inverse of the
+  last month's variance raised the Sharpe ratio of the market. 16% is about the S&P 500's long-run volatility.
+  Honest warning: Cederburg, O'Doherty, Wang and Yan (2020), Journal of Financial Economics, found that most
+  volatility-managed strategies did not beat the plain ones out of sample.
+- Stricter gate for round 2, because 13 rules were already tried on the test period: a round-2 rule passes only
+  if it passes the gate in the design period too (2018-2021, against SPY and T-bills over the same days).
+
 Why there is no day-trading candidate: at $1,000, with $1 per order + 0.1% + 0.05% slippage, one round trip of
 the whole account costs about $5, 0.5% of the account, so a round trip every trading day costs more than 100% a
 year. The day-trading test of November 2026 lost 95% with these fees (README, "Day trading side").
@@ -26,8 +44,8 @@ at $1,000: a worst fall within 50%, and a total return above both SPY's and T-bi
 The results go to docs/data/strategy_search.json, never to the lab's file: the orchestrator does not change. A
 candidate that passes goes to the orchestrator only if Lucas decides so.
 
-Honest limits: the test period (2022 to today) was already used for the lab's 10 rules; with these 3, 13 rules
-have been tried on it, and the best of 13 always looks better than its future.
+Honest limits: the test period (2022 to today) was already used for the lab's 10 rules; with round 1 and round 2,
+16 rules have been tried on it, and the best of 16 always looks better than its future.
 
 Run with:  python -m bot.search   (GitHub workflow strategy-search; writes docs/data/strategy_search.json)
 """
@@ -55,6 +73,12 @@ ML_WARMUP = 253            # closes needed for the 12-month figure
 ML_FEATURES = ("SPY 1 week", "SPY 1 month", "SPY 3 months", "SPY 6 months", "SPY 12 months",
                "SPY vs 50-day average", "SPY vs 200-day average", "SPY volatility 20 days",
                "bonds (IEF) 1 month", "gold (GLD) 1 month")
+HALLOWEEN_MONTHS = (11, 12, 1, 2, 3, 4)   # November to April
+VM_TARGET_VOL = 0.16       # yearly volatility that gives market exposure 1 (S&P 500 long-run, about 16%)
+VM_MAX = 2.0               # at most twice the market (SSO)
+VM_STEP = 0.25             # exposure rounded down to this step
+VM_DAYS = 21               # the last month of daily returns
+ROUND_2 = ("halloween", "halloween_x2", "vol_managed_x2")   # must also pass in the design period
 MONTHLY_TARGET = 0.05      # Lucas's wish (2026-12-14): 5% a month, shown for every candidate
 REFERENCES = ("spy_hold", "qqq_hold", "bills_hold", "sp500_x2", "nasdaq_trend", "nasdaq_x2")
 
@@ -89,6 +113,34 @@ def _tom(hold: str):
             return None  # today's date is unknown
         return {hold: 1.0} if tom_window(hist.dates, hist.upto) else {}
     return decide
+
+
+# --- round 2: Halloween and volatility-managed ----------------------------------------------------------
+def _halloween(winter: str, summer: str):
+    def decide(hist: History) -> Targets | None:
+        if hist.upto >= len(hist.dates):
+            return None  # today's date is unknown
+        return {winter: 1.0} if int(hist.dates[hist.upto][5:7]) in HALLOWEEN_MONTHS else {summer: 1.0}
+    return decide
+
+
+def vm_exposure(hist: History) -> float | None:
+    """Market exposure of the volatility-managed rule from the closes before today; None if unknown."""
+    vol = realized_vol(hist.closes("SPY"), VM_DAYS)
+    if vol is None:
+        return None
+    if vol <= 0:
+        return VM_MAX
+    raw = min(VM_MAX, (VM_TARGET_VOL / vol) ** 2)
+    return math.floor(raw / VM_STEP + 1e-9) * VM_STEP
+
+
+def vol_managed(hist: History) -> Targets | None:
+    e = vm_exposure(hist)
+    if e is None:
+        return None
+    out = {"SPY": e, CASH_ETF: 1.0 - e} if e <= 1.0 else {"SSO": e - 1.0, "SPY": 2.0 - e}
+    return {k: round(v, 4) for k, v in out.items() if v > 1e-9}
 
 
 # --- machine learning ---------------------------------------------------------------------------------
@@ -206,6 +258,11 @@ class WeeklyModel:
 # --- the candidates -------------------------------------------------------------------------------------
 TOM_SOURCE = ("Lakonishok and Smidt (1988); McConnell and Xu, Equity Returns at the Turn of the Month (2008): "
               "the last trading day of a month and the first 3 of the next")
+HALLOWEEN_SOURCE = ("Bouman and Jacobsen, The Halloween Indicator (American Economic Review, 2002); Andrade, "
+                    "Chhaochharia and Fuerst, Sell in May and Go Away Just Won't Go Away (Financial Analysts Journal, "
+                    "2013)")
+VM_SOURCE = ("Moreira and Muir, Volatility-Managed Portfolios (Journal of Finance, 2017); out-of-sample doubts: "
+             "Cederburg, O'Doherty, Wang and Yan (Journal of Financial Economics, 2020)")
 ML_SOURCE = ("Logistic regression with settings fixed on 2026-12-14 before any run (10 price figures, ridge 1.0, "
              "refitted each January on known weeks only)")
 
@@ -223,6 +280,15 @@ def candidates() -> dict[str, Strategy]:
                  "and gold estimates the chance that SPY beats T-bills over the next 5 days: above 50%, SSO; "
                  "else T-bills (BIL).", ML_SOURCE, (), "daily", ("SPY", "IEF", "GLD", "SSO", CASH_ETF),
                  WeeklyModel("SSO"), ML_WARMUP),
+        Strategy("halloween", "Halloween", "SPY from November to April, T-bills (BIL) from May to October, switched "
+                 "on the first trading day of November and of May.", HALLOWEEN_SOURCE, (), "monthly",
+                 ("SPY", CASH_ETF), _halloween("SPY", CASH_ETF), 0),
+        Strategy("halloween_x2", "Halloween x2", "SSO (twice the daily move of the S&P 500) from November to April, "
+                 "SPY from May to October.", HALLOWEEN_SOURCE + "; the 2x winter is their 'levering it up in "
+                 "November'", (), "monthly", ("SPY", "SSO"), _halloween("SSO", "SPY"), 0),
+        Strategy("vol_managed_x2", "Volatility-managed x2", "Each month, market exposure = (16% / SPY's volatility "
+                 "over the last 21 trading days) squared, at most 2, in steps of 0.25: SPY and T-bills up to 1, SPY "
+                 "and SSO above 1.", VM_SOURCE, (), "monthly", ("SPY", "SSO", CASH_ETF), vol_managed, VM_DAYS + 1),
     )}
 
 
@@ -263,6 +329,12 @@ def verdict(test: dict, spy: dict, bills: dict) -> dict:
     return {"passes": m["total_return"] > max(spy_total, bills_total), "why": text}
 
 
+def final_verdict(key: str, test: dict, design: dict) -> dict:
+    """Round 1: the test-period gate. Round 2 (ROUND_2): the gate in the test period and in the design period."""
+    passes = test["passes"] and (design["passes"] or key not in ROUND_2)
+    return {"passes": passes, "why": test["why"], "design": design, "round": 2 if key in ROUND_2 else 1}
+
+
 def run_search(table: Table) -> dict:
     """Every candidate and reference on the design and test periods. Pure: no network."""
     new = candidates()
@@ -294,8 +366,9 @@ def run_search(table: Table) -> dict:
             "monthly_test": monthly(per["test"][small]["run"], small, per["test"][small]["dates"]),
             "curve": {p: backtest.weekly_curve(per[p][small]["run"], per[p][small]["dates"]) for p in bounds},
             "orders_test": backtest._sample(per["test"][small]["run"].orders),
-            "verdict": verdict(per["test"][small], results["spy_hold"]["test"][small],
-                               results["bills_hold"]["test"][small]) if k in new else None,
+            "verdict": final_verdict(k, *(verdict(per[p][small], results["spy_hold"][p][small],
+                                                  results["bills_hold"][p][small]) for p in ("test", "design")))
+                       if k in new else None,
             "holds": {sym: round(w, 4) for sym, w in (current[k][-1] or {}).items()},
         }
     return {
@@ -340,7 +413,8 @@ def main() -> None:
               f"{t['orders']} orders, fees ${t['fees']:.2f}; average month {backtest._pct(mo['average'])}, "
               f"{mo['up']} of {mo['months']} months up, {mo['at_least_5pct']} at +5% or more; yearly "
               + ", ".join(f"{y} {backtest._pct(r)}" for y, r in p["yearly"].items())
-              + (f" -> {'PASSES' if v['passes'] else 'fails'}: {v['why']}" if v else ""))
+              + (f" -> round {v['round']} {'PASSES' if v['passes'] else 'fails'}: test {v['why']}; design "
+                 f"{'passed' if v['design']['passes'] else 'failed'}: {v['design']['why']}" if v else ""))
 
 
 if __name__ == "__main__":

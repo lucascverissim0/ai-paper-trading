@@ -186,8 +186,23 @@ period, fixed on 2026-12-14 before any run:
   also shows each month's result against Lucas's wish of +5% a month.
 - **Apart from the lab:** results go to `docs/data/strategy_search.json`; the orchestrator does not change. A
   candidate that passes goes to the orchestrator only if Lucas decides so.
-- **Honest limit:** 2022 to today was already the lab's test period. With these 3, 13 rules have been tried on it,
+- **Honest limit:** 2022 to today was already the lab's test period. With round 1, 13 rules have been tried on it,
   and the best of 13 always looks better than its future.
+
+**First run (2026-12-14):** none of the 3 passes. Turn of the month -14.3% (its 120 orders cost $282 in fees on
+$1,000), turn of the month x2 -7.3%, machine learning x2 +20.3% (the same as T-bills) with a worst fall of 48.8%;
+SPY held +57.4%. Table on pull request #8.
+
+**Round 2 (fixed on 2026-12-14 before its run):** rules from top journals with few trades.
+
+| Candidate | Rule | Source |
+|---|---|---|
+| Halloween | SPY from November to April, T-bills from May to October | Bouman and Jacobsen 2002 (American Economic Review); out of sample: Andrade, Chhaochharia and Fuerst 2013 (Financial Analysts Journal) |
+| Halloween x2 | SSO (2x) from November to April, SPY from May to October | the same; "levering it up starting in November" |
+| Volatility-managed x2 | each month, exposure = (16% / SPY's volatility over 21 days) squared, at most 2, steps of 0.25 | Moreira and Muir 2017 (Journal of Finance); doubts out of sample: Cederburg et al. 2020 (Journal of Financial Economics) |
+
+Stricter gate for round 2, as 13 rules were already tried on the test period: a rule must also pass in the design
+period (2018-2021). With round 2, 16 rules have been tried on the test period.
 
 Run it: *Actions* > *strategy-search* > *Run workflow* (a few minutes, no cost).
 

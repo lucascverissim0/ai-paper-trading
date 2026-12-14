@@ -80,6 +80,53 @@ class TurnOfTheMonthTest(unittest.TestCase):
                          [("2018-01-31", "buy"), ("2018-02-06", "sell"), ("2018-02-28", "buy"), ("2018-03-06", "sell")])
 
 
+class RoundTwoTest(unittest.TestCase):
+    def test_halloween_switches_on_the_first_trading_days_of_november_and_may(self):
+        n = 300                                             # 2018-01-01 to about late February 2019
+        t = table({"SPY": [100.0 + i for i in range(n)], "SSO": [50.0 + i for i in range(n)],
+                   "BIL": [100.0 + i / 1000 for i in range(n)]}, "2018-01-01")
+        cands = search.candidates()
+        one = backtest.current_targets(cands["halloween"], t)
+        two = backtest.current_targets(cands["halloween_x2"], t)
+        day = {d: i for i, d in enumerate(t.dates)}
+        self.assertEqual(one[day["2018-04-30"]], {"SPY": 1.0})
+        self.assertEqual(one[day["2018-05-01"]], {"BIL": 1.0})
+        self.assertEqual(one[day["2018-10-31"]], {"BIL": 1.0})
+        self.assertEqual(one[day["2018-11-01"]], {"SPY": 1.0})
+        self.assertEqual((two[day["2018-05-01"]], two[day["2018-11-01"]]), ({"SPY": 1.0}, {"SSO": 1.0}))
+        run = backtest.simulate(t, one, day["2018-01-02"], n - 1, 1000.0)
+        self.assertEqual([(o["date"], o["symbol"], o["side"]) for o in run.orders],
+                         [("2018-01-02", "SPY", "buy"), ("2018-05-01", "SPY", "sell"), ("2018-05-01", "BIL", "buy"),
+                          ("2018-11-01", "BIL", "sell"), ("2018-11-01", "SPY", "buy")])
+
+    def _vol_hist(self, daily_move):
+        closes = [100.0]
+        for i in range(40):
+            closes.append(closes[-1] * (1 + (daily_move if i % 2 == 0 else -daily_move)))
+        return History(business_days("2018-01-01", len(closes)), {"SPY": closes}, len(closes))
+
+    def test_volatility_managed_exposure(self):
+        calm, wild = self._vol_hist(0.002), self._vol_hist(0.03)      # about 3% and 48% a year
+        self.assertEqual(search.vm_exposure(calm), 2.0)
+        self.assertEqual(search.vol_managed(calm), {"SSO": 1.0})
+        self.assertEqual(search.vm_exposure(wild), 0.0)
+        self.assertEqual(search.vol_managed(wild), {"BIL": 1.0})
+        mid = self._vol_hist(0.0118)                                  # about 19.2% a year: (16/19.2)^2 = 0.70
+        self.assertEqual(search.vm_exposure(mid), 0.5)
+        self.assertEqual(search.vol_managed(mid), {"SPY": 0.5, "BIL": 0.5})
+        low = self._vol_hist(0.0083)                                  # about 13.5% a year: 1.41 -> 1.25
+        self.assertEqual(search.vm_exposure(low), 1.25)
+        self.assertEqual(search.vol_managed(low), {"SSO": 0.25, "SPY": 0.75})
+        self.assertIsNone(search.vm_exposure(History(["2018-01-01"], {"SPY": [100.0]}, 1)))
+
+    def test_round_two_must_also_pass_in_the_design_period(self):
+        ok, bad = {"passes": True, "why": ""}, {"passes": False, "why": ""}
+        self.assertFalse(search.final_verdict("halloween", ok, bad)["passes"])
+        self.assertTrue(search.final_verdict("halloween", ok, ok)["passes"])
+        self.assertTrue(search.final_verdict("tom_spy", ok, bad)["passes"])      # round 1 rule, as published
+        self.assertEqual(search.final_verdict("vol_managed_x2", ok, ok)["round"], 2)
+
+
 class ModelTest(FastModel, unittest.TestCase):
     def test_logistic_regression_learns_a_clear_rule(self):
         search.ML_STEPS = 300
@@ -152,14 +199,16 @@ class SearchTest(FastModel, unittest.TestCase):
         json.dumps(out)
         self.assertEqual(out["periods"]["test"][0], "2022-01-03")
         self.assertLess(out["periods"]["design"][0], "2019-01-01")
-        self.assertEqual(out["variants_tried_total"], 13)
-        for k in ("tom_spy", "tom_x2", "ml_x2"):
+        self.assertEqual(out["variants_tried_total"], 16)
+        keys = ("tom_spy", "tom_x2", "ml_x2", "halloween", "halloween_x2", "vol_managed_x2")
+        for k in keys:
             p = out["portfolios"][k]
             self.assertEqual(p["kind"], "candidate")
             self.assertIn("passes", p["verdict"])
+            self.assertIn("passes", p["verdict"]["design"])
             self.assertGreater(p["monthly_test"]["months"], 12)
         self.assertIsNone(out["portfolios"]["spy_hold"]["verdict"])
-        self.assertTrue(set(out["passed"]) <= {"tom_spy", "tom_x2", "ml_x2"})
+        self.assertTrue(set(out["passed"]) <= set(keys))
 
 
 if __name__ == "__main__":
