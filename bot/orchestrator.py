@@ -589,19 +589,26 @@ def write_view(payload: dict) -> None:
 
 # --- GitHub side ----------------------------------------------------------------------------------
 def day_context(today: str) -> tuple[str, str]:
-    """The stock-picking run's news briefing and economy of today, if it saved them; else the free FRED
-    figures and no briefing (no extra search is paid for)."""
+    """The stock-picking run's news briefing and economy of today, if it saved them. Else its latest earlier
+    briefing, marked with its date, and the free FRED figures (no extra search is paid for)."""
     from . import keeper, research
 
     ledger = keeper.main_ledger(config.STATE_PATH) or {}
-    day = next((d for d in ledger.get("days", []) if d.get("date") == today), {})
+    days = ledger.get("days", [])
+    day = next((d for d in days if d.get("date") == today), {})
+    briefing = day.get("briefing") or ""
+    if not briefing:  # since 2026-12-14 the stock side asks Claude weekly and on changes, not every day
+        latest = next((d for d in reversed(days) if d.get("briefing") and d.get("date", "") < today), None)
+        if latest:
+            briefing = (f"(No briefing today: the stock side's latest one, from {latest['date']}.)\n"
+                        + latest["briefing"])
     economy = day.get("economy") or ""
     if not economy:
         try:
             economy = research.economy_snapshot(today)
         except Exception:
             economy = ""
-    return day.get("briefing") or "", economy
+    return briefing, economy
 
 
 def main() -> None:

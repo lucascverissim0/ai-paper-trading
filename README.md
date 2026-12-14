@@ -44,6 +44,17 @@ its calendar stays unreadable for a whole keeper run). To stop the keeper, cance
 
 What one run does:
 
+**When Claude is asked (since 2026-12-14, Lucas's choice: less API cost).** The run starts every trading day and
+the screen (step 1) is always made, but Claude (steps 2 to 4) is asked only on the first trading day of each week
+and on days when something changed since its last valid decision: a stop-loss sold, the market condition changed
+(the orchestrator's rule from SPY, see *Strategy lab*), a price reached its stop, some shares have no open
+stop-loss order at Alpaca (checked against Alpaca's open orders every day), or an order of the last decision did
+not fill. On a quiet day nothing is bought or sold, the stop-loss orders at Alpaca stay in place, nothing is spent,
+and the dashboard lists the day as a quiet day. A failed decision is asked again the next day. The market
+condition is read from the same prices as the orchestrator's, so on the days it changes both are asked and the
+orchestrator reuses the stock side's news briefing; on a day the orchestrator is asked alone, it gets the stock
+side's latest briefing, marked with its date.
+
 1. **Screen (code, free).** Every active, tradable US-listed stock, ETF and ADR (foreign companies
    listed in the US) on NYSE, Nasdaq, NYSE Arca, NYSE American and Cboe, about 8,000 symbols. It keeps
    the liquid ones (price at least $5, at least $20M traded a day) in the "trend template" of momentum
@@ -79,8 +90,9 @@ per stock**. Stopped if the API budget is reached (then positions and stops simp
 ## Money: what it costs and how it is counted
 
 - **Claude API:** each call's real cost is measured from the API's own token counts, plus $0.01 per
-  web search. Expected about $0.60 to $1.00 per trading day (analyst cards a few cents, research about
-  $0.30, three decisions about $0.40-0.60), so about $15 to $20 a month.
+  web search. Expected about $0.60 to $1.00 per day Claude is asked (analyst cards a few cents, research about
+  $0.30, three decisions about $0.30-0.60). Until 2026-12-13 it was asked every trading day (about $13 to $20 a
+  month); since 2026-12-14 a week with no change costs one decision instead of five.
 - **Hard ceiling:** before any call the code checks that every call of the day, each at its most
   expensive possible size, would stay inside the test budget of **$60** (`API_BUDGET_USD`, Lucas's
   choice). The budget can never be set above the $200 credit.
@@ -188,6 +200,9 @@ the open of each trading day (after the stock-picking run, whose news briefing i
 
 ## History
 
+- 2026-12-14: Claude is asked on the first trading day of each week and on days when something changed, no longer
+  every trading day (see *When Claude is asked*). The 9 daily decisions before (2026-11-13 to 2026-12-11) cost
+  $0.58 to $1.03 each; 7 of the 9 placed no order.
 - Version 1-2 (2026-11-13): Claude chose weights among 8 ETFs. Replaced the same day by version 3 at
   Lucas's request; its ledger is kept in `state/archive/etf-test-2026-11.json`.
 
