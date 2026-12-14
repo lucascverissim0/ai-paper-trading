@@ -206,6 +206,47 @@ period (2018-2021). With round 2, 16 rules have been tried on the test period.
 
 Run it: *Actions* > *strategy-search* > *Run workflow* (a few minutes, no cost).
 
+## Sharpe search: a Sharpe ratio of 2 sought (since 2026-12-14)
+
+Lucas asked on 2026-12-14 to keep looking until a rule shows a Sharpe ratio of at least 2, with funds and stocks
+(no crypto). [bot/sharpe_search.py](bot/sharpe_search.py) tests new rules in rounds, each fixed before its run.
+The February decision and the code that decides on the paper accounts do not change. A rule that passes goes on
+paper or real money only if Lucas decides so.
+
+**The bar** (fixed on 2026-12-14 before any run; at $1,000, after all costs, on the whole history from early 2017):
+
+1. A Sharpe ratio of at least 2.0 (mean daily return above T-bills / its standard deviation x the square root of 252).
+2. A deflated Sharpe ratio of at least 0.95 (Bailey and Lopez de Prado 2014): the result is corrected for luck,
+   counting every rule and mix ever tried in this repo (18 before this search).
+3. A Sharpe of at least 1.0 in each half of the days.
+4. A worst fall of at most 25%.
+5. Each setting moved 20% down or up keeps a Sharpe of at least 1.5.
+
+No design/test split: the rules come from published papers with their published settings, nothing is tuned on
+results, and check 2 pays for the number of tries.
+
+**Round 3** (fixed on 2026-12-14 before its run; monthly decisions, stocks chosen each quarter):
+
+| Candidate | Rule | Source |
+|---|---|---|
+| GTAA 5 | SPY, EFA, IEF, DBC, VNQ, a fifth each; a fifth below its 200-day average to T-bills | Faber 2007 |
+| GTAA 5, volatility target | the same 5 funds weighted by 1 / volatility, scaled to at most 10% expected yearly volatility, the rest in T-bills | Faber 2007; Harvey et al. 2018 (Journal of Portfolio Management) |
+| Risk parity | SPY, TLT, GLD, DBC weighted by 1 / volatility, always invested | Asness, Frazzini and Pedersen 2012 (Financial Analysts Journal), without leverage |
+| Risk parity with trend | the same, a fund below its 200-day average to T-bills | the same, with Faber's filter |
+| Low-volatility stocks | the 10 least volatile of the 28 Dow Jones stocks of 31 Dec 2016 | Blitz and van Vliet 2007; Baker, Bradley and Wurgler 2011 |
+| Momentum stocks with market filter | the 10 of those 28 with the best return from 12 to 1 month ago, while SPY is above its 200-day average; else T-bills | Jegadeesh and Titman 1993; Daniel and Moskowitz 2016 |
+| Blend | a third each of GTAA 5 volatility target, risk parity with trend and low-volatility stocks | mix of different sources of return |
+
+The Dow Jones list is the one known on the start day (no survivor chosen with hindsight), without DuPont and United
+Technologies, whose tickers do not give one continuous price history.
+
+**Honest limits:** about 10 years of prices (Alpaca serves from 2016), with one crash (2020) and one bear market
+(2022). The US stock market's long-run Sharpe is about 0.3-0.5, and the best of the 18 rules before had 0.46 on
+2022-2026. At $1,000 each order costs at least $1, so rules with many funds pay much in fees; the output also shows
+$10,000. Results: `docs/data/sharpe_search.json`.
+
+Run it: *Actions* > *sharpe-search* > *Run workflow* (a few minutes, no cost).
+
 ## Strategy orchestrator: Claude picks among the kept strategies (paper account 2, since 2026-12-08)
 
 [bot/orchestrator.py](bot/orchestrator.py), workflow `orchestrator-run`, started by the keeper one hour after
@@ -238,6 +279,7 @@ the open of each trading day (after the stock-picking run, whose news briefing i
 
 ## History
 
+- 2026-12-14: Lucas lifted the freeze for strategy searches only, to look for a Sharpe ratio of 2 (see *Sharpe search*); the February rule and the decision code stay frozen.
 - 2026-12-14: February real-money decision written before any result (see *February decision*); decision code frozen until 2027-02-17; watchdog alerts and the February decision tab added.
 - 2026-12-14: Claude is asked on the first trading day of each week and on days when something changed, no longer
   every trading day (see *When Claude is asked*). The 9 daily decisions before (2026-11-13 to 2026-12-11) cost
@@ -449,7 +491,8 @@ Tax rules depend on his country: he checks them himself.
 
 **Freeze until the decision day:** no change to how the stock picker or the orchestrator decide, and no
 more strategy searches (each change would restart the clock; each new search on the same years makes a
-lucky pass likelier). Only fixes of faults that stop a run, each logged in *History* with its date. Git tag
+lucky pass likelier). On 2026-12-14 Lucas lifted the freeze for strategy searches only (see *Sharpe
+search*): a rule found there does not join the February decision. Only fixes of faults that stop a run, each logged in *History* with its date. Git tag
 `frozen-2026-12-15` marks the decision code.
 
 **How it is watched** (bot/gate.py, bot/watchdog.py, workflow `watchdog`, every 2 hours on GitHub's own
@@ -472,4 +515,5 @@ python3 -m unittest tests.test_orchestrator
 python3 -m unittest tests.test_search
 python3 -m unittest tests.test_gate
 python3 -m unittest tests.test_watchdog
+python3 -m unittest tests.test_sharpe_search
 ```
