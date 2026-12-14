@@ -1,0 +1,51 @@
+name: strategy-search
+
+# Replays the strategy-search candidates (turn of the month, machine learning) and references on past daily prices
+# (bot/search.py). Reads market data only: no order, no AI, no cost. Results apart from the lab: the orchestrator does not change.
+# Start it by hand: Actions > strategy-search > Run workflow.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: strategy-search
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Offline tests (stop if anything is broken)
+        run: python -m unittest tests.test_strategies tests.test_search
+
+      - name: Replay the candidates on past prices
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -m bot.search
+
+      - name: Publish
+        run: |
+          git config user.name "strategy-search"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/strategy_search.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Strategy search $(date -u +%F)"
+            # Other runs may push at the same moment: replay on top of them and retry.
+            for i in 1 2 3 4 5; do
+              git pull -q --rebase -X theirs && git push -q && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
+          fi
