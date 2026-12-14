@@ -124,6 +124,12 @@ class FakeBroker:
         self.cancels += 1
         self.stops = []
 
+    def open_orders(self):
+        if getattr(self, "fail_open_orders", False):
+            raise AlpacaError("GET /v2/orders failed with 500")
+        return [{"symbol": s, "side": "sell", "type": "stop", "qty": str(q), "stop_price": str(p), "status": "new"}
+                for s, q, p in self.stops]
+
     def _fill(self, symbol, side, qty):
         value = qty * self.prices[symbol]
         if side == "buy":
@@ -504,23 +510,61 @@ class DailyRunTest(TempFilesMixin, unittest.TestCase):
         self.assertEqual(state["days"][-1]["decision_status"], "ok")
         self.assertEqual(state["days"][-1]["trigger"], "the market condition changed from Downtrend to Calm uptrend")
 
-    def test_old_decision_without_a_condition_does_not_ask(self):
+    def test_old_decision_without_a_stored_condition_reads_it_from_prices(self):
         broker = FakeBroker()
         state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), None)
         del state["days"][-1]["market_condition"]                # decisions made before 2026-12-14
         broker.day = "2026-11-17"
+        bars = {"SPY": broker.bars_for("SPY")}
+        self.assertEqual(run.market_condition(bars, "2026-11-16"), "bull_calm")
+        self.assertIsNone(run.market_condition(bars, "2026-01-05"))   # too little history before that day
         state, _ = run.run_once(broker, ai_says({}), state)
         self.assertEqual(state["days"][-1]["decision_status"], "waiting")
 
-    def test_position_without_a_stop_order_asks(self):
+    def test_position_without_a_stop_order_at_alpaca_asks(self):
         broker = FakeBroker()
         state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), None)
-        state["days"][-1]["stop_orders"][0]["status"] = "error: rejected"
+        broker.stops = []                                        # Alpaca cancelled or rejected it later
         broker.day = "2026-11-17"
         ai = ai_says({"AAA": 0.3})
         state, _ = run.run_once(broker, ai, state)
-        self.assertEqual(state["days"][-1]["trigger"], "no stop-loss order on AAA")
+        self.assertEqual(state["days"][-1]["trigger"], "no stop-loss order on every share of AAA")
         self.assertEqual(len(ai.calls), config.ENSEMBLE_SIZE)
+        self.assertEqual(broker.stops, [("AAA", 200, 138.0)])   # placed again
+
+    def test_shares_bought_after_the_stop_was_placed_ask(self):
+        broker = FakeBroker()
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), None)
+        broker.stops = [("AAA", 100, 138.0)]                     # covers 100 of the 200 shares
+        broker.day = "2026-11-17"
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), state)
+        self.assertEqual(state["days"][-1]["trigger"], "no stop-loss order on every share of AAA")
+
+    def test_unreadable_stop_orders_ask(self):
+        broker = FakeBroker()
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), None)
+        broker.fail_open_orders = True
+        broker.day = "2026-11-17"
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), state)
+        self.assertEqual(state["days"][-1]["trigger"], "the stop-loss orders at Alpaca could not be read")
+
+    def test_order_that_did_not_fill_asks(self):
+        broker = FakeBroker()
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), None)
+        state["days"][-1]["orders"][0]["status"] = "canceled"
+        broker.day = "2026-11-17"
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), state)
+        self.assertEqual(state["days"][-1]["trigger"], "an order of your last decision did not fill (AAA)")
+
+    def test_all_cash_decision_shows_nothing_held(self):
+        broker = FakeBroker(day="2026-11-13")
+        state, _ = run.run_once(broker, ai_says({"AAA": 0.3}), None)
+        broker.day = "2026-11-16"
+        state, _ = run.run_once(broker, ai_says({}), state)
+        self.assertEqual(state["days"][-1]["weights"], {})
+        run.write_report(state, broker.equity(), 100.0, "2026-11-16")
+        data = json.loads(Path(config.DASHBOARD_DATA_PATH).read_text())
+        self.assertFalse(any(c["held"] for c in data["candidates"]))
 
     def test_failed_decision_is_asked_again_the_next_day(self):
         broker = FakeBroker(day="2026-11-13")

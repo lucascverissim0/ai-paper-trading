@@ -526,6 +526,22 @@ class PromptOnRealLabTest(unittest.TestCase):
         self.assertEqual(set(switcher["by_regime"]), set(lab["portfolios"]["switcher"]["by_regime"]["test"]))
 
 
+class DayContextTest(unittest.TestCase):
+    def test_latest_briefing_when_the_stock_side_was_quiet(self):
+        from bot import keeper, research
+        ledger = {"days": [{"date": "2026-12-11", "briefing": "Fed hiked.", "economy": "- VIX: 20"},
+                           {"date": "2026-12-14", "decision_status": "waiting"}]}
+        with mock.patch.object(keeper, "main_ledger", return_value=ledger), \
+                mock.patch.object(research, "economy_snapshot", return_value="- VIX: 21"):
+            briefing, economy = orch.day_context("2026-12-14")
+            self.assertIn("from 2026-12-11", briefing)
+            self.assertTrue(briefing.endswith("Fed hiked."))
+            self.assertEqual(economy, "- VIX: 21")
+            ledger["days"][-1].update(briefing="Today.", economy="- VIX: 22")
+            self.assertEqual(orch.day_context("2026-12-14"), ("Today.", "- VIX: 22"))
+            self.assertEqual(orch.day_context("2026-12-10")[0], "")   # never a later briefing
+
+
 class MainTest(unittest.TestCase):
     ENV = {"DT_ALPACA_KEY_ID": "k2", "DT_ALPACA_SECRET_KEY": "s2", "ALPACA_KEY_ID": "k1", "ALPACA_SECRET_KEY": "s1"}
 

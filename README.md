@@ -47,11 +47,13 @@ What one run does:
 **When Claude is asked (since 2026-12-14, Lucas's choice: less API cost).** The run starts every trading day and
 the screen (step 1) is always made, but Claude (steps 2 to 4) is asked only on the first trading day of each week
 and on days when something changed since its last valid decision: a stop-loss sold, the market condition changed
-(the orchestrator's rule from SPY, see *Strategy lab*), a price reached its stop, or a position has no stop-loss
-order. On a quiet day nothing is bought or sold, the stop-loss orders at Alpaca stay in place, nothing is spent,
+(the orchestrator's rule from SPY, see *Strategy lab*), a price reached its stop, some shares have no open
+stop-loss order at Alpaca (checked against Alpaca's open orders every day), or an order of the last decision did
+not fill. On a quiet day nothing is bought or sold, the stop-loss orders at Alpaca stay in place, nothing is spent,
 and the dashboard lists the day as a quiet day. A failed decision is asked again the next day. The market
 condition is read from the same prices as the orchestrator's, so on the days it changes both are asked and the
-orchestrator still reuses the stock side's news briefing.
+orchestrator reuses the stock side's news briefing; on a day the orchestrator is asked alone, it gets the stock
+side's latest briefing, marked with its date.
 
 1. **Screen (code, free).** Every active, tradable US-listed stock, ETF and ADR (foreign companies
    listed in the US) on NYSE, Nasdaq, NYSE Arca, NYSE American and Cboe, about 8,000 symbols. It keeps
