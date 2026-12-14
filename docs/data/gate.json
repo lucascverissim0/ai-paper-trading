@@ -1,0 +1,310 @@
+{
+ "candidates": [
+  {
+   "checks": [
+    {
+     "counted": 0,
+     "detail": "Counting starts with the trading day of 2026-12-15.",
+     "misses": [],
+     "n": 1,
+     "name": "On time",
+     "status": "waiting"
+    },
+    {
+     "budget_usd": 60.0,
+     "detail": "$6.08 spent. At $0.68 per run (average of the last 9 runs) over 43 more trading days: $35.13 by 2027-02-17, budget $60.",
+     "n": 2,
+     "name": "Budget lasts",
+     "projected_usd": 35.13,
+     "spent_usd": 6.08,
+     "status": "pass"
+    },
+    {
+     "detail": "On $1,000, after all costs: -$38.38 against SPY -$60.43 (ahead); worst fall 1.9% against SPY 6.1% (smaller). Data of 2026-12-11.",
+     "fall": 0.0187,
+     "n": 3,
+     "name": "Result",
+     "net_usd": -38.38,
+     "on": "2026-12-11",
+     "spy_fall": 0.0612,
+     "spy_net_usd": -60.43,
+     "status": "pass"
+    },
+    {
+     "detail": "Fees: 1 EUR an order on 1,000 EUR is the same share as the modelled $1 on $1,000. 15 of 18 positions cannot be bought within 10% of their amount with whole shares (worst: HAE on 2026-11-13, 100 EUR at 114.77 EUR a share). Lucas can lift this by confirming that Trade Republic sells fractions of these shares. Check 3 pass.",
+     "n": 4,
+     "name": "Real size",
+     "positions": 18,
+     "status": "fail",
+     "too_big": 15,
+     "worst": [
+      {
+       "amount_eur": 100.0,
+       "date": "2026-11-13",
+       "fractional": null,
+       "gap": 1.0,
+       "price_eur": 114.77,
+       "symbol": "HAE"
+      },
+      {
+       "amount_eur": 100.0,
+       "date": "2026-11-19",
+       "fractional": null,
+       "gap": 1.0,
+       "price_eur": 112.75,
+       "symbol": "HAE"
+      },
+      {
+       "amount_eur": 100.0,
+       "date": "2026-12-02",
+       "fractional": null,
+       "gap": 1.0,
+       "price_eur": 251.77,
+       "symbol": "GKOS"
+      },
+      {
+       "amount_eur": 100.0,
+       "date": "2026-12-02",
+       "fractional": null,
+       "gap": 1.0,
+       "price_eur": 112.83,
+       "symbol": "HAE"
+      },
+      {
+       "amount_eur": 100.0,
+       "date": "2026-12-03",
+       "fractional": null,
+       "gap": 1.0,
+       "price_eur": 243.25,
+       "symbol": "GKOS"
+      },
+      {
+       "amount_eur": 100.0,
+       "date": "2026-12-03",
+       "fractional": null,
+       "gap": 1.0,
+       "price_eur": 113.4,
+       "symbol": "HAE"
+      },
+      {
+       "amount_eur": 100.0,
+       "date": "2026-12-04",
+       "fractional": null,
+       "gap": 1.0,
+       "price_eur": 244.94,
+       "symbol": "GKOS"
+      },
+      {
+       "amount_eur": 100.0,
+       "date": "2026-12-04",
+       "fractional": null,
+       "gap": 1.0,
+       "price_eur": 114.73,
+       "symbol": "HAE"
+      }
+     ]
+    },
+    {
+     "detail": "Every share it bought: Lucas to check in the app: ANDG, APPN, GKOS, HAE, HNGE.",
+     "n": 5,
+     "name": "Buyable",
+     "pending": [
+      "ANDG",
+      "APPN",
+      "GKOS",
+      "HAE",
+      "HNGE"
+     ],
+     "refused": [],
+     "status": "waiting",
+     "symbols": [
+      "ANDG",
+      "APPN",
+      "GKOS",
+      "HAE",
+      "HNGE"
+     ]
+    }
+   ],
+   "key": "stock_picker",
+   "label": "AI stock picker (paper account 1)",
+   "of": 5,
+   "orders": {
+    "date": "2026-12-11",
+    "holdings": [
+     {
+      "amount_eur": 102.0,
+      "fractional": null,
+      "price_eur": 115.31,
+      "price_usd": 124.77,
+      "stop_eur": 110.91,
+      "stop_usd": 120.0,
+      "symbol": "HAE",
+      "weight": 0.102,
+      "whole_shares": 0
+     }
+    ],
+    "orders": [],
+    "status": "ok",
+    "stops": [
+     {
+      "stop_eur": 110.91,
+      "stop_usd": 120.0,
+      "symbol": "HAE"
+     }
+    ]
+   },
+   "passed": 2,
+   "since": "2026-11-13",
+   "verdict": "open"
+  },
+  {
+   "checks": [
+    {
+     "counted": 0,
+     "detail": "Counting starts with the trading day of 2026-12-15.",
+     "misses": [],
+     "n": 1,
+     "name": "On time",
+     "status": "waiting"
+    },
+    {
+     "budget_usd": 0.0,
+     "detail": "The rule asks no AI: no API cost.",
+     "n": 2,
+     "name": "Budget lasts",
+     "projected_usd": 0.0,
+     "spent_usd": 0.0,
+     "status": "pass"
+    },
+    {
+     "detail": "On $1,000, after all costs: -$2.28 against SPY -$29.12 (ahead); worst fall 0.2% against SPY 2.9% (smaller). Data of 2026-12-10.",
+     "fall": 0.0025,
+     "n": 3,
+     "name": "Result",
+     "net_usd": -2.28,
+     "on": "2026-12-10",
+     "spy_fall": 0.0293,
+     "spy_net_usd": -29.12,
+     "status": "pass"
+    },
+    {
+     "detail": "Fees: 1 EUR an order on 1,000 EUR is the same share as the modelled $1 on $1,000. Xtrackers Nasdaq 100 UCITS ETF 1C: 16 whole shares at about 60.75 EUR (2026-10-27) buy 972 EUR of 1,000 EUR (gap 2.8%). In a downtrend the money waits as cash (no order). Check 3 pass.",
+     "gap": 0.028,
+     "n": 4,
+     "name": "Real size",
+     "shares": 16,
+     "status": "pass"
+    },
+    {
+     "detail": "Xtrackers Nasdaq 100 UCITS ETF 1C: Lucas to check in the app: IE00BMFKG444.",
+     "n": 5,
+     "name": "Buyable",
+     "pending": [
+      "IE00BMFKG444"
+     ],
+     "refused": [],
+     "status": "waiting",
+     "symbols": [
+      "IE00BMFKG444"
+     ]
+    }
+   ],
+   "key": "trend_rule",
+   "label": "Nasdaq-100 trend rule (comparison line on paper account 2)",
+   "line": [
+    {
+     "date": "2026-12-08",
+     "spy": 999.67,
+     "trend": 997.5
+    },
+    {
+     "date": "2026-12-09",
+     "spy": 1000.21,
+     "trend": 997.61
+    },
+    {
+     "date": "2026-12-10",
+     "spy": 970.88,
+     "trend": 997.72
+    }
+   ],
+   "of": 5,
+   "orders": {
+    "date": null,
+    "hold": null,
+    "order": null,
+    "signal": null
+   },
+   "passed": 3,
+   "since": "2026-12-08",
+   "verdict": "open"
+  }
+ ],
+ "caveat": "Passing does not promise a profit: a few months of results can be luck. It shows that the method ran every day, within its costs, and can be copied at the broker and size.",
+ "deadline_utc": "17:00",
+ "decision": null,
+ "decision_day": "2027-02-17",
+ "eur_usd": {
+  "date": "2026-12-11",
+  "rate": 1.082,
+  "source": "ECB euro reference rate",
+  "stale": false
+ },
+ "final": false,
+ "first_day": "2026-12-15",
+ "outcome": "Decision on 2027-02-17, after that day's runs. If both pass, the 1,000 EUR goes to the trend rule and the stock picker is judged again on 2027-05-13. If one passes, it gets the 1,000 EUR. If neither passes, no real money in February.",
+ "real_money": {
+  "broker": "Trade Republic",
+  "capital_eur": 1000.0,
+  "fee_per_order_eur": 1.0,
+  "safe_asset": "cash at Trade Republic (no order, no currency risk), in place of US T-bills (BIL)"
+ },
+ "trading_days": [
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-28",
+  "2026-12-29",
+  "2026-12-30",
+  "2026-12-31",
+  "2027-01-04",
+  "2027-01-05",
+  "2027-01-06",
+  "2027-01-07",
+  "2027-01-08",
+  "2027-01-11",
+  "2027-01-12",
+  "2027-01-13",
+  "2027-01-14",
+  "2027-01-15",
+  "2027-01-19",
+  "2027-01-20",
+  "2027-01-21",
+  "2027-01-22",
+  "2027-01-25",
+  "2027-01-26",
+  "2027-01-27",
+  "2027-01-28",
+  "2027-01-29",
+  "2027-02-01",
+  "2027-02-02",
+  "2027-02-03",
+  "2027-02-04",
+  "2027-02-05",
+  "2027-02-08",
+  "2027-02-09",
+  "2027-02-10",
+  "2027-02-11",
+  "2027-02-12",
+  "2027-02-16",
+  "2027-02-17"
+ ],
+ "trading_days_left": 43,
+ "updated_at": "2026-12-14 14:26 UTC"
+}
