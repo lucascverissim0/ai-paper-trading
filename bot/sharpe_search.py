@@ -6,7 +6,8 @@ funds and stocks (no crypto). This ends the freeze of 2026-12-14 for strategy se
 docs/data/sharpe_search_round<N>.json; no rule goes on paper or real money unless Lucas decides so.
 
 The bar, fixed on 2026-12-14 before any run (check 6 added by Lucas on 2026-12-14 after round 3, before round 4). A
-rule passes only if all 6 checks hold, at $1,000, after all costs:
+rule passes only if all 6 checks hold, at $1,000, after all costs (a rule on a fund that changed, such as SVXY,
+must also pass check 7, written in its round's text):
 1. A Sharpe ratio of at least 2.0 over the whole history (the lab's Sharpe: the mean daily return above T-bills
    divided by its standard deviation, times the square root of 252).
 2. A deflated Sharpe ratio of at least 0.95 (Bailey and Lopez de Prado, "The Deflated Sharpe Ratio", Journal of
