@@ -442,6 +442,50 @@ class RoundFiveRulesTest(unittest.TestCase):
         self.assertEqual(set(cands), set(ss.candidates(5)))
 
 
+class RoundSixRulesTest(unittest.TestCase):
+    N = 300
+
+    def test_momentum_with_inverse_fund(self):
+        rule = ss.tsmom_inverse("SPY", "SH")({"lookback": 252})
+        up = history({"SPY": geo(self.N, 1.001), "SH": geo(self.N, 0.999), CASH_ETF: geo(self.N, 1.0001)})
+        self.assertEqual(rule(up), {"SPY": 1.0})
+        slow = history({"SPY": geo(self.N, 1.00005), "SH": geo(self.N, 0.999), CASH_ETF: geo(self.N, 1.0001)})
+        self.assertEqual(rule(slow), {"SH": 1.0})  # rose, but less than T-bills
+        self.assertIsNone(rule(history({"SPY": geo(252, 1.001), CASH_ETF: geo(252, 1.0001)})))
+
+    def test_short_vol_trend(self):
+        rule = ss.short_vol_trend({"trend_days": 200})
+        self.assertEqual(rule(history({"SPY": geo(260, 1.0), "SVXY": geo(260, 1.001)})), {"SVXY": 1.0})
+        self.assertEqual(rule(history({"SPY": geo(260, 1.0), "SVXY": geo(260, 0.999)})), {CASH_ETF: 1.0})
+
+    def test_short_vol_curve(self):
+        rule = ss.short_vol_curve({"days": 10})
+        calm = {"SPY": geo(40, 1.0), "SVXY": geo(40, 1.001), "VIXY": geo(40, 0.995), "VIXM": geo(40, 0.999)}
+        self.assertEqual(rule(history(calm)), {"SVXY": 1.0})
+        fear = {**calm, "VIXY": geo(40, 1.01)}
+        self.assertEqual(rule(history(fear)), {CASH_ETF: 1.0})
+        self.assertEqual(rule(history({**calm, "VIXM": geo(40, 0.995)})), {CASH_ETF: 1.0})  # equal: not below
+
+    def test_curve_rule_decides_every_day(self):
+        n = 60
+        vixy = geo(n, 0.995)[:40] + [geo(n, 0.995)[39] * 1.03 ** (i + 1) for i in range(20)]  # fear from day 40
+        series = {"SPY": geo(n, 1.0), "SVXY": geo(n, 1.001), "VIXY": vixy, "VIXM": geo(n, 0.999),
+                  CASH_ETF: geo(n, 1.0001)}
+        spec = ss.candidates(6)["short_vol_curve"]
+        targets = ss.backtest.current_targets(spec.strategy(), table(series))
+        self.assertEqual(targets[39], {"SVXY": 1.0})
+        self.assertEqual(targets[40], {"SVXY": 1.0})  # day 40 decides from closes before it: no fear seen yet
+        switched = next(i for i in range(40, n) if targets[i] == {CASH_ETF: 1.0})
+        self.assertLess(switched, 52)  # it changes within days of the fear, not at the next month's start
+        self.assertEqual([s.rebalance for s in ss.candidates(6).values()], ["monthly"] * 3 + ["daily"])
+
+    def test_trials(self):
+        self.assertEqual(ss.trials_before(6), 35)
+        out = ss.run_search(table(world(700, 0.0003, 0.01)), 6)
+        json.dumps(out)
+        self.assertEqual(out["trials"], {"before": 35, "this_round": 4, "total": 39})
+
+
 class CeilingTest(unittest.TestCase):
     def test_solve(self):
         self.assertEqual([round(x, 9) for x in ss.solve([[2.0, 1.0], [1.0, 3.0]], [3.0, 5.0])], [0.8, 1.4])

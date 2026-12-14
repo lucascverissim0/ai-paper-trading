@@ -111,6 +111,29 @@ Honest arithmetic: a Sharpe of 2 needs yearly swings of at most half the yearly 
 gain is at least 5 points (for example 10% a year above T-bills with swings of 5% or less). No long-only rule tried
 so far has swings that low with such a gain.
 
+Round 5 result (run of 2026-12-14, 2017-01-04 to 2026-12-11): none passed. Keller's rules 0.08-0.11 (they change
+funds almost every month: $456-$705 of fees at $1,000; their bond funds fell with stocks in 2022). Nasdaq-100
+volatility-managed + gold trend 0.90 (halves 1.04 and 0.77, worst fall 17.8%). The luck Sharpe after 35 tries: 0.86.
+
+Round 6, fixed on 2026-12-14 after round 5's result and before any round-6 run (Lucas chose this round: volatility
+funds and inverse funds). Both are kinds of return not yet tried: a fund that gains in falling markets, and a fund
+paid for selling insurance against market swings.
+- Time-series momentum with an inverse fund: SPY when its return over the last 12 months (252 days) is above T-bills'
+  (BIL's), else SH (a fund that moves the opposite way to the S&P 500 each day). Monthly. Moskowitz, Ooi and Pedersen,
+  "Time Series Momentum" (Journal of Financial Economics, 2012): long when the past year beat cash, short when not.
+- The same on the Nasdaq-100: QQQ, else PSQ (the Nasdaq-100 was chosen in 2026, with hindsight).
+- Short volatility with trend: SVXY (a fund that gains when expected stock market swings fall; -1x short-term VIX
+  futures until February 2018, -0.5x since) while it is above its 200-day average, else T-bills. Monthly. The
+  volatility risk premium: Carr and Wu, "Variance Risk Premiums" (Review of Financial Studies, 2009); Faber's filter.
+- Short volatility on the futures curve: SVXY on days when VIXY (short-term VIX futures) rose less than VIXM
+  (mid-term VIX futures) over the last 10 trading days, else T-bills; decided every day. Short-term futures falling
+  behind mid-term ones means the curve slopes up (calm markets). Simon and Campasano, "The VIX Futures Basis:
+  Evidence and Trading Strategies" (Journal of Derivatives, 2014), trade the basis of the futures; VIXY against VIXM
+  is a proxy for it from fund prices, and the 10 days are a setting chosen here, not from the paper.
+Warning written before the run: on 2018-02-05 short-volatility funds lost most of their value overnight (the
+volatility jump of February 2018). The two SVXY rules were most likely in SVXY that day, so check 4 (worst fall at most 25%) will most likely fail
+them. They are tried because Lucas asked for this family.
+
 Honest limits: this is about 10 years of prices (Alpaca serves from 2016), with one big crash (2020) and one bear
 market (2022). A Sharpe of 2 means a yearly return 2 times its yearly swings: the US stock market's long-run Sharpe is
 about 0.3-0.5. At $1,000, each order costs at least $1, so rules with many funds pay much in fees; the output shows
@@ -164,6 +187,7 @@ VAA_G4 = ("VOO", "VEA", "VWO", "BND")
 KELLER_G12 = ("SPY", "IWM", "QQQ", "VGK", "EWJ", "VWO", "VNQ", "GSG", "GLD", "TLT", "HYG", "LQD")
 KELLER_CASH = ("SHY", "IEF", "LQD")
 DAA_CANARY = ("VWO", "BND")
+SHORT_VOL, VIX_SHORT, VIX_MID = "SVXY", "VIXY", "VIXM"
 
 
 # --- building blocks ----------------------------------------------------------------------------------------
@@ -332,6 +356,35 @@ def daa(risky: tuple, cash: tuple, canary: tuple) -> Callable[[dict], Callable[[
     return factory
 
 
+def tsmom_inverse(fund: str, inverse: str) -> Callable[[dict], Callable[[History], Targets | None]]:
+    def factory(p: dict) -> Callable[[History], Targets | None]:
+        def decide(hist: History) -> Targets | None:
+            r, cash = ret(hist.closes(fund), p["lookback"]), ret(hist.closes(CASH_ETF), p["lookback"])
+            if r is None or cash is None:
+                return None
+            return {fund: 1.0} if r > cash else {inverse: 1.0}
+        return decide
+    return factory
+
+
+def short_vol_trend(p: dict) -> Callable[[History], Targets | None]:
+    def decide(hist: History) -> Targets | None:
+        up = above_trend(hist.closes(SHORT_VOL), p["trend_days"])
+        if up is None:
+            return None
+        return {SHORT_VOL: 1.0} if up else {CASH_ETF: 1.0}
+    return decide
+
+
+def short_vol_curve(p: dict) -> Callable[[History], Targets | None]:
+    def decide(hist: History) -> Targets | None:
+        near, mid = ret(hist.closes(VIX_SHORT), p["days"]), ret(hist.closes(VIX_MID), p["days"])
+        if near is None or mid is None or not hist.closes(SHORT_VOL):
+            return None
+        return {SHORT_VOL: 1.0} if near < mid else {CASH_ETF: 1.0}
+    return decide
+
+
 def _sub(p: dict, prefix: str) -> dict:
     return {k[len(prefix) + 1:]: v for k, v in p.items() if k.startswith(prefix + ".")}
 
@@ -498,10 +551,12 @@ class Spec:
     symbols: tuple
     params: dict = field(repr=False)
     build: Callable[[dict], Callable[[History], Targets | None]] = field(repr=False)
+    rebalance: str = "monthly"   # or "daily": decided every trading day
 
     def strategy(self, params: dict | None = None) -> Strategy:
         p = {**self.params, **(params or {})}
-        return Strategy(self.key, self.label, self.rule, self.source, (), "monthly", self.symbols, self.build(p), 0)
+        return Strategy(self.key, self.label, self.rule, self.source, (), self.rebalance, self.symbols, self.build(p),
+                        0)
 
 
 GTAA_SRC = "Faber, A Quantitative Approach to Tactical Asset Allocation (Journal of Wealth Management, 2007)"
@@ -596,7 +651,31 @@ def round5() -> tuple[Spec, ...]:
     )
 
 
-ROUNDS: dict[int, Callable[[], tuple]] = {3: round3, 4: round4, 5: round5}
+TSMOM_SRC = "Moskowitz, Ooi and Pedersen, Time Series Momentum (Journal of Financial Economics, 2012)"
+VRP_SRC = "Carr and Wu, Variance Risk Premiums (Review of Financial Studies, 2009)"
+
+
+def round6() -> tuple[Spec, ...]:
+    return (
+        Spec("tsmom_sp500", "S&P 500 momentum, inverse fund", "SPY when its 12-month return beats T-bills', else SH "
+             "(the opposite of the S&P 500 each day). Monthly.", TSMOM_SRC, ("SPY", "SH", CASH_ETF),
+             {"lookback": 252}, tsmom_inverse("SPY", "SH")),
+        Spec("tsmom_nasdaq", "Nasdaq-100 momentum, inverse fund", "QQQ when its 12-month return beats T-bills', else "
+             "PSQ (the opposite of the Nasdaq-100 each day). Monthly.",
+             TSMOM_SRC + ". The Nasdaq-100 was chosen in 2026, with hindsight", ("QQQ", "PSQ", CASH_ETF),
+             {"lookback": 252}, tsmom_inverse("QQQ", "PSQ")),
+        Spec("short_vol_trend", "Short volatility, trend", "SVXY while above its 200-day average, else T-bills. "
+             "Monthly.", VRP_SRC + "; trend filter: " + FABER_SRC, (SHORT_VOL, CASH_ETF), {"trend_days": 200},
+             short_vol_trend),
+        Spec("short_vol_curve", "Short volatility, futures curve", "SVXY on days when VIXY rose less than VIXM over "
+             "the last 10 trading days, else T-bills. Daily.",
+             "Simon and Campasano, The VIX Futures Basis: Evidence and Trading Strategies (Journal of Derivatives, "
+             "2014); VIXY against VIXM is a proxy for the basis, the 10 days a setting chosen here",
+             (SHORT_VOL, VIX_SHORT, VIX_MID, CASH_ETF), {"days": 10}, short_vol_curve, "daily"),
+    )
+
+
+ROUNDS: dict[int, Callable[[], tuple]] = {3: round3, 4: round4, 5: round5, 6: round6}
 LATEST = max(ROUNDS)
 
 

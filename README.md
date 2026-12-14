@@ -295,6 +295,22 @@ Honest arithmetic: a Sharpe of 2 needs yearly swings of at most half the gain ab
 of at least 5 points (for example 10% a year above T-bills with swings of 5% or less). No long-only rule tried so far
 comes near that.
 
+**Round 5 result (2017-01-04 to 2026-12-11):** none passes. Keller's three rules: Sharpe 0.08-0.11 (fees of $456-$705
+at $1,000; their bond funds fell with stocks in 2022). Nasdaq-100 volatility-managed + gold trend: 0.90, worst fall
+17.8%. After 35 tries, luck alone gives a best Sharpe of about 0.86. Table on pull request #14.
+
+**Round 6** (fixed on 2026-12-14 after round 5's result and before its run; Lucas chose volatility funds and inverse
+funds):
+
+| Candidate | Rule | Source |
+|---|---|---|
+| S&P 500 momentum, inverse fund | SPY when its 12-month return beats T-bills', else SH (inverse S&P 500); monthly | Moskowitz, Ooi and Pedersen 2012 |
+| Nasdaq-100 momentum, inverse fund | QQQ, else PSQ (inverse Nasdaq-100); Nasdaq-100 chosen with hindsight | the same |
+| Short volatility, trend | SVXY while above its 200-day average, else T-bills; monthly | Carr and Wu 2009; Faber 2007 |
+| Short volatility, futures curve | SVXY on days when VIXY rose less than VIXM over 10 days, else T-bills; daily | Simon and Campasano 2014 (proxy; 10 days chosen here) |
+
+Warning written before the run: on 2018-02-05 short-volatility funds lost most of their value overnight, so the worst-fall check will most likely fail the two SVXY rules.
+
 Run it: *Actions* > *sharpe-search* > *Run workflow* (a few minutes, no cost; the latest round unless one is given).
 
 ## Strategy orchestrator: Claude picks among the kept strategies (paper account 2, since 2026-12-08)
