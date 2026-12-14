@@ -168,6 +168,29 @@ The published S&P 500 trend rules did not beat SPY, so the two all-round winners
 warning above. The regime switcher over all 10 made +102.2% but fell 51.0% at worst: it fails the gate.
 Full table on pull request #3.
 
+## Strategy search: more rules without AI (since 2026-12-14)
+
+Lucas asked for something profitable without AI where it is not needed: swing trading, leverage or machine
+learning. [bot/search.py](bot/search.py) tests 3 more candidates with the lab's prices, fees, simulator and test
+period, fixed on 2026-12-14 before any run:
+
+| Candidate | Rule | Source |
+|---|---|---|
+| Turn of the month | SPY on the last trading day of each month and the first 3 of the next, cash on the other days | Lakonishok and Smidt 1988; McConnell and Xu 2008 |
+| Turn of the month x2 | SSO (2x S&P 500) on the same days | the same, with a 2x fund |
+| Machine learning x2 | each week a logistic regression on 10 price figures estimates the chance that SPY beats T-bills over the next 5 days: above 50%, SSO; else T-bills | settings fixed here; refitted each January on known weeks only |
+
+- **No day trading:** at $1,000 with these fees, one round trip of the whole account costs about $5 (0.5%), so a
+  round trip every trading day costs more than 100% a year.
+- **Gate**, test period at $1,000: a worst fall within 50% and a total return above SPY's and T-bills'. The output
+  also shows each month's result against Lucas's wish of +5% a month.
+- **Apart from the lab:** results go to `docs/data/strategy_search.json`; the orchestrator does not change. A
+  candidate that passes goes to the orchestrator only if Lucas decides so.
+- **Honest limit:** 2022 to today was already the lab's test period. With these 3, 13 rules have been tried on it,
+  and the best of 13 always looks better than its future.
+
+Run it: *Actions* > *strategy-search* > *Run workflow* (a few minutes, no cost).
+
 ## Strategy orchestrator: Claude picks among the kept strategies (paper account 2, since 2026-12-08)
 
 [bot/orchestrator.py](bot/orchestrator.py), workflow `orchestrator-run`, started by the keeper one hour after
@@ -379,4 +402,5 @@ python3 -m unittest tests.test_daytrade
 python3 -m unittest tests.test_keeper
 python3 -m unittest tests.test_strategies
 python3 -m unittest tests.test_orchestrator
+python3 -m unittest tests.test_search
 ```
