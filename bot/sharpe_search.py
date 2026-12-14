@@ -83,6 +83,31 @@ whole history, with no fees and rebalanced every day. No fixed mix of these fund
 fixed mix rebalanced less often lands close to it, so it shows how far a Sharpe of 2 is for fixed mixes. Rules that
 change their weights are not bound by it.
 
+Round 4 result (run of 2026-12-14, 2017-01-04 to 2026-12-11): none passed. Best Sharpe at $1,000: Nasdaq-100 trend,
+volatility-managed, 0.91 (worst fall 20.4%); SPY held 0.68, Nasdaq-100 trend 0.80. Hindsight ceiling 0.93 (45% QQQ,
+44% GLD, 11% DBC). Lesson: no fixed mix of these funds comes near 2; only a rule that changes its weights can.
+
+Round 5, fixed on 2026-12-14 after round 4's result and before any round-5 run (Lucas: "Keep going"): rules that
+change their weights, built to leave falling markets early. Momentum is 13612W = (12 r1 + 4 r3 + 2 r6 + r12) / 4,
+where rN is the return over the last N months of 21 trading days (the setting month_days). Settings as the author
+gives them on his own pages (indexswingtrader.blogspot.com, 2017-07 and 2018-07), one decision a month.
+- VAA-G4: risky VOO, VEA, VWO, BND; cash SHY, IEF, LQD; top T=2, breadth B=1. b = the risky funds whose momentum is
+  0 or less; cash share = (1/T) x floor(b T / B), at most 1, in the best cash fund by momentum; the rest equally in the
+  best T - floor(b T / B) risky funds by momentum. Keller and Keuning, "Breadth Momentum and Vigilant Asset
+  Allocation (VAA)" (SSRN 3002624, 2017); the author names T=2/B=1 the best risk-adjusted for G4.
+- VAA-G12: the same rule on SPY, IWM, QQQ, VGK, EWJ, VWO, VNQ, GSG, GLD, TLT, HYG, LQD with T=2, B=4 (the first of
+  the author's settings for G12).
+- DAA-G12: the same 12 risky funds and cash funds; canaries VWO and BND. No canary with momentum 0 or less: the best
+  T=6 risky funds, 1/T each; one: the best T/2 (rounded down) risky funds, 1/T each, and 50% in the best cash fund;
+  two: 100% in the best cash fund. Keller and Keuning, "Breadth Momentum and the Canary Universe: Defensive Asset
+  Allocation (DAA)" (SSRN 3212862, 2018).
+- Nasdaq-100 volatility-managed and gold trend: half round 4's Nasdaq-100 trend, volatility-managed (same settings),
+  half gold (GLD while above its 200-day average, else T-bills). Chosen after round 4 with hindsight: the ceiling's
+  best fixed mix was mostly QQQ and gold. Its result is the least trustworthy of the round.
+T and B are counts: a move of 20% that rounds back to the same count is not a neighbour.
+Honest arithmetic: with check 6, a Sharpe of 2 needs yearly swings of at most half the yearly gain above T-bills (10%
+above T-bills with swings of 5% or less). No long-only rule tried so far has swings that low with such a gain.
+
 Honest limits: this is about 10 years of prices (Alpaca serves from 2016), with one big crash (2020) and one bear
 market (2022). A Sharpe of 2 means a yearly return 2 times its yearly swings: the US stock market's long-run Sharpe is
 about 0.3-0.5. At $1,000, each order costs at least $1, so rules with many funds pay much in fees; the output shows
@@ -105,7 +130,8 @@ from typing import Callable
 
 from . import accounting, backtest, config
 from .backtest import CAPITALS, Table
-from .strategies import (BENCHMARKS, CASH_ETF, STRATEGIES, History, Strategy, Targets, above_trend, realized_vol)
+from .strategies import (BENCHMARKS, CASH_ETF, STRATEGIES, History, Strategy, Targets, above_trend, realized_vol,
+                         ret)
 
 OUTPUT_DIR = "docs/data"
 
@@ -131,6 +157,10 @@ QUARTER_MONTHS = (1, 4, 7, 10)
 REFERENCES = ("spy_hold", "qqq_hold", "bills_hold", "nasdaq_trend")
 THREE = ("SPY", "IEF", "GLD")
 CEILING_FUNDS = ("SPY", "QQQ", "IWM", "EFA", "EEM", "IEF", "TLT", "AGG", "LQD", "GLD", "DBC", "VNQ")
+VAA_G4 = ("VOO", "VEA", "VWO", "BND")
+KELLER_G12 = ("SPY", "IWM", "QQQ", "VGK", "EWJ", "VWO", "VNQ", "GSG", "GLD", "TLT", "HYG", "LQD")
+KELLER_CASH = ("SHY", "IEF", "LQD")
+DAA_CANARY = ("VWO", "BND")
 
 
 # --- building blocks ----------------------------------------------------------------------------------------
@@ -232,6 +262,97 @@ def vol_managed_trend(fund: str) -> Callable[[dict], Callable[[History], Targets
             return tidy({fund: exposure, CASH_ETF: 1.0 - exposure})
         return decide
     return factory
+
+
+def momentum_13612w(closes: list[float], month_days: int) -> float | None:
+    """Keller's 13612W: (12 r1 + 4 r3 + 2 r6 + r12) / 4, rN the return over the last N months of month_days days."""
+    rs = [ret(closes, n * month_days) for n in (1, 3, 6, 12)]
+    if any(r is None for r in rs):
+        return None
+    return (12 * rs[0] + 4 * rs[1] + 2 * rs[2] + rs[3]) / 4
+
+
+def _momenta(hist: History, funds: tuple, month_days: int) -> dict[str, float] | None:
+    out = {}
+    for s in funds:
+        m = momentum_13612w(hist.closes(s), month_days)
+        if m is None:
+            return None
+        out[s] = m
+    return out
+
+
+def _ranked(momenta: dict[str, float], funds: tuple) -> list[str]:
+    """Best momentum first; a tie keeps the order of `funds`."""
+    return sorted(funds, key=lambda s: (-momenta[s], funds.index(s)))
+
+
+def _add(out: Targets, symbol: str, weight: float) -> None:
+    if weight > 0:
+        out[symbol] = out.get(symbol, 0.0) + weight
+
+
+def vaa(risky: tuple, cash: tuple) -> Callable[[dict], Callable[[History], Targets | None]]:
+    def factory(p: dict) -> Callable[[History], Targets | None]:
+        def decide(hist: History) -> Targets | None:
+            rm, cm = _momenta(hist, risky, p["month_days"]), _momenta(hist, cash, p["month_days"])
+            if rm is None or cm is None:
+                return None
+            top, breadth = p["top"], p["breadth"]
+            bad = sum(1 for s in risky if rm[s] <= 0)
+            cash_slots = min(top, (bad * top) // breadth)  # cash share = cash_slots / top
+            out: Targets = {}
+            for s in _ranked(rm, risky)[:top - cash_slots]:
+                _add(out, s, 1.0 / top)
+            _add(out, _ranked(cm, cash)[0], cash_slots / top)
+            return tidy(out)
+        return decide
+    return factory
+
+
+def daa(risky: tuple, cash: tuple, canary: tuple) -> Callable[[dict], Callable[[History], Targets | None]]:
+    def factory(p: dict) -> Callable[[History], Targets | None]:
+        def decide(hist: History) -> Targets | None:
+            md = p["month_days"]
+            rm, cm, km = _momenta(hist, risky, md), _momenta(hist, cash, md), _momenta(hist, canary, md)
+            if rm is None or cm is None or km is None:
+                return None
+            top = p["top"]
+            bad = sum(1 for s in canary if km[s] <= 0)
+            out: Targets = {}
+            if bad == 0:
+                for s in _ranked(rm, risky)[:top]:
+                    _add(out, s, 1.0 / top)
+            elif bad == 1:
+                for s in _ranked(rm, risky)[:top // 2]:
+                    _add(out, s, 1.0 / top)
+                _add(out, _ranked(cm, cash)[0], 1.0 - (top // 2) / top)
+            else:
+                _add(out, _ranked(cm, cash)[0], 1.0)
+            return tidy(out)
+        return decide
+    return factory
+
+
+def _sub(p: dict, prefix: str) -> dict:
+    return {k[len(prefix) + 1:]: v for k, v in p.items() if k.startswith(prefix + ".")}
+
+
+def nasdaq_vm_gold(p: dict) -> Callable[[History], Targets | None]:
+    nasdaq = vol_managed_trend("QQQ")(_sub(p, "nasdaq"))
+    gold = _sub(p, "gold")
+
+    def decide(hist: History) -> Targets | None:
+        a = nasdaq(hist)
+        b = _trend_slots(hist, ("GLD",), gold["trend_days"])
+        if a is None or b is None:
+            return None
+        out: Targets = {}
+        for part in (a, b):
+            for s, w in part.items():
+                _add(out, s, w / 2)
+        return tidy(out)
+    return decide
 
 
 def trend_mix(p: dict) -> Callable[[History], Targets | None]:
@@ -449,7 +570,35 @@ def round4() -> tuple[Spec, ...]:
     )
 
 
-ROUNDS: dict[int, Callable[[], tuple]] = {3: round3, 4: round4}
+KELLER_SRC = "Keller and Keuning"
+VAA_SRC = (KELLER_SRC + ", Breadth Momentum and Vigilant Asset Allocation (VAA) (SSRN 3002624, 2017); settings from "
+           "the author's page indexswingtrader.blogspot.com, 2017-07")
+DAA_SRC = (KELLER_SRC + ", Breadth Momentum and the Canary Universe: Defensive Asset Allocation (DAA) (SSRN 3212862, "
+           "2018); settings from the author's page indexswingtrader.blogspot.com, 2018-07")
+
+
+def round5() -> tuple[Spec, ...]:
+    vm = {f"nasdaq.{k}": v for k, v in VMT_PARAMS.items()}
+    return (
+        Spec("vaa_g4", "VAA-G4", "Momentum 13612W. All of VOO, VEA, VWO, BND above 0: the best 2, half each; else "
+             "100% in the best of SHY, IEF, LQD. Monthly.", VAA_SRC, VAA_G4 + KELLER_CASH,
+             {"month_days": 21, "top": 2, "breadth": 1}, vaa(VAA_G4, KELLER_CASH)),
+        Spec("vaa_g12", "VAA-G12", "Momentum 13612W on 12 funds; b = funds at 0 or less; the best 2 funds, a half each, "
+             "a half going to the best of SHY, IEF, LQD when b is 2 or 3, all of it when b is 4 or more. Monthly.",
+             VAA_SRC, KELLER_G12 + KELLER_CASH, {"month_days": 21, "top": 2, "breadth": 4},
+             vaa(KELLER_G12, KELLER_CASH)),
+        Spec("daa_g12", "DAA-G12", "Momentum 13612W. Canaries VWO and BND both above 0: the best 6 of 12 funds, a sixth "
+             "each; one at 0 or less: the best 3, a sixth each, and half in the best of SHY, IEF, LQD; both: all in "
+             "that cash fund. Monthly.", DAA_SRC, KELLER_G12 + KELLER_CASH + DAA_CANARY,
+             {"month_days": 21, "top": 6}, daa(KELLER_G12, KELLER_CASH, DAA_CANARY)),
+        Spec("nasdaq_vm_gold", "Nasdaq-100 vol-managed + gold trend", "Half round 4's Nasdaq-100 trend, "
+             "volatility-managed; half GLD while above its 200-day average, else T-bills. Monthly.",
+             VM_SRC + "; chosen after round 4 with hindsight (the hindsight ceiling was mostly QQQ and gold)",
+             ("QQQ", "GLD", CASH_ETF), {**vm, "gold.trend_days": 200}, nasdaq_vm_gold),
+    )
+
+
+ROUNDS: dict[int, Callable[[], tuple]] = {3: round3, 4: round4, 5: round5}
 LATEST = max(ROUNDS)
 
 

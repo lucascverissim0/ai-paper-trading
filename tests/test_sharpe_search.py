@@ -355,6 +355,78 @@ class RoundFourRulesTest(unittest.TestCase):
         self.assertEqual(ss.trials_before(4), 26)
 
 
+def geo(n: int, growth: float) -> list[float]:
+    return [100 * growth ** i for i in range(n)]
+
+
+class RoundFiveRulesTest(unittest.TestCase):
+    N = 300
+
+    def test_13612w(self):
+        c = geo(self.N, 1.001)
+        r = [1.001 ** (21 * m) - 1 for m in (1, 3, 6, 12)]
+        self.assertAlmostEqual(ss.momentum_13612w(c, 21), (12 * r[0] + 4 * r[1] + 2 * r[2] + r[3]) / 4)
+        self.assertIsNone(ss.momentum_13612w(c[:252], 21))  # 12 months need 253 closes
+        self.assertIsNotNone(ss.momentum_13612w(c[:253], 21))
+
+    def series(self, rates: dict[str, float]) -> History:
+        return history({s: geo(self.N, g) for s, g in {"SPY": 1.0, CASH_ETF: 1.0001, **rates}.items()})
+
+    def test_vaa_g4(self):
+        rule = ss.vaa(ss.VAA_G4, ss.KELLER_CASH)({"month_days": 21, "top": 2, "breadth": 1})
+        cash = {"SHY": 1.0001, "IEF": 1.0003, "LQD": 1.0002}
+        up = {"VOO": 1.002, "VEA": 1.001, "VWO": 1.0015, "BND": 1.0005, **cash}
+        self.assertEqual(rule(self.series(up)), {"VOO": 0.5, "VWO": 0.5})
+        self.assertEqual(rule(self.series({**up, "VEA": 0.999})), {"IEF": 1.0})  # one fund down: all to cash
+
+    def g12(self, down: tuple) -> dict[str, float]:
+        rates = {s: 1.0016 - 0.0001 * i for i, s in enumerate(ss.KELLER_G12)}  # SPY rises most, LQD least
+        rates.update({"SHY": 1.0001, "IEF": 1.0010, "BND": 1.0002})  # IEF is the best cash fund
+        rates.update({s: 0.999 for s in down})
+        return rates
+
+    def test_vaa_g12_breadth(self):
+        rule = ss.vaa(ss.KELLER_G12, ss.KELLER_CASH)({"month_days": 21, "top": 2, "breadth": 4})
+        self.assertEqual(rule(self.series(self.g12(()))), self.best_two())
+        self.assertEqual(rule(self.series(self.g12(("SPY",)))), {"IWM": 0.5, "QQQ": 0.5})  # b=1: fully risky
+        half = rule(self.series(self.g12(("SPY", "IWM"))))  # b=2: one slot to the best cash fund
+        self.assertEqual(half, {"QQQ": 0.5, "IEF": 0.5})
+        self.assertEqual(rule(self.series(self.g12(("SPY", "IWM", "QQQ", "VGK")))), {"IEF": 1.0})
+
+    def ranked(self) -> list[str]:
+        rates = self.g12(())
+        return sorted(ss.KELLER_G12, key=lambda s: -rates[s])
+
+    def best_two(self) -> dict[str, float]:
+        return {s: 0.5 for s in self.ranked()[:2]}
+
+    def test_daa_g12_canaries(self):
+        rule = ss.daa(ss.KELLER_G12, ss.KELLER_CASH, ss.DAA_CANARY)({"month_days": 21, "top": 6})
+        best = self.ranked()
+        self.assertEqual(rule(self.series(self.g12(()))), {s: 0.1667 for s in best[:6]})
+        one = rule(self.series(self.g12(("BND",))))
+        self.assertEqual(one, {**{s: 0.1667 for s in best[:3]}, "IEF": 0.5})
+        self.assertEqual(rule(self.series(self.g12(("BND", "VWO")))), {"IEF": 1.0})
+
+    def test_nasdaq_vm_gold(self):
+        p = {**{f"nasdaq.{k}": v for k, v in ss.VMT_PARAMS.items()}, "gold.trend_days": 200}
+        rule = ss.nasdaq_vm_gold(p)
+        steady = [100.0]
+        for i in range(self.N - 1):  # rising, calmer in the last month than in the year before
+            swing = 0.0005 if i >= self.N - 22 else 0.01
+            steady.append(steady[-1] * 1.001 * (1 + swing if i % 2 else 1 - swing))
+        h = history({"SPY": steady, "QQQ": steady, "GLD": line(self.N, 300, -0.5), CASH_ETF: line(self.N, 100, 0.001)})
+        self.assertEqual(rule(h), {"QQQ": 0.5, CASH_ETF: 0.5})
+
+    def test_trials(self):
+        self.assertEqual(ss.trials_before(5), 31)
+        out = ss.run_search(table(world(700, 0.0003, 0.01)), 5)
+        json.dumps(out)
+        self.assertEqual(out["trials"], {"before": 31, "this_round": 4, "total": 35})
+        cands = {k: p for k, p in out["portfolios"].items() if p["kind"] == "candidate"}
+        self.assertEqual(set(cands), set(ss.candidates(5)))
+
+
 class CeilingTest(unittest.TestCase):
     def test_solve(self):
         self.assertEqual([round(x, 9) for x in ss.solve([[2.0, 1.0], [1.0, 3.0]], [3.0, 5.0])], [0.8, 1.4])

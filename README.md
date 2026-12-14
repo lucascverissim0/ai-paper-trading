@@ -275,6 +275,24 @@ mix of 12 funds had over the same days, chosen knowing the whole period, with no
 mix of these funds cannot do much better, so it shows how far a Sharpe of 2 is for fixed mixes (rules that change
 their weights are not bound by it).
 
+**Round 4 result (2017-01-04 to 2026-12-11):** none passes. Best Sharpe at $1,000: Nasdaq-100 trend,
+volatility-managed, 0.91 (worst fall 20.4%); SPY held 0.68, Nasdaq-100 trend 0.80. Hindsight ceiling: 0.93 (45% QQQ,
+44% gold, 11% commodities). No fixed mix of these funds comes near 2. Table on pull request #13.
+
+**Round 5** (fixed on 2026-12-14 after round 4's result and before its run; Lucas: "Keep going"): rules that change
+their weights and leave falling markets early. Momentum 13612W = (12 x 1-month + 4 x 3-month + 2 x 6-month +
+12-month return) / 4. Settings from the author's own pages.
+
+| Candidate | Rule | Source |
+|---|---|---|
+| VAA-G4 | VOO, VEA, VWO, BND all with momentum above 0: the best 2, half each; else all in the best of SHY, IEF, LQD | Keller and Keuning 2017 |
+| VAA-G12 | 12 funds (SPY IWM QQQ VGK EWJ VWO VNQ GSG GLD TLT HYG LQD), the best 2; half to the best cash fund when 2-3 funds have momentum 0 or less, all when 4 or more | the same |
+| DAA-G12 | the same 12 funds; canaries VWO and BND both above 0: the best 6; one not: the best 3 and half in cash; both not: all in cash | Keller and Keuning 2018 |
+| Nasdaq-100 vol-managed + gold trend | half round 4's best rule, half gold above its 200-day average (else T-bills); chosen with hindsight after round 4 | Moreira and Muir 2017; Faber 2007 |
+
+Honest arithmetic: with check 6, a Sharpe of 2 needs yearly swings of at most half the gain above T-bills (for
+example 10% a year above T-bills with swings of 5% or less). No long-only rule tried so far comes near that.
+
 Run it: *Actions* > *sharpe-search* > *Run workflow* (a few minutes, no cost; the latest round unless one is given).
 
 ## Strategy orchestrator: Claude picks among the kept strategies (paper account 2, since 2026-12-08)
