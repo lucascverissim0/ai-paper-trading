@@ -1290,6 +1290,66 @@ function InvestmentsTab({ d, live }) {
   </div>`;
 }
 
+// --- February decision tab: both candidates against the rule written on 2026-12-14 (bot/gate.py) ----------
+const GT_STATUS = { pass: ["good", "pass"], fail: ["bad", "fail"], waiting: ["warn", "waiting"], open: ["warn", "open"] };
+const gtPill = (status) => { const [cls, text] = GT_STATUS[status] || ["", status || NA]; return html`<span class=${"pill " + cls}><i></i>${text}</span>`; };
+const eur = (x) => (isNum(x) ? x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " EUR" : NA);
+
+function GateCandidate({ c }) {
+  const misses = [].concat(...c.checks.map((x) => x.misses || []));
+  return html`<div class="card mt">
+    <div class="herohead"><div><h2>${c.label}</h2><p class="sub small">Since ${c.since ? shortDate(c.since) : NA} · ${c.passed} of ${c.of} checks pass now</p></div><div>${gtPill(c.verdict)}</div></div>
+    <div class="table mt"><table>
+      <thead><tr><th>Check</th><th>Now</th><th>What it shows</th></tr></thead>
+      <tbody>${c.checks.map((x) => html`<tr key=${x.n}><td><b>${x.n}. ${x.name}</b></td><td>${gtPill(x.status)}</td><td class="wrap">${x.detail}</td></tr>`)}</tbody>
+    </table></div>
+    ${misses.length > 0 && html`<p class="sub small mt bad">Missed days: ${misses.map((m) => m.date + " (" + m.why + ")").join(", ")}</p>`}
+  </div>`;
+}
+
+function GateOrders({ g }) {
+  const [stock, trend] = g.candidates;
+  const so = stock.orders || {}, to = trend.orders || {}, holdings = so.holdings || [];
+  const fx = g.eur_usd || {};
+  return html`<div class="card">
+    <p class="sub small mb">At ${eur(g.real_money.capital_eur)} with ${g.real_money.broker}. Euro prices use the ECB rate of ${fx.date || NA} (${num(fx.rate, 4)} USD per EUR${fx.stale ? ", not updated today" : ""}) and are approximate. Before ${g.decision_day} this is a rehearsal: no real money.</p>
+    <h3 class="mt">Nasdaq-100 trend rule</h3>
+    <p class="sub">${to.signal ? html`Signal of ${shortDate(to.date)}: hold <b>${to.hold}</b>.${to.order ? " Order that day: " + to.order + "." : " No order that day."}` : "The signal appears after the next strategies run."}</p>
+    <h3 class="mt">AI stock picker${so.date ? " · " + shortDate(so.date) : ""}</h3>
+    ${holdings.length === 0 ? html`<p class="sub">Holds no share: all cash.</p>` : html`<div class="table"><table>
+      <thead><tr><th>Share</th><th class="num">Amount</th><th class="num">Price</th><th class="num">Whole shares</th><th>Fractions at the broker</th><th class="num">Stop-loss</th></tr></thead>
+      <tbody>${holdings.map((h) => html`<tr key=${h.symbol}><td><b>${h.symbol}</b></td><td class="num">${eur(h.amount_eur)}</td><td class="num">${eur(h.price_eur)}</td>
+        <td class=${"num " + (h.whole_shares === 0 ? "bad" : "")}>${isNum(h.whole_shares) ? h.whole_shares : NA}</td>
+        <td>${h.fractional === true ? "yes" : h.fractional === false ? "no" : "not checked"}</td><td class="num">${eur(h.stop_eur)}</td></tr>`)}</tbody>
+    </table></div>`}
+    ${(so.orders || []).length > 0 && html`<p class="sub small mt">Orders that day: ${so.orders.map((o) => o.side + " " + o.symbol + (isNum(o.amount_eur) ? " " + eur(o.amount_eur) : "") + (o.why ? " (" + o.why + ")" : "")).join(", ")}.</p>`}
+  </div>`;
+}
+
+function GateTab({ g }) {
+  if (!g || !g.candidates) return html`<div>
+    <section id="gt-overview" class="card hero"><h2>February decision · first check not run yet</h2>
+      <p class="sub">The watchdog runs every 2 hours and writes the first check.</p></section></div>`;
+  return html`<div>
+    <div class="pills">
+      <span class="pill">Decision on ${g.decision_day}</span>
+      <span class="pill">${g.trading_days_left} trading day${g.trading_days_left === 1 ? "" : "s"} left</span>
+      <span class="pill">${eur(g.real_money.capital_eur)} at ${g.real_money.broker}</span>
+      <span class="pill">Checked ${g.updated_at}</span>
+    </div>
+    <section id="gt-overview" class="card hero">
+      <div class="eyebrow">Real money · rule written on 2026-12-14, before any result</div>
+      <h2 class="mt">${g.final ? "Decision made" : "Decision on " + g.decision_day}</h2>
+      <p class="quote mt">${g.outcome}</p>
+      <p class="sub small mt">${g.caveat} Counted from ${g.first_day}: every trading day needs a decision saved before ${g.deadline_utc} UTC.</p>
+    </section>
+    <h2 class="sect" id="gt-checks">Checks</h2>
+    ${g.candidates.map((c) => html`<${GateCandidate} key=${c.key} c=${c} />`)}
+    <h2 class="sect" id="gt-orders">Real orders</h2>
+    <${GateOrders} g=${g} />
+  </div>`;
+}
+
 // --- the page: one header, both results side by side, then one tab at a time ----------------------
 function BothStrip({ stock, o, tab, choose }) {
   const a = (o && o.started && o.account) || {};
@@ -1302,17 +1362,19 @@ function BothStrip({ stock, o, tab, choose }) {
   </div>`;
 }
 
-const TABS = [["invest", "Investments"], ["strat", "Strategies"], ["day", "Day trading (retired)"]];
+const TABS = [["invest", "Investments"], ["strat", "Strategies"], ["gate", "February decision"], ["day", "Day trading (retired)"]];
 const SECTIONS = {
   invest: [["overview", "Overview"], ["positions", "Positions"], ["performance", "Performance"], ["news", "Decisions & news"]],
   strat: [["st-overview", "Overview"], ["st-today", "Today"], ["st-lab", "Strategy lab"], ["st-days", "Days"]],
+  gate: [["gt-overview", "Overview"], ["gt-checks", "Checks"], ["gt-orders", "Real orders"]],
   day: [["dt-overview", "Overview"], ["dt-positions", "Positions"], ["dt-performance", "Performance"], ["dt-news", "Decisions & news"]],
 };
-const TAB_HASH = { invest: "investments", strat: "strategies", day: "day-trading" };
+const TAB_HASH = { invest: "investments", strat: "strategies", gate: "february", day: "day-trading" };
 const tabOfHash = (hash) => {
   const h = (hash || "").replace(/^#/, "");
   if (h === "day-trading" || h === "daytrading" || h.startsWith("dt-")) return "day";
   if (h === "strategies" || h.startsWith("st-")) return "strat";
+  if (h === "february" || h.startsWith("gt-")) return "gate";
   if (h === "investments" || SECTIONS.invest.some(([k]) => k === h)) return "invest";
   return null;
 };
@@ -1320,7 +1382,7 @@ const savedTab = () => { try { return localStorage.getItem("dashboard-tab"); } c
 
 const RANGES = [["1D", 0], ["1W", 5], ["1M", 21], ["3M", 63], ["ALL", Infinity]];
 
-function Dashboard({ d, live, dt, bt, o }) {
+function Dashboard({ d, live, dt, bt, o, g }) {
   const [tab, setTab] = useState(() => tabOfHash(location.hash) || (TAB_HASH[savedTab()] ? savedTab() : "invest"));
   useEffect(() => {
     const onHash = () => { const t = tabOfHash(location.hash); if (t) setTab(t); };
@@ -1331,7 +1393,7 @@ function Dashboard({ d, live, dt, bt, o }) {
   }, []);
   useEffect(() => {
     try { localStorage.setItem("dashboard-tab", tab); } catch (e) { /* private window: not remembered */ }
-    document.title = "AI Trading Desk · " + ({ day: "Day trading", strat: "Strategies" }[tab] || "Investments");
+    document.title = "AI Trading Desk · " + ({ day: "Day trading", strat: "Strategies", gate: "February decision" }[tab] || "Investments");
   }, [tab]);
   const choose = (t) => {
     if (t !== tab) {
@@ -1344,7 +1406,7 @@ function Dashboard({ d, live, dt, bt, o }) {
 
   return html`<div>
     <header class="top"><div class="topin">
-      <div class="brand"><span class="logo"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 10 L5 6 L8 8 L13 2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h1>AI TRADING DESK <small>· ${{ day: "Claude + rules, in and out each day (retired)", strat: "Claude picks among tested strategies" }[tab] || "Claude vs S&P 500"}</small></h1></div>
+      <div class="brand"><span class="logo"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 10 L5 6 L8 8 L13 2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h1>AI TRADING DESK <small>· ${{ day: "Claude + rules, in and out each day (retired)", strat: "Claude picks among tested strategies", gate: "Real money: the February decision" }[tab] || "Claude vs S&P 500"}</small></h1></div>
       <div class="tabs" role="tablist" aria-label="Dashboard">${TABS.map(([k, label]) => html`<button key=${k} role="tab" aria-selected=${tab === k}
         class=${tab === k ? "on" : ""} onClick=${() => choose(k)}>${label}</button>`)}</div>
       <nav class="nav">${SECTIONS[tab].map(([k, label]) => html`<a key=${k} href=${"#" + k}>${label}</a>`)}</nav>
@@ -1353,6 +1415,7 @@ function Dashboard({ d, live, dt, bt, o }) {
     <${BothStrip} stock=${stock} o=${o} tab=${tab} choose=${choose} />
     <div role="tabpanel" hidden=${tab !== "invest"}><${InvestmentsTab} d=${d} live=${live} /></div>
     <div role="tabpanel" hidden=${tab !== "strat"}><${StrategiesTab} o=${o} /></div>
+    <div role="tabpanel" hidden=${tab !== "gate"}><${GateTab} g=${g} /></div>
     <div role="tabpanel" hidden=${tab !== "day"}><${DayTradingTab} dt=${dt} bt=${bt} /></div>
   </div>`;
 }
@@ -1365,15 +1428,15 @@ function App() {
       .then((r) => (r.status === 404 ? null : r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))));
     const load = () => Promise.all([getJson("data/dashboard.json"), getJson("data/live.json").catch(() => null),
       getJson("data/daytrade.json").catch(() => null), getJson("data/daytrade_backtest.json").catch(() => null),
-      getJson("data/orchestrator.json").catch(() => null)])
-      .then(([data, live, dt, bt, o]) => alive && setState({ data, live, dt, bt, o }))
+      getJson("data/orchestrator.json").catch(() => null), getJson("data/gate.json").catch(() => null)])
+      .then(([data, live, dt, bt, o, g]) => alive && setState({ data, live, dt, bt, o, g }))
       .catch((e) => alive && setState((prev) => ({ ...prev, loading: false, error: e.message })));
     load();
     const id = setInterval(load, REFRESH_MS);
     return () => { alive = false; clearInterval(id); };
   }, []);
 
-  if (state.data) return html`<${Dashboard} d=${state.data} live=${state.live} dt=${state.dt} bt=${state.bt} o=${state.o} />`;
+  if (state.data) return html`<${Dashboard} d=${state.data} live=${state.live} dt=${state.dt} bt=${state.bt} o=${state.o} g=${state.g} />`;
   if (state.loading) return html`<p class="sub">Loading...</p>`;
   if (state.error) return html`<div><h1>AI trading test</h1><p class="bad">Could not load the data (${state.error}). It will retry in 5 minutes.</p></div>`;
   return html`<div><h1>AI trading test</h1><p class="sub">No results yet. The first decision happens at the next run during US market hours (during US market hours on trading days).</p></div>`;

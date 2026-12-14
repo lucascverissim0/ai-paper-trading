@@ -185,8 +185,25 @@ ORCH_STATE_PATH = os.environ.get("ORCH_STATE_PATH") or "state/orchestrator.json"
 ORCH_DATA_PATH = os.environ.get("ORCH_DATA_PATH") or "docs/data/orchestrator.json"
 ORCH_LAB_PATH = os.environ.get("STRATEGY_BACKTEST_PATH") or "docs/data/strategy_backtest.json"
 
+# --- February real-money decision (bot/gate.py, bot/watchdog.py; rule written 2026-12-14) ----------------
+# Decided before any result (README, "February decision"): the AI stock picker and the Nasdaq-100 trend rule
+# are judged on GATE_DECISION_DAY by the same five checks. Change none of these before that day.
+GATE_FIRST_DAY = "2026-12-15"           # first trading day counted for "on time"
+GATE_DECISION_DAY = "2027-02-17"        # the decision, after that day's runs (last counted day)
+GATE_DEADLINE_UTC = "16:00"             # a day's decision must be saved before this time (UTC)
+GATE_STOCK_RECHECK_DAY = "2027-05-13"   # the stock picker's second judgment if both pass (6 months)
+GATE_TREND_KEY = "nasdaq_trend"         # the trend-rule candidate: a strategy the orchestrator follows
+GATE_MAX_GAP = 0.10                     # whole shares must buy at least 90% of every target amount
+GATE_BUDGET_LOOKBACK_DAYS = 20          # latest runs averaged to project the API spend
+GATE_FALLBACK_EUR_USD = 1.08            # used only if the ECB rate was never read (shown as such)
+GATE_ECB_URL = ("https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A"
+                "?lastNObservations=1&format=csvdata")  # official euro reference rate, US dollars per euro
+REAL_MONEY_PATH = os.environ.get("REAL_MONEY_PATH") or "state/real_money.json"  # broker facts, Lucas's checks
+GATE_DATA_PATH = os.environ.get("GATE_DATA_PATH") or "docs/data/gate.json"
+WATCHDOG_OWNER = "lucascverissim0"      # named in every alert, so GitHub e-mails him
+
 # --- Dashboard ------------------------------------------------------------------
-HEADLINES_LIMIT = 40          # free headlines shown between decisions
+HEADLINES_LIMIT = 40         # free headlines shown between decisions
 MIN_DAYS_FOR_RATIOS = 5       # daily returns needed before Sharpe / Sortino / beta are shown
 MIN_DAYS_FOR_ANNUAL = 20      # daily returns needed before an annualised return is shown
 RISK_FREE_SERIES = "DTB3"     # 3-month US Treasury bill rate (FRED), used for Sharpe and Sortino

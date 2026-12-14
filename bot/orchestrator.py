@@ -421,6 +421,7 @@ def run_once(broker, ai, state: dict | None, lab: dict, save=lambda s: None,
 
     def finish(status: str, message: str) -> tuple[dict, str]:
         day["status"] = status
+        day["decided_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # for the on-time check
         state["days"].append(day)
         return state, message
 
@@ -444,6 +445,8 @@ def run_once(broker, ai, state: dict | None, lab: dict, save=lambda s: None,
     else:
         shadows = shadow_values(prices, series, labels, mapping, kept, state["start_date"])
     costs_before = state["fees_real_usd"] + state["api_cost_usd"]
+    # Each kept strategy's own holdings today: the February check follows the trend rule's signal from them.
+    day["strategy_targets"] = {k: v for k, v in targets.items() if v is not None}
     day.update(regime=label, features=features, as_of=table.dates[-1], switcher=pick, kept=kept, shadows=shadows,
                account_value=round(account_value(state, float(account.get("last_equity") or equity),
                                                  costs_before), 2))
