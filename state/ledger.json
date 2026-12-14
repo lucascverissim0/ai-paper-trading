@@ -1,5 +1,5 @@
 {
-  "api_cost_usd": 6.080156399999997,
+  "api_cost_usd": 6.811569199999998,
   "bench_start_price": 749.65,
   "cards": {
     "ABSI": {
@@ -365,6 +365,36 @@
         "summary": "ETON is a true momentum leader with RS 100, 158% Q3 revenue growth, raised 2026 guidance above $145M, and new product and licensing catalysts. The setup is weaker for a breakout trade: the stock sits 14.6% below its high in a choppy 17.2% ten-day range, and there have been several insider sales. Wai"
       },
       "date": "2026-12-09"
+    },
+    "GDYN": {
+      "card": {
+        "business": "Grid Dynamics Holdings, Inc. (GDYN) is a US-listed provider of digital transformation and AI-driven engineering and consulting services for enterprise clients, per the headlines provided.",
+        "catalysts": [
+          "Launch of a Business Process Consulting practice (2026-10-28) to expand AI transformation services beyond technical implementation.",
+          "Analyst price target raises after Q3 results from firms including TD Cowen and JP Morgan (2026-10-31).",
+          "2026 AWS Application Modernization Consulting Partner of the Year (Global) award (2026-12-02).",
+          "MACH Alliance 2026 Agent Ready cohort recognition for agentic AI deployments (2026-08-19).",
+          "Analyst & Investor Day scheduled for March 24, 2027 at Nasdaq headquarters (announced 2026-12-09)."
+        ],
+        "growth_facts": [
+          "Q3 2026 (reported 2026-10-30) record revenue of $114.29 million, up 9.7% year over year.",
+          "Price is 14.54, 1-month change +5.1%, 3-month +76.7%, 6-month +130.1%, 12-month +44.5%.",
+          "Relative strength percentile 99.",
+          "Price is 2.4% below the 52-week high and 179.1% above the 52-week low.",
+          "Price is 25.4% above the 50-day average and 84.5% above the 200-day average."
+        ],
+        "next_earnings_date": "",
+        "risks": [
+          "Insider selling: CEO sold 30,000 shares (about $447,900) on or reported 2026-12-10, and another 20,000 shares on 2026-11-10; executives also sold on 2026-12-03 under 10b5-1 plans.",
+          "Law firm Levi & Korsinsky announced an investigation into possible fiduciary duty breaches by officers and directors (2026-11-17).",
+          "Revenue growth of 9.7% is modest relative to the stock's large 6- and 3-month gains.",
+          "Recent volume is light (0.8x normal over 5 days), which does not confirm a breakout.",
+          "No next earnings date is stated in the material; the last report was 2026-10-30."
+        ],
+        "setup_quality": 6,
+        "summary": "GDYN is a strong-trend leader with RS 99, price near its 52-week high, and a tight 10-day range, plus a credible AI services catalyst set and no earnings within days. However, growth is modest at 9.7% revenue, volume is below normal, and there is recurring insider selling plus a legal investigation "
+      },
+      "date": "2026-12-14"
     },
     "GKOS": {
       "card": {
@@ -1215,6 +1245,63 @@
         "summary": "TENB is a top-ranked leader (RS 99) trading at its 52-week high after a strong 12-month run, and it has a real industry-tailwind catalyst in the OT security priority noted by Jefferies. The setup is held back by an extended price well above its moving averages, a non-tight 10-day range, below-normal"
       },
       "date": "2026-12-09"
+    },
+    "ULCC": {
+      "card": {
+        "business": "Frontier Group Holdings (ULCC), a US low-cost airline offering leisure-focused air travel, with expansion into South America (Orlando to Medell\u00edn service), new First Class seating, premium seats, and product launches such as an annual pass and a 'Cancel for Any Reason' product.",
+        "catalysts": [
+          "First nonstop South American service (Orlando to Medell\u00edn) inaugurated 2026-12-12, following the 2026-09-11 international expansion announcement.",
+          "GoWild! 2027 annual pass launched 2026-11-21 at $399.",
+          "First Class reservations opened and cabin upgrades announced 2026-11-10.",
+          "Ratified five-year Teamsters mechanics contract 2026-09-16, with wage increases and better benefits."
+        ],
+        "growth_facts": [
+          "Record third-quarter 2026 revenue of $1.4 billion, up 53% year over year, reported 2026-10-28.",
+          "Adjusted earnings per share exceeded company guidance in Q3 2026 (per 2026-10-28 headline).",
+          "Price 9.17 is at its 52-week high (+0.0% from 52-week high) and +195.8% above 52-week low.",
+          "Relative strength percentile 98; 3-month return +62.9%, 6-month +46.7%, 12-month +57.3%.",
+          "Price sits above 50-day average by +31.9% and 200-day average by +57.8%."
+        ],
+        "next_earnings_date": "",
+        "risks": [
+          "Volume is not confirming the move: 5-day volume is only 1.0x normal and average daily traded value is $27M.",
+          "Mid-November FAA nationwide ground stop caused a share price decline (2026-11-14).",
+          "UBS remains Neutral and its target ($7) is below the current price of 9.17.",
+          "Operational incidents, such as the 2026-11-12 cabin flooding diversion.",
+          "Ongoing legal matter: Tenth Circuit arbitration ruling on ground staff (2026-09-23) outcome for the company is not stated."
+        ],
+        "setup_quality": 6,
+        "summary": "ULCC is at a 52-week high with relative strength 98, strong 3-, 6- and 12-month returns, and a record Q3 2026 revenue increase of 53% with EPS beating guidance. New routes, premium product launches and an upgrade from Deutsche Bank support the story. Weaknesses: volume is only normal (1.0x), the sto"
+      },
+      "date": "2026-12-14"
+    },
+    "UPBD": {
+      "card": {
+        "business": "Upbound Group, Inc. (UPBD) operates lease-to-own and rental-purchase businesses, including subsidiaries Acima and Brigit, per the headlines provided.",
+        "catalysts": [
+          "Quarterly cash dividend of $0.39 declared, payable January 12, 2027, record date December 22, 2026 (2026-12-10).",
+          "Multistate settlement with 43 states resolving the Acima investigation (2026-11-13).",
+          "Participation in the 2026 Stephens Annual Investment Conference (2026-11-17)."
+        ],
+        "growth_facts": [
+          "Q3 2026 revenue reported at $1.15 billion and adjusted EPS of $1.01, both exceeding analyst expectations (2026-10-29).",
+          "Q2 2026 revenue of $1.16 billion and adjusted EPS of $1.07, beating analyst estimates (2026-07-30), though the Q3 outlook missed estimates and shares fell (2026-07-31).",
+          "Price 31.78 is at its 52-week high (+0.0% from high), with RS percentile 98, 1m +25.8%, 3m +78.5%, 12m +83.0%.",
+          "Insider cluster buying of $1.39 million in early November 2026 (2026-11-09).",
+          "Trading volume about $32M/day; 5-day volume x1.0 of normal, so no heavy buying volume signal in the latest days."
+        ],
+        "next_earnings_date": "",
+        "risks": [
+          "Loop Capital downgraded to Hold with $26 target (2026-11-19); BTIG downgraded to Neutral (2026-08-01); TD Cowen cut target to $26 from $27 (2026-10-31).",
+          "Price is about 22% above the $26 analyst targets cited in headlines, leaving limited analyst support for the move.",
+          "Cybersecurity incident and fraudulent lease activity disclosed (2026-07-23), a legal and operational risk.",
+          "Q3 outlook missed estimates, and shares fell after Q2 results (2026-07-31).",
+          "No next earnings date is stated in the material; prior quarters reported late July and late October, so the next report is unlikely within days but the date is not confirmed."
+        ],
+        "setup_quality": 6,
+        "summary": "UPBD sits at its 52-week high with RS 98 and strong 3- to 12-month returns, and recent quarters beat on revenue and EPS, with insider buying. However, the Q3 outlook missed, two analysts downgraded with targets near $26 versus a 31.78 price, there is a cybersecurity and fraudulent-lease issue, and v"
+      },
+      "date": "2026-12-14"
     },
     "VIA": {
       "card": {
@@ -8060,6 +8147,729 @@
       "weights_before": {
         "HAE": 0.102
       }
+    },
+    {
+      "api_cost_usd": 0.7314128000000001,
+      "bench_price": 710.59,
+      "briefing": "I used all three searches. Most of the news is macro: the Fed raised rates again into a weak jobs report. I found nothing on breadth or the major indexes beyond one headline, and nothing on KOD, SLS, CDNA, NTSK, REPL, SLN or ATEX. Check those names yourself before trading them.\n\n- [2026-12-09] The Federal Reserve closed its final meeting of the year by raising the federal funds rate by 25 basis points to a target range of 4.00%\u20134.25%. This was its second hike this year. (PremarketDaily) -> whole market, rate-sensitive growth stocks\n- [2026-12-09] The hike was expected; the hawkish SEP was not. SEP is the Fed's economic projections. (TheStreet Pro) -> whole market\n- [2026-12-04] The November employment report showed a decline of 6,000 jobs, alongside downward revisions to prior months. (Kiplinger) -> whole market\n- [2026-12-10] November CPI: Headline CPI YoY 3.7%, down from 4.1% in October; driven by energy, not broad disinflation. Core CPI is running at about twice the 2% target over three months. This is a smaller source. (PremarketDaily) -> whole market\n- [2026-12-09] A TheStreet headline said OpenAI's revenue stall sinks the AI trade, wiping out the S&P 500's weekly gain. (TheStreet Pro) -> AI/semis, S&P 500\n- [2026-12-23 scheduled] PCE and GDP data on Dec. 23 (TokenPost) -> whole market\n- [2026-12-30 scheduled] The minutes of the December Fed meeting are expected on December 30. The next Fed meeting is January 26 to 27. (Intellectia) -> whole market\n- [2026-12-18] Quad witching falls on the third Friday. That date is my own calendar count, not from a source. -> volatility in all names\n- [2026-12-10] Holding: Haemonetics closed at $124.96 per share with a market capitalization of $5.73 billion, after a 57.21% gain over the trailing 52 weeks. (Yahoo Finance) -> HAE\n- [2026-12-04] HAE shares rose 3.9% to $127.74, 3.2% below its 52-week high of $132.00. I found no earnings date, offering or legal news. (GuruFocus) -> HAE\n- [2026-12-11] The EMA's CHMP adopted a positive opinion recommending marketing authorization of mFLUSIVA, Moderna's mRNA seasonal influenza vaccine. CHMP is the EU drug committee. (Morningstar/ACCESS Newswire) -> MRNA\n- [2026-12-12] Moderna presented updated Phase 1/2 data for mRNA-2808 at the 2026 ASH Annual Meeting. (Morningstar) -> MRNA\n- [2026-12-02] With a $102.24 billion market value, the stock now depends heavily on a mid-stage kidney cancer readout that could arrive around year-end. (Yahoo Finance) -> MRNA\n- [2026-12-09] Year to date, MRNA stock has skyrocketed 770%. (Zacks) -> MRNA\n- [2026-12-11] MRNA closed at 235.11, down 1.50%, below its $252.67 close on Dec 2. (CNBC) -> MRNA\n- [2026-12-10] Barclays keeps its Hold rating on Moderna. (TipRanks via CNBC) -> MRNA\n- [2026-12-11] Goldman Sachs' Salveen Richter said the biotech rally could extend into 2027. (CNBC) -> biotech group (KOD, REPL, XNCR, SLS, CDNA, ATEX)\n- [2026-12-01] Xeris' President and COO sold 15,000 shares of common stock on Dec. 1, 2026, generating a total value of $274,791. (Investing.com) -> XERS\n- [2026-12-03] XERS shares have surged roughly 216% over the past six months and are trading near their 52-week high of $18.74. (Investing.com) -> XERS",
+      "briefing_status": "ok",
+      "cards_written": 3,
+      "cost_split": {
+        "analyst": 0.002124,
+        "decisions": 0.330884,
+        "research": 0.368404,
+        "searches": 0.03
+      },
+      "date": "2026-12-14",
+      "decided_at": "2026-12-14T15:06:09Z",
+      "decision_status": "ok",
+      "drivers": [
+        {
+          "effect": "lower",
+          "factor": "SPY, QQQ and IWM are all below their 50- and 200-day averages, with QQQ down 7% in a month and only 40% of stocks above their 200-day average.",
+          "input": "prices",
+          "symbols": [
+            "SPY",
+            "QQQ",
+            "IWM"
+          ]
+        },
+        {
+          "effect": "lower",
+          "factor": "The Fed hiked to 4.00-4.25% with hawkish projections while payrolls fell; high-yield spreads widened 53bp in a month and VIX is at 23.",
+          "input": "economy",
+          "symbols": [
+            "SPY"
+          ]
+        },
+        {
+          "effect": "hold",
+          "factor": "HAE holds a tight base near its high with RS 96 and is above its rising averages.",
+          "input": "portfolio",
+          "symbols": [
+            "HAE"
+          ]
+        },
+        {
+          "effect": "hold",
+          "factor": "Most screen leaders are event-driven biotechs, takeover pins or extended post-earnings gaps on light volume, not clean breakouts.",
+          "input": "screen",
+          "symbols": [
+            "KOD",
+            "MRNA",
+            "SLS",
+            "NAVN",
+            "MBX",
+            "SLN",
+            "BRZE"
+          ]
+        },
+        {
+          "effect": "hold",
+          "factor": "Each new order costs about 1% at this size and quad witching on Dec 18 adds volatility, so needless entries in a weak tape are costly.",
+          "input": "costs",
+          "symbols": [
+            "GKOS",
+            "XERS",
+            "CDNA"
+          ]
+        }
+      ],
+      "economy": "- US 10-year Treasury yield (%): 4.93 on 2026-12-10 (change: 1 month -0.22, 3 months -0.04)\n- US 2-year Treasury yield (%): 4.78 on 2026-12-10 (change: 1 month -0.10, 3 months +0.13)\n- 10-year minus 2-year yield spread (points): 0.14 on 2026-12-11 (change: 1 month -0.13, 3 months -0.18)\n- Fed funds rate (%): 3.88 on 2026-11-01 (change: 1 month +0.00, 3 months +0.13)\n- US inflation (CPI, 12 months to 2026-11): 3.7%\n- US unemployment rate (%): 4.00 on 2026-11-01 (change: 1 month +0.00, 3 months -0.20)\n- High-yield bond spread (%): 3.76 on 2026-12-10 (change: 1 month +0.53, 3 months +1.05)\n- VIX volatility index: 23.25 on 2026-12-11 (change: 1 month +3.95, 3 months +6.15)",
+      "equity": 97305.22,
+      "feed": "sip",
+      "market_condition": "bear",
+      "orders": [],
+      "prices": {
+        "ABSI": 10.76,
+        "AMPL": 19.23,
+        "APPN": 55.96,
+        "ATEX": 103.2,
+        "BB": 10.83,
+        "BMBL": 6.0,
+        "BRZE": 46.62,
+        "CDNA": 81.87,
+        "EEM": 57.47,
+        "EFA": 98.555,
+        "ETON": 61.4,
+        "GDYN": 14.515,
+        "GKOS": 259.12,
+        "GLD": 337.18,
+        "GMAB": 53.645,
+        "HAE": 125.94,
+        "HNGE": 114.16,
+        "IBTA": 53.24,
+        "IEF": 91.71,
+        "IWM": 265.185,
+        "KNSA": 103.78,
+        "KOD": 120.74,
+        "LIND": 40.38,
+        "MBX": 82.19,
+        "MGNI": 31.08,
+        "MRNA": 234.33,
+        "NAVN": 31.74,
+        "NTSK": 33.65,
+        "ORKA": 116.575,
+        "PANW": 445.385,
+        "PRCH": 23.28,
+        "QQQ": 649.41,
+        "REPL": 24.385,
+        "RSKD": 10.35,
+        "S": 31.25,
+        "SG": 13.03,
+        "SGRY": 25.76,
+        "SLN": 19.89,
+        "SLS": 15.175,
+        "SN": 243.89,
+        "SPY": 710.59,
+        "SYRE": 106.39,
+        "TENB": 53.12,
+        "TLT": 81.8,
+        "ULCC": 9.21,
+        "UPBD": 32.68,
+        "VIA": 40.9,
+        "XERS": 18.49,
+        "XNCR": 38.5
+      },
+      "rationale": "The market remains in a correction: indexes are below both averages, breadth is weak, the Fed is hiking into a soft labor market and credit spreads are widening. So I stay about 90% in cash and add no new names until the indexes reclaim their averages. I keep HAE, which is still holding a tight base near its high, with its stop at 120.",
+      "reasons": {
+        "HAE": "Still acting well in a tight 5.9% range within 2% of its 52-week high with RS 96, so I keep it with the stop unchanged."
+      },
+      "samples": [
+        {
+          "cost_usd": 0.2561,
+          "detail": "",
+          "drivers": [
+            {
+              "effect": "lower",
+              "factor": "SPY, QQQ and IWM are all below their 50- and 200-day averages, with QQQ down 7% in a month and only 40% of stocks above their 200-day average.",
+              "input": "prices",
+              "symbols": [
+                "SPY",
+                "QQQ",
+                "IWM"
+              ]
+            },
+            {
+              "effect": "lower",
+              "factor": "The Fed hiked to 4.00-4.25% with hawkish projections while payrolls fell; high-yield spreads widened 53bp in a month and VIX is at 23.",
+              "input": "economy",
+              "symbols": [
+                "SPY"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "HAE holds a tight base near its high with RS 96 and is above its rising averages.",
+              "input": "portfolio",
+              "symbols": [
+                "HAE"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "Most screen leaders are event-driven biotechs, takeover pins or extended post-earnings gaps on light volume, not clean breakouts.",
+              "input": "screen",
+              "symbols": [
+                "KOD",
+                "MRNA",
+                "SLS",
+                "NAVN",
+                "MBX",
+                "SLN",
+                "BRZE"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "Each new order costs about 1% at this size and quad witching on Dec 18 adds volatility, so needless entries in a weak tape are costly.",
+              "input": "costs",
+              "symbols": [
+                "GKOS",
+                "XERS",
+                "CDNA"
+              ]
+            }
+          ],
+          "rationale": "The market remains in a correction: indexes are below both averages, breadth is weak, the Fed is hiking into a soft labor market and credit spreads are widening. So I stay about 90% in cash and add no new names until the indexes reclaim their averages. I keep HAE, which is still holding a tight base near its high, with its stop at 120.",
+          "status": "ok",
+          "stops": {
+            "HAE": 120.0
+          },
+          "weights": {
+            "HAE": 0.1
+          }
+        },
+        {
+          "cost_usd": 0.0375,
+          "detail": "",
+          "drivers": [
+            {
+              "effect": "lower",
+              "factor": "SPY, QQQ and IWM are all below their 50- and 200-day averages, down about 7% in a month, and only 40% of stocks are above their 200-day average.",
+              "input": "prices",
+              "symbols": [
+                "SPY",
+                "QQQ",
+                "IWM"
+              ]
+            },
+            {
+              "effect": "lower",
+              "factor": "The Fed hiked into a negative jobs report with a hawkish outlook, and high-yield spreads (+105bp in 3 months) and the VIX are rising.",
+              "input": "economy",
+              "symbols": [
+                "SPY",
+                "QQQ"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "HAE holds near its high in a tight base with no negative news, so the existing 120 stop stays in place.",
+              "input": "prices",
+              "symbols": [
+                "HAE"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "The screen leaders are mostly event-driven biotechs, takeover-pinned names or extended post-earnings spikes, and none is a clean low-risk entry in a weak tape.",
+              "input": "screen",
+              "symbols": [
+                "KOD",
+                "MRNA",
+                "SLS",
+                "NTSK",
+                "MBX",
+                "NAVN"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "Each round trip costs about 2% on a $100 position, so speculative starter buys in a correction are poor value.",
+              "input": "costs",
+              "symbols": []
+            }
+          ],
+          "rationale": "The market is still in a correction: all three indexes are below both averages, breadth is poor, credit spreads are widening and the Fed is hiking, so I stay about 90% in cash. I keep only HAE, which is acting well near its high, with its stop unchanged at 120. I will add leaders such as KOD, GKOS or CDNA once the indexes reclaim their 50-day averages.",
+          "status": "ok",
+          "stops": {
+            "HAE": 120.0
+          },
+          "weights": {
+            "HAE": 0.1
+          }
+        },
+        {
+          "cost_usd": 0.0373,
+          "detail": "",
+          "drivers": [
+            {
+              "effect": "lower",
+              "factor": "SPY, QQQ and IWM all sit 4-7% below their 50-day and 200-day averages, and only 40% of stocks are above their 200-day average",
+              "input": "prices",
+              "symbols": [
+                "SPY",
+                "QQQ",
+                "IWM"
+              ]
+            },
+            {
+              "effect": "lower",
+              "factor": "The Fed hiked into a negative jobs report, high-yield spreads widened by 0.53 points in a month, and the VIX is at 23",
+              "input": "economy",
+              "symbols": [
+                "SPY"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "HAE trades in a tight range just under its 52-week high, with relative strength 96, and is holding up during the correction",
+              "input": "prices",
+              "symbols": [
+                "HAE"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "Biotech leaders such as KOD and XERS show tight bases, but most screen names are extended, takeover-pinned or on light volume",
+              "input": "screen",
+              "symbols": [
+                "KOD",
+                "XERS",
+                "CDNA"
+              ]
+            },
+            {
+              "effect": "hold",
+              "factor": "Every new entry costs fees, and breakouts tend to fail in a falling market, so new buys wait",
+              "input": "costs",
+              "symbols": []
+            }
+          ],
+          "rationale": "The market is still in a correction: indexes are below both averages, breadth is weak, credit spreads are widening and the Fed is hiking, so I stay about 90% in cash. I keep HAE, which is holding near its high in a tight base, with its stop unchanged at 120. I add no new names until the indexes reclaim their 50-day averages, and then KOD, XERS or CDNA would be first in line.",
+          "status": "ok",
+          "stops": {
+            "HAE": 120.0
+          },
+          "weights": {
+            "HAE": 0.102
+          }
+        }
+      ],
+      "screen": {
+        "breadth": 0.40051584377302873,
+        "candidates": [
+          {
+            "from_high": -0.0203,
+            "price": 118.65,
+            "r12m": 3.831026058631922,
+            "r3m": 2.5802655401327703,
+            "rs": 100,
+            "symbol": "KOD"
+          },
+          {
+            "from_high": -0.126,
+            "price": 235.11,
+            "r12m": 7.09886324491905,
+            "r3m": 0.6027677414956714,
+            "rs": 100,
+            "symbol": "MRNA"
+          },
+          {
+            "from_high": -0.1352,
+            "price": 16.56,
+            "r12m": 7.448979591836734,
+            "r3m": 0.4123667377398721,
+            "rs": 100,
+            "symbol": "SLS"
+          },
+          {
+            "from_high": -0.0825,
+            "price": 81.17,
+            "r12m": 3.151918158567775,
+            "r3m": 0.5499331678441857,
+            "rs": 100,
+            "symbol": "CDNA"
+          },
+          {
+            "from_high": -0.0391,
+            "price": 18.2,
+            "r12m": 1.6224783861671468,
+            "r3m": 1.4042272126816377,
+            "rs": 100,
+            "symbol": "XERS"
+          },
+          {
+            "from_high": -0.0994,
+            "price": 33.51,
+            "r12m": 0.4893333333333332,
+            "r3m": 0.9711764705882351,
+            "rs": 100,
+            "symbol": "NTSK"
+          },
+          {
+            "from_high": -0.1063,
+            "price": 24.04,
+            "r12m": 1.4480651731160896,
+            "r3m": 0.8337147215865752,
+            "rs": 100,
+            "symbol": "REPL"
+          },
+          {
+            "from_high": -0.008,
+            "price": 19.86,
+            "r12m": 2.1725239616613417,
+            "r3m": 0.5206738131699846,
+            "rs": 100,
+            "symbol": "SLN"
+          },
+          {
+            "from_high": -0.1159,
+            "price": 37.91,
+            "r12m": 1.2092074592074589,
+            "r3m": 0.5454545454545452,
+            "rs": 100,
+            "symbol": "XNCR"
+          },
+          {
+            "from_high": -0.1033,
+            "price": 103.18,
+            "r12m": 3.7746413697362335,
+            "r3m": 0.3298105425956954,
+            "rs": 100,
+            "symbol": "ATEX"
+          },
+          {
+            "from_high": -0.1298,
+            "price": 10.53,
+            "r12m": 1.6523929471032743,
+            "r3m": 0.30160692212608153,
+            "rs": 100,
+            "symbol": "ABSI"
+          },
+          {
+            "from_high": -0.1429,
+            "price": 61.85,
+            "r12m": 2.769043266301036,
+            "r3m": 0.07341200971884776,
+            "rs": 99,
+            "symbol": "ETON"
+          },
+          {
+            "from_high": -0.0482,
+            "price": 32.21,
+            "r12m": 1.3056549749463136,
+            "r3m": 0.5072531586335984,
+            "rs": 99,
+            "symbol": "NAVN"
+          },
+          {
+            "from_high": -0.0201,
+            "price": 23.39,
+            "r12m": 1.3227408142999009,
+            "r3m": 0.415859564164649,
+            "rs": 99,
+            "symbol": "PRCH"
+          },
+          {
+            "from_high": -0.0047,
+            "price": 40.37,
+            "r12m": 2.168759811616954,
+            "r3m": 0.5526923076923076,
+            "rs": 99,
+            "symbol": "LIND"
+          },
+          {
+            "from_high": -0.0487,
+            "price": 78.91,
+            "r12m": 1.7380291464260926,
+            "r3m": 0.3264414187258362,
+            "rs": 99,
+            "symbol": "MBX"
+          },
+          {
+            "from_high": -0.0529,
+            "price": 255.85,
+            "r12m": 1.3532928623988227,
+            "r3m": 0.49541177158220817,
+            "rs": 99,
+            "symbol": "GKOS"
+          },
+          {
+            "from_high": -0.0821,
+            "price": 10.06,
+            "r12m": 1.012,
+            "r3m": 0.5993640699523053,
+            "rs": 99,
+            "symbol": "RSKD"
+          },
+          {
+            "from_high": -0.0235,
+            "price": 14.54,
+            "r12m": 0.44532803180914504,
+            "r3m": 0.766707168894289,
+            "rs": 99,
+            "symbol": "GDYN"
+          },
+          {
+            "from_high": -0.0819,
+            "price": 52.83,
+            "r12m": 0.9705333830660201,
+            "r3m": 0.5059863169897378,
+            "rs": 99,
+            "symbol": "TENB"
+          },
+          {
+            "from_high": -0.0701,
+            "price": 55.74,
+            "r12m": 0.7842509603072985,
+            "r3m": 0.7071975497702911,
+            "rs": 99,
+            "symbol": "GMAB"
+          },
+          {
+            "from_high": -0.0034,
+            "price": 46.55,
+            "r12m": 0.28626692456479685,
+            "r3m": 0.8183593749999998,
+            "rs": 99,
+            "symbol": "BRZE"
+          },
+          {
+            "from_high": -0.0906,
+            "price": 18.48,
+            "r12m": 0.6111595466434177,
+            "r3m": 0.3538461538461539,
+            "rs": 99,
+            "symbol": "AMPL"
+          },
+          {
+            "from_high": -0.1504,
+            "price": 40.9,
+            "r12m": 0.25730095296649247,
+            "r3m": 0.5278296600672394,
+            "rs": 99,
+            "symbol": "VIA"
+          },
+          {
+            "from_high": -0.0707,
+            "price": 103.05,
+            "r12m": 1.5416204217536071,
+            "r3m": 0.3456516061634891,
+            "rs": 99,
+            "symbol": "KNSA"
+          },
+          {
+            "from_high": -0.1764,
+            "price": 10.55,
+            "r12m": 1.4086757990867582,
+            "r3m": 0.3612903225806452,
+            "rs": 99,
+            "symbol": "BB"
+          },
+          {
+            "from_high": -0.0862,
+            "price": 13.15,
+            "r12m": 0.8785714285714286,
+            "r3m": 0.8137931034482759,
+            "rs": 99,
+            "symbol": "SG"
+          },
+          {
+            "from_high": -0.0017,
+            "price": 6.0,
+            "r12m": 0.5503875968992247,
+            "r3m": 1.0202020202020199,
+            "rs": 99,
+            "symbol": "BMBL"
+          },
+          {
+            "from_high": -0.087,
+            "price": 241.23,
+            "r12m": 1.1296901209499426,
+            "r3m": 0.4221789883268481,
+            "rs": 99,
+            "symbol": "SN"
+          },
+          {
+            "from_high": -0.0003,
+            "price": 31.15,
+            "r12m": 0.9740177439797211,
+            "r3m": 0.3066275167785235,
+            "rs": 99,
+            "symbol": "MGNI"
+          },
+          {
+            "from_high": -0.0663,
+            "price": 115.06,
+            "r12m": 1.3155564499899377,
+            "r3m": 0.2138411224812744,
+            "rs": 98,
+            "symbol": "HNGE"
+          },
+          {
+            "from_high": -0.0775,
+            "price": 31.07,
+            "r12m": 1.038713910761155,
+            "r3m": 0.37417072091994696,
+            "rs": 98,
+            "symbol": "S"
+          },
+          {
+            "from_high": 0.0,
+            "price": 9.17,
+            "r12m": 0.5728987993138936,
+            "r3m": 0.6287744227353464,
+            "rs": 98,
+            "symbol": "ULCC"
+          },
+          {
+            "from_high": 0.0,
+            "price": 31.78,
+            "r12m": 0.8295912492803683,
+            "r3m": 0.7853932584269663,
+            "rs": 98,
+            "symbol": "UPBD"
+          },
+          {
+            "from_high": -0.1418,
+            "price": 54.09,
+            "r12m": 1.419051878354204,
+            "r3m": 0.2757075471698114,
+            "rs": 98,
+            "symbol": "IBTA"
+          },
+          {
+            "from_high": -0.0445,
+            "price": 25.76,
+            "r12m": 0.55837870538415,
+            "r3m": 0.834757834757835,
+            "rs": 98,
+            "symbol": "SGRY"
+          },
+          {
+            "from_high": -0.0815,
+            "price": 100.12,
+            "r12m": 1.88863242931333,
+            "r3m": 0.10264317180616755,
+            "rs": 98,
+            "symbol": "SYRE"
+          },
+          {
+            "from_high": -0.0664,
+            "price": 439.82,
+            "r12m": 1.2793325041459367,
+            "r3m": 0.17617799647002186,
+            "rs": 98,
+            "symbol": "PANW"
+          },
+          {
+            "from_high": -0.0451,
+            "price": 55.09,
+            "r12m": 0.3452991452991452,
+            "r3m": 0.43800574262594627,
+            "rs": 98,
+            "symbol": "APPN"
+          },
+          {
+            "from_high": -0.1681,
+            "price": 94.07,
+            "r12m": 1.9958598726114647,
+            "r3m": -0.019389137913061738,
+            "rs": 98,
+            "symbol": "ORKA"
+          }
+        ],
+        "liquid": 2714,
+        "passing": 315
+      },
+      "searches": 3,
+      "sources": [
+        {
+          "title": "Stock Market Today: December 9, 2026",
+          "url": "https://pro.thestreet.com/stock-market-today/2026-12-09#update-wp:37792"
+        },
+        {
+          "title": "December Fed Meeting: Updates and Commentary",
+          "url": "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary"
+        },
+        {
+          "title": "December 2026 US Calendar Sets Jobs, Fed and Inflation Dates",
+          "url": "https://www.tokenpost.com/news/investing/63938"
+        },
+        {
+          "title": "December 2026 Fed Meeting: Date, Time, and the Odds of a Quarter-Point or Half-Point Rate Hike",
+          "url": "https://www.regardsofwallstreet.com/news/december-2026-fed-meeting-dates-hike-odds"
+        },
+        {
+          "title": "Stock Market Week Ahead: Jobs, a Fed Hike and CPI in 7 Days \u2014 FinFlash",
+          "url": "https://www.finflashapp.com/trending/stock-market-week-ahead-jobs-fed-hike-cpi"
+        },
+        {
+          "title": "Fed holds the wheel at 4.25% as the jobs market cracks beneath it",
+          "url": "https://premarketdaily.com/2026/12/12/fed-holds-the-wheel-at-4-25-as-the-jobs-market-cracks-beneath-it/"
+        },
+        {
+          "title": "December 2026 Stock Market Outlook: Key Dates to Watch",
+          "url": "https://intellectia.ai/blog/december-2026-stock-market-outlook-key-dates-fed-cpi-quad-witching"
+        },
+        {
+          "title": "Fed December 2026 Meeting: What the FOMC Will Weigh",
+          "url": "https://www.money365.market/articles/fed-december-2026-meeting-preview"
+        },
+        {
+          "title": "December US Economic Calendar: Fed, Jobs & Inflation Data",
+          "url": "https://www.feedzop.com/en-us/news/business-and-economy/december-us-economic-calendar-fed-jobs-inflation-data"
+        },
+        {
+          "title": "Strong Plasma Demand and CSL Volume Return Drove Haemonetics\u2019 (HAE) Outperformance",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/strong-plasma-demand-csl-volume-162926847.html"
+        },
+        {
+          "title": "Haemonetics Corp (HAE) Shares Surge 3.9% -- What GF Score of 78 Tells Investors",
+          "url": "https://www.gurufocus.com/news/9240914/haemonetics-corp-hae-shares-surge-39-what-gf-score-of-78-tells-investors"
+        },
+        {
+          "title": "HAE Stock Price (XNYS) & Analyst Rating",
+          "url": "https://www.morningstar.com/stocks/xnys/hae/quote"
+        },
+        {
+          "title": "Haemonetics (NYSE:HAE) Is a Quality Stock With Strong Cash Conversion and Returns",
+          "url": "https://www.chartmill.com/news/HAE/Chartmill-59841-Haemonetics-NYSEHAE-Is-a-Quality-Stock-With-Strong-Cash-Conversion-and-Returns"
+        },
+        {
+          "title": "Historical Price Lookup",
+          "url": "https://haemonetics.gcs-web.com/stock-information/historical-price-lookup"
+        },
+        {
+          "title": "NYSE:HAE Haemonetics Stock Price \u2014 News, Calls & Decks",
+          "url": "https://6ix.com/stock/nyse-hae/haemonetics-corporation"
+        }
+      ],
+      "stop_orders": [
+        {
+          "order_id": "1c29e839-6a77-4f48-874b-f40bdbe619dc",
+          "qty": 79,
+          "status": "pending_new",
+          "stop_price": 120.0,
+          "symbol": "HAE"
+        }
+      ],
+      "stops_proposed": {
+        "HAE": 120.0
+      },
+      "trend_up": [
+        "IEF"
+      ],
+      "trigger": "first trading day of the week",
+      "unpriced": [],
+      "weights": {
+        "HAE": 0.1
+      },
+      "weights_before": {
+        "HAE": 0.1023
+      }
     }
   ],
   "fees_real_usd": 13.924424426396792,
@@ -8094,6 +8904,7 @@
     "FIGS": "FIGS, Inc.",
     "FROG": "JFrog Ltd. Ordinary Shares",
     "GCT": "GigaCloud Technology Inc Class A Ordinary Shares",
+    "GDYN": "Grid Dynamics Holdings, Inc. Class A Common Stock",
     "GKOS": "Glaukos Corporation",
     "GMAB": "Genmab A/S ADS",
     "HAE": "Haemonetics Corporation",
@@ -8132,6 +8943,7 @@
     "TENB": "Tenable Holdings, Inc. Common Stock",
     "TGTX": "TG Therapeutics, Inc. Common Stock",
     "ULCC": "Frontier Group Holdings, Inc. Common Stock",
+    "UPBD": "Upbound Group, Inc. Common Stock",
     "VAC": "MARRIOTT VACATIONS WORLDWIDE CORPORATION",
     "VIA": "Via Transportation, Inc.",
     "VSXY": "Victorias Secret & Co.",
@@ -8142,7 +8954,7 @@
     "ZS": "Zscaler, Inc. Common Stock"
   },
   "peak_equity": 99088.82,
-  "risk_free_rate": 0.0426,
+  "risk_free_rate": 0.0425,
   "start_date": "2026-11-13",
   "start_equity": 99088.82,
   "stops": {
