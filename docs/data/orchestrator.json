@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11 15:31 UTC",
+ "updated_at": "2026-12-14 15:31 UTC",
  "names": {
   "sp500_trend": "S&P 500 trend",
   "nasdaq_trend": "Nasdaq-100 trend",
@@ -325,20 +325,20 @@
  },
  "started": true,
  "start_date": "2026-12-08",
- "today": "2026-12-11",
+ "today": "2026-12-14",
  "regime": "bear",
  "regime_label": "Downtrend",
  "features": {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "regime": "bear",
-  "spy_vs_50d": -0.0621,
-  "spy_vs_200d": -0.0404,
-  "spy_vol_20d": 0.2764,
-  "spy_from_52w_high": -0.097,
-  "spy_3m": -0.0773,
-  "qqq_vs_200d": -0.0766,
-  "bonds_3m": 0.0159,
-  "gold_3m": -0.152
+  "spy_vs_50d": -0.0583,
+  "spy_vs_200d": -0.0381,
+  "spy_vol_20d": 0.2772,
+  "spy_from_52w_high": -0.0947,
+  "spy_3m": -0.0708,
+  "qqq_vs_200d": -0.0652,
+  "bonds_3m": 0.0191,
+  "gold_3m": -0.1325
  },
  "kept": [
   "nasdaq_trend",
@@ -351,60 +351,60 @@
   "nasdaq_trend": 0.4,
   "nasdaq_x2": 0.6
  },
- "mix_source": "Claude's last split",
+ "mix_source": "Claude",
  "last_choice": {
-  "date": "2026-12-08",
+  "date": "2026-12-14",
+  "regime": "bear",
   "mix": {
    "nasdaq_trend": 0.4,
    "nasdaq_x2": 0.6
   },
-  "rationale": "SPY and QQQ are both below their 200-day averages, so every strategy is in T-bills today; holding strategies rather than cash at least earns the T-bill rate instead of nothing. nasdaq_x2 had the best test-period return, held up in downtrends (+12.1%) and stayed within the 50% fall limit; because it checks daily, it re-enters quickly if QQQ recovers. nasdaq_trend (the switcher's choice) adds a steadier, lower-fee leg, while defensive is left out because gold and Treasuries are weak with yields rising.",
-  "regime": "bear"
+  "rationale": "SPY and QQQ are both below their 200-day averages, so every strategy is already parked in T-bills; changing the split would only add fees for no change in holdings. Keeping nasdaq_x2 as the larger part lets the account re-enter quickly through its daily check once QQQ recovers above its 200-day average. That gives upside toward the owner's high-return goal, while nasdaq_trend matches the switcher's choice for a downtrend and stays in cash until the trend turns."
  },
  "last_ask": {
-  "date": "2026-12-08",
-  "why": "first split",
+  "date": "2026-12-14",
+  "why": "new week",
   "decision_status": "ok",
   "samples": [
    {
-    "cost_usd": 0.0303,
-    "detail": "",
-    "drivers": [],
-    "rationale": "SPY and QQQ are both below their 200-day averages, so every strategy is parked in T-bills today, and the choice is about how the account re-enters when the trend turns. Nasdaq_x2 checks daily and had the best total return in both periods; in past downtrends it did about as well as the switcher's nasdaq_trend, and its worst fall stayed within the accepted 50%. The 30% in nasdaq_trend checks only monthly, which damps losses from whipsaws, the frequent in-and-out trades a daily rule makes when the market keeps crossing its 200-day average during a choppy, high-volatility downtrend.",
     "status": "ok",
-    "stops": {},
-    "weights": {
-     "nasdaq_trend": 0.3,
-     "nasdaq_x2": 0.7
-    }
-   },
-   {
-    "cost_usd": 0.0151,
-    "detail": "",
-    "drivers": [],
-    "rationale": "SPY and QQQ are both below their 200-day averages, so every strategy is in T-bills today; holding strategies rather than cash at least earns the T-bill rate instead of nothing. nasdaq_x2 had the best test-period return, held up in downtrends (+12.1%) and stayed within the 50% fall limit; because it checks daily, it re-enters quickly if QQQ recovers. nasdaq_trend (the switcher's choice) adds a steadier, lower-fee leg, while defensive is left out because gold and Treasuries are weak with yields rising.",
-    "status": "ok",
-    "stops": {},
     "weights": {
      "nasdaq_trend": 0.4,
      "nasdaq_x2": 0.6
-    }
+    },
+    "stops": {},
+    "rationale": "SPY and QQQ are both below their 200-day averages, so every strategy is already parked in T-bills; changing the split would only add fees for no change in holdings. Keeping nasdaq_x2 as the larger part lets the account re-enter quickly through its daily check once QQQ recovers above its 200-day average. That gives upside toward the owner's high-return goal, while nasdaq_trend matches the switcher's choice for a downtrend and stays in cash until the trend turns.",
+    "drivers": [],
+    "cost_usd": 0.0343,
+    "detail": ""
    },
    {
-    "cost_usd": 0.0139,
-    "detail": "",
-    "drivers": [],
-    "rationale": "Every strategy currently sits in T-bills because SPY and QQQ are below their 200-day averages, so today's split mainly decides how the account re-enters stocks when the trend turns. nasdaq_x2 had the best test-period return after fees (+73.9%, worst fall -41.7%, within the 50% limit), and nasdaq_trend adds steadier, lower-drawdown exposure to the same index; both earned T-bill-like or better results in downtrends. I keep the account fully allocated rather than in uninvested cash, and plan to hold this split across market conditions to avoid paying fees on frequent changes, unlike the weekly-switching rule.",
     "status": "ok",
-    "stops": {},
     "weights": {
      "nasdaq_trend": 0.4,
      "nasdaq_x2": 0.6
-    }
+    },
+    "stops": {},
+    "rationale": "With SPY and QQQ below their 200-day averages, every strategy is in T-bills, so changing the split now would only add fees. Keeping nasdaq_x2 lets the account return to Nasdaq quickly if QQQ moves back above its 200-day average, because that rule is checked daily. nasdaq_trend matches the switcher's downtrend choice and has the smaller worst fall.",
+    "drivers": [],
+    "cost_usd": 0.0101,
+    "detail": ""
+   },
+   {
+    "status": "ok",
+    "weights": {
+     "nasdaq_trend": 0.4,
+     "nasdaq_x2": 0.6
+    },
+    "stops": {},
+    "rationale": "QQQ is 6.5% below its 200-day average and SPY is 3.8% below its own, so every strategy is already parked in T-bills. Keeping the current split avoids trading fees and loses nothing while the trend filters keep us in cash. If QQQ recovers its 200-day average, nasdaq_x2 (daily check) re-enters quickly for the owner's return goal, while nasdaq_trend matches the switcher's downtrend choice and adds a slower, lower-drawdown leg.",
+    "drivers": [],
+    "cost_usd": 0.0114,
+    "detail": ""
    }
   ],
-  "rationale": "SPY and QQQ are both below their 200-day averages, so every strategy is in T-bills today; holding strategies rather than cash at least earns the T-bill rate instead of nothing. nasdaq_x2 had the best test-period return, held up in downtrends (+12.1%) and stayed within the 50% fall limit; because it checks daily, it re-enters quickly if QQQ recovers. nasdaq_trend (the switcher's choice) adds a steadier, lower-fee leg, while defensive is left out because gold and Treasuries are weak with yields rising.",
-  "api_cost_usd": 0.0593486
+  "rationale": "SPY and QQQ are both below their 200-day averages, so every strategy is already parked in T-bills; changing the split would only add fees for no change in holdings. Keeping nasdaq_x2 as the larger part lets the account re-enter quickly through its daily check once QQQ recovers above its 200-day average. That gives upside toward the owner's high-return goal, while nasdaq_trend matches the switcher's choice for a downtrend and stays in cash until the trend turns.",
+  "api_cost_usd": 0.0557552
  },
  "targets": {
   "BIL": 1.0
@@ -413,7 +413,7 @@
   "value_now": 998.44,
   "real_capital": 1000.0,
   "fees": 1.99,
-  "api_cost": 0.0593,
+  "api_cost": 0.1151,
   "api_budget": 20.0
  },
  "curve": [
@@ -440,12 +440,22 @@
   {
    "date": "2026-12-10",
    "account": 998.17,
-   "nasdaq_trend": 997.72,
    "defensive": 997.72,
-   "sp500_x2": 997.72,
+   "nasdaq_trend": 997.72,
    "nasdaq_x2": 997.72,
+   "sp500_x2": 997.72,
    "spy_hold": 970.88,
    "switcher": 997.72
+  },
+  {
+   "date": "2026-12-11",
+   "account": 998.49,
+   "nasdaq_trend": 998.05,
+   "defensive": 998.05,
+   "sp500_x2": 998.05,
+   "nasdaq_x2": 998.05,
+   "spy_hold": 973.35,
+   "switcher": 998.05
   }
  ],
  "days": [
@@ -518,6 +528,21 @@
    "mix_source": "Claude's last split",
    "orders": [],
    "api_cost_usd": 0.0
+  },
+  {
+   "date": "2026-12-14",
+   "status": "ok",
+   "regime": "bear",
+   "asked": true,
+   "why": "new week",
+   "decision_status": "ok",
+   "mix": {
+    "nasdaq_trend": 0.4,
+    "nasdaq_x2": 0.6
+   },
+   "mix_source": "Claude",
+   "orders": [],
+   "api_cost_usd": 0.0557552
   }
  ]
 }
