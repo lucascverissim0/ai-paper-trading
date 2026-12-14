@@ -238,6 +238,7 @@ the open of each trading day (after the stock-picking run, whose news briefing i
 
 ## History
 
+- 2026-12-14: February real-money decision written before any result (see *February decision*); decision code frozen until 2027-02-17; watchdog alerts and the February decision tab added.
 - 2026-12-14: Claude is asked on the first trading day of each week and on days when something changed, no longer
   every trading day (see *When Claude is asked*). The 9 daily decisions before (2026-11-13 to 2026-12-11) cost
   $0.58 to $1.03 each; 7 of the 9 placed no order.
@@ -401,13 +402,64 @@ candidate; today's stocks in play, what was bought and why, open positions with 
 stop-loss; every round trip with its result in R (1 R = the distance to the stop-loss); risk figures; and
 the test on past prices with its results year by year. The strip at the top adds both tests together.
 
-## Before any real money (rule decided now, before seeing results)
+## February decision: real money or not (rule written 2026-12-14, before any result)
 
-- Only consider it if, after **at least 3 months**, the AI is ahead after all costs **and** its
-  worst fall is smaller than SPY's. Even then, 3 months can be luck; 12 months is far more telling.
-- Placing real trades stays your decision and your action: this code cannot do it, and I will not
-  convert it to do so.
-- In the EU, private investors can usually buy US stocks but not US-listed ETFs like SPY.
+Lucas wants to trade real money from February 2027: **about 1,000 EUR at Trade Republic**. No method can
+promise a profit, and a few months of results can be luck. What this test can show by February: the method
+ran every trading day, its costs stayed in budget, it can be copied at Lucas's broker and size, and it
+passes a rule written before the results were known. Nothing below may be changed before the decision day.
+
+**Candidates** (Lucas's choice): the **AI stock picker** (paper account 1, since 2026-11-13) and the
+**Nasdaq-100 trend rule** (QQQ while it closes above its 200-day average, else T-bills; checked monthly),
+followed live as one of the orchestrator's comparison lines on paper account 2 since 2026-12-08. The trend
+rule's long record: 2017-2021 +185% (worst fall 28.6%), 2022-2026 +63.5% (worst fall 19.9%) against SPY
++60.9% (24.5%); it lost money in 2022 and 2026, and the Nasdaq-100 was chosen with hindsight (the published
+S&P 500 version made only +11.5% in 2022-2026).
+
+**Decision day: Wednesday 2027-02-17**, after that day's runs (3 full months of the stock picker). Counted
+trading days run from 2026-12-15 to 2027-02-17 (US market closed 2026-12-25, 2027-01-01, 2027-01-18,
+2027-02-15). A candidate passes only if all five checks pass:
+
+1. **On time:** every counted trading day has a decision saved before 17:00 UTC, noon in New York, after the
+   keeper's second tries (0 missed days).
+2. **Budget lasts:** the Claude API spend, projected to the decision day, stays within its budget.
+3. **Result:** ahead of SPY after all costs, and a smaller worst fall than SPY's (the rule written here
+   before; dividends left out on both sides).
+4. **Real size:** check 3 holds at 1,000 EUR with 1 EUR an order (the same share as the modelled $1 on
+   $1,000), and whole shares buy at least 90% of every target amount, unless Lucas confirmed that the
+   broker sells fractions of that share.
+5. **Buyable:** Lucas confirmed in the broker's app that every share or fund the candidate needs is listed.
+
+**Outcome:** both pass: the 1,000 EUR goes to the trend rule, and the stock picker stays on paper and is
+judged again on 2027-05-13 (splitting 1,000 EUR would double the weight of the fees). One passes: it gets
+the 1,000 EUR. Neither: no real money in February. The decision is taken once, at the first check 45
+minutes after 17:00 UTC on the decision day, and kept: later data never changes it.
+
+**At Trade Republic:** EU private investors usually cannot buy US-listed funds (QQQ, BIL). The trend rule
+keeps its signal on QQQ prices and holds the **Xtrackers Nasdaq 100 UCITS ETF 1C (IE00BMFKG444)**, about
+60.75 EUR a share on 2026-10-27; in a downtrend the money waits as **cash** at the broker (no order, no
+currency risk) instead of US T-bills. US shares of the stock picker are usually listed; Trade Republic
+sells fractions of selected shares and funds only. Lucas's answers (listed, fractions) go in
+[state/real_money.json](state/real_money.json); until then checks 4 and 5 show what is not confirmed.
+
+**Real phase rules:** Lucas places the orders himself; this code cannot trade real money, and I will not
+convert it to do so. On day 1 he buys what the dashboard's *Real orders* list holds. He stops and reviews if
+the real account falls more than 30% from its peak (above the trend rule's worst fall in 10 years, 28.6%).
+Tax rules depend on his country: he checks them himself.
+
+**Freeze until the decision day:** no change to how the stock picker or the orchestrator decide, and no
+more strategy searches (each change would restart the clock; each new search on the same years makes a
+lucky pass likelier). Only fixes of faults that stop a run, each logged in *History* with its date. Git tag
+`frozen-2026-12-15` marks the decision code.
+
+**How it is watched** (bot/gate.py, bot/watchdog.py, workflow `watchdog`, every 2 hours on GitHub's own
+timer, apart from the keeper chain): the checks are written to `docs/data/gate.json` and shown on the
+dashboard's **February decision** tab. A GitHub issue (GitHub e-mails Lucas) opens when a counted day has
+no decision on time, and closes when the next day is fine. Each day with orders gets an *Orders to place*
+issue at real size, labelled `rehearsal` until the decision day, so the manual routine is practised from
+December; after it, only the winner's orders are listed (none if neither passed). Each day is checked 45
+minutes after its deadline, so a run has time to save its ledger. Each daily run now saves the time of its decision (`decided_at`), and each orchestrator day
+saves every kept strategy's own holdings (`strategy_targets`), so the trend rule's signal is on record.
 
 ## Run the offline tests
 
@@ -418,4 +470,6 @@ python3 -m unittest tests.test_keeper
 python3 -m unittest tests.test_strategies
 python3 -m unittest tests.test_orchestrator
 python3 -m unittest tests.test_search
+python3 -m unittest tests.test_gate
+python3 -m unittest tests.test_watchdog
 ```

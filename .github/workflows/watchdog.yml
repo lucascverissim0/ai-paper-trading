@@ -1,0 +1,71 @@
+name: watchdog
+
+# The February real-money test (README, "February decision"). bot/gate.py checks both candidates and writes
+# docs/data/gate.json; bot/watchdog.py opens a GitHub issue (GitHub e-mails Lucas) when a trading day has no
+# decision on time, and one on each day with orders to place at the broker. It runs on GitHub's own timer,
+# apart from the keeper chain, so a broken keeper is caught too. No order, no Claude call.
+on:
+  schedule:
+    # GitHub starts these late, sometimes by hours: every 2 hours still checks each trading day the same day
+    # or the next night.
+    - cron: "41 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Also open one test issue, to check that the alert e-mail reaches Lucas"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # to save docs/data/gate.json
+  issues: write     # to open and close the alerts
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Offline tests (stop if anything is broken)
+        run: python -m unittest tests.test_gate tests.test_watchdog
+
+      - name: February checks
+        env:
+          # Only to read the market calendar.
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -m bot.gate
+
+      - name: Alerts and orders
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WATCHDOG_TEST_ALERT: ${{ inputs.test_alert }}
+        run: python -m bot.watchdog
+
+      - name: Save the checks
+        if: always()
+        run: |
+          git config user.name "watchdog"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/gate.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "February checks $(date -u +%FT%H:%MZ)"
+            # Other runs may push at the same moment: replay on top of them and retry.
+            for i in 1 2 3 4 5; do
+              git pull -q --rebase -X theirs && git push -q && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
+          fi

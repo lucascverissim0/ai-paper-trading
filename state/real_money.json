@@ -1,0 +1,19 @@
+{
+  "note": "Lucas's broker facts for the February decision (README, February decision). true / false = Lucas checked it in the broker's app; null = not checked yet. Only Lucas's answers change listed and fractional.",
+  "broker": "Trade Republic",
+  "capital_eur": 1000.0,
+  "fee_per_order_eur": 1.0,
+  "trend_twin": {
+    "replaces": "QQQ",
+    "name": "Xtrackers Nasdaq 100 UCITS ETF 1C",
+    "isin": "IE00BMFKG444",
+    "price_eur": 60.75,
+    "price_date": "2026-10-27",
+    "price_source": "Lang & Schwarz quote shown by easybank.at",
+    "listed": null,
+    "fractional": null
+  },
+  "safe_asset": "cash at Trade Republic (no order, no currency risk), in place of US T-bills (BIL)",
+  "listed": {},
+  "fractional": {}
+}

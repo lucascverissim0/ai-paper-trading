@@ -394,6 +394,7 @@ def run_once(broker, ai, state: dict | None, save=lambda s: None, economy=_no_ec
 
     def finish(status: str, message: str) -> tuple[dict, str]:
         day["decision_status"] = status
+        day["decided_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")  # for the on-time check
         state["days"].append(day)
         return state, message
 
