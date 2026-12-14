@@ -281,8 +281,8 @@ volatility-managed, 0.91 (worst fall 20.4%); SPY held 0.68, Nasdaq-100 trend 0.8
 
 **Round 5** (fixed on 2026-12-14 after round 4's result and before its run; Lucas: "Keep going"): rules that change
 their weights and leave falling markets early. Momentum 13612W = (12 x 1-month + 4 x 3-month + 2 x 6-month +
-12-month return) / 4, a month being 21 trading days. Settings from the author's own pages. Small counts (T=2, B=1)
-are also checked at one less and one more in check 5.
+12-month return) / 4, a month being 21 trading days. Settings from the author's own pages. In check 5, small counts are
+also moved by 1: T=2 to 1 and 3, B=1 to 2.
 
 | Candidate | Rule | Source |
 |---|---|---|
