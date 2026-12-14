@@ -25,7 +25,7 @@ import io
 import json
 import math
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -56,10 +56,14 @@ def deadline(day: str) -> datetime:
     return datetime(y, mo, d, h, m, tzinfo=timezone.utc)
 
 
+def passed_days(trading_days: list[str], now: datetime) -> list[str]:
+    """Trading days from the first day whose deadline has passed (the real phase included)."""
+    return [d for d in sorted(trading_days) if config.GATE_FIRST_DAY <= d and deadline(d) <= now]
+
+
 def due_days(trading_days: list[str], now: datetime) -> list[str]:
-    """The trading days counted so far: from the first day to the decision day, deadline passed."""
-    return [d for d in sorted(trading_days)
-            if config.GATE_FIRST_DAY <= d <= config.GATE_DECISION_DAY and deadline(d) <= now]
+    """The trading days counted for the decision: from the first day to the decision day, deadline passed."""
+    return [d for d in passed_days(trading_days, now) if d <= config.GATE_DECISION_DAY]
 
 
 def problem(day: str, by_date: dict[str, dict], status_key: str, ok: set[str]) -> str | None:
@@ -257,10 +261,24 @@ def stock_orders(ledger: dict | None, real: dict, rate: float) -> dict:
     cap = float(real.get("capital_eur", 1000.0))
     fractional = real.get("fractional") or {}
     last = days[-1]
-    weights = (last.get("weights") if last.get("decision_status") == "ok" else last.get("weights_before")) or {}
-    prices, stops = last.get("prices") or {}, (ledger or {}).get("stops") or {}
+    # The holdings: the newest decision's weights, or a quiet day's holdings; a day that ended early (no data,
+    # budget, no usable answer) records neither, so look further back and drop what a stop-loss sold since.
+    weights, source = {}, None
+    for k in range(len(days) - 1, -1, -1):
+        if days[k].get("decision_status") == "ok" and days[k].get("weights") is not None:
+            weights, source = dict(days[k]["weights"]), k
+            break
+        if days[k].get("weights_before") is not None:
+            weights, source = dict(days[k]["weights_before"]), k
+            break
+    if source is not None:
+        for later in days[source + 1:]:
+            for f in later.get("stop_fills", []):
+                weights.pop(f.get("symbol"), None)
+    prices = {**(days[source].get("prices") or {} if source is not None else {}), **(last.get("prices") or {})}
+    stops = (ledger or {}).get("stops") or {}
     holdings = []
-    for sym, w in sorted(weights.items(), key=lambda kv: -kv[1]):
+    for sym, w in sorted(weights.items(), key=lambda kv: -(kv[1] or 0)):
         price = prices.get(sym)
         if not w or w <= 0:
             continue
@@ -308,10 +326,12 @@ def trend_orders(orch: dict | None, real: dict) -> dict:
     return {"date": day, "signal": now, "hold": hold, "order": order, "changed_from": before if order else None}
 
 
-def order_lines(day: str, ledger: dict | None, orch: dict | None, real: dict, rate: float) -> list[str]:
-    """Plain lines for the orders of one trading day at the broker (empty: nothing to do that day)."""
+def order_lines(day: str, ledger: dict | None, orch: dict | None, real: dict, rate: float,
+                which: tuple[str, ...] = (STOCK, TREND)) -> list[str]:
+    """Plain lines for the orders of one trading day at the broker (empty: nothing to do that day), for the
+    candidates in `which`."""
     lines = []
-    d = by_date(ledger).get(day)
+    d = by_date(ledger).get(day) if STOCK in which else None
     if d:
         cap = float(real.get("capital_eur", 1000.0))
         equity = float(d.get("equity") or 0.0)
@@ -327,6 +347,8 @@ def order_lines(day: str, ledger: dict | None, orch: dict | None, real: dict, ra
                 lines.append(f"AI stock picker: stop-loss for {s.get('symbol')} at ${float(s['stop_price']):.2f} "
                              f"(about {float(s['stop_price']) / rate:.2f} EUR at today's rate).")
     signals = [(x.get("date"), trend_signal(x)) for x in (orch or {}).get("days", []) if trend_signal(x)]
+    if TREND not in which:
+        signals = []
     for i, (when, sig) in enumerate(signals):
         if when == day and i > 0 and signals[i - 1][1] != sig:
             twin = real.get("trend_twin") or {}
@@ -346,6 +368,14 @@ def candidate(key: str, label: str, since: str | None, checks: list[dict], final
             "verdict": verdict}
 
 
+def winner(verdicts: dict[str, str]) -> str | None:
+    """Who gets the 1,000 EUR: the trend rule if it passes (alone or with the stock picker), else the stock
+    picker if it passes, else nobody."""
+    if verdicts.get(TREND) == PASS:
+        return TREND
+    return STOCK if verdicts.get(STOCK) == PASS else None
+
+
 def outcome(stock: dict, trend: dict, final: bool) -> str:
     if not final:
         return (f"Decision on {config.GATE_DECISION_DAY}, after that day's runs. If both pass, the 1,000 EUR goes to "
@@ -363,7 +393,9 @@ def outcome(stock: dict, trend: dict, final: bool) -> str:
 
 
 def build(ledger: dict | None, orch: dict | None, summary: dict | None, real: dict, trading_days: list[str],
-          now: datetime, rate: dict) -> dict:
+          now: datetime, rate: dict, previous: dict | None = None) -> dict:
+    """The page data. The decision is taken once, at the first run after the decision day's deadline, and
+    kept from then on (`previous` is the last page written): later data never changes it."""
     counted = due_days(trading_days, now)
     today = now.date().isoformat()
     final = now >= deadline(config.GATE_DECISION_DAY)
@@ -390,6 +422,15 @@ def build(ledger: dict | None, orch: dict | None, summary: dict | None, real: di
         check_buyable([twin.get("isin", "twin")], {twin.get("isin", "twin"): twin.get("listed")},
                       f"{twin.get('name', 'The European twin of QQQ')}"),
     ], final)
+    decision = (previous or {}).get("decision")
+    if not decision and final:
+        verdicts = {STOCK: stock["verdict"], TREND: trend["verdict"]}
+        decision = {"at": now.strftime("%Y-%m-%d %H:%M UTC"), "verdicts": verdicts, "winner": winner(verdicts),
+                    "outcome": outcome(stock, trend, True),
+                    "data_of": {STOCK: stock_result.get("on"), TREND: trend_result.get("on")}}
+    if decision:
+        for c in (stock, trend):
+            c["verdict"] = decision["verdicts"].get(c["key"], c["verdict"])
     stock["orders"] = stock_orders(ledger, real, fx)
     trend["orders"] = trend_orders(orch, real)
     trend["line"] = line
@@ -403,7 +444,8 @@ def build(ledger: dict | None, orch: dict | None, summary: dict | None, real: di
         "real_money": {k: real.get(k) for k in ("broker", "capital_eur", "fee_per_order_eur", "safe_asset")},
         "eur_usd": rate,
         "candidates": [stock, trend],
-        "outcome": outcome(stock, trend, final),
+        "decision": decision,
+        "outcome": decision["outcome"] if decision else outcome(stock, trend, False),
         "caveat": "Passing does not promise a profit: a few months of results can be luck. It shows that the "
                   "method ran every day, within its costs, and can be copied at the broker and size.",
     }
@@ -461,14 +503,18 @@ def main() -> None:
     from .daytrade import sessions_between
 
     broker = AlpacaPaper(os.environ.get("ALPACA_KEY_ID", ""), os.environ.get("ALPACA_SECRET_KEY", ""))
-    trading_days = [s.day for s in sessions_between(broker, config.GATE_FIRST_DAY, config.GATE_DECISION_DAY)]
+    now = datetime.now(timezone.utc)
+    ahead = (now + timedelta(days=config.GATE_CALENDAR_AHEAD_DAYS)).date().isoformat()
+    trading_days = [s.day for s in sessions_between(broker, config.GATE_FIRST_DAY,
+                                                    max(config.GATE_DECISION_DAY, ahead))]
     real = load(config.REAL_MONEY_PATH)
     if not real:
         raise SystemExit(f"{config.REAL_MONEY_PATH} is missing: nothing checked.")
-    rate = eur_usd(http_get, (load(config.GATE_DATA_PATH) or {}).get("eur_usd"))
+    previous = load(config.GATE_DATA_PATH)
+    rate = eur_usd(http_get, (previous or {}).get("eur_usd"))
     dashboard = load(config.DASHBOARD_DATA_PATH) or {}
     payload = build(load(config.STATE_PATH), load(config.ORCH_STATE_PATH), dashboard.get("summary"), real,
-                    trading_days, datetime.now(timezone.utc), rate)
+                    trading_days, now, rate, previous)
     written = save_if_changed(config.GATE_DATA_PATH, payload)
     for c in payload["candidates"]:
         print(f"{c['label']}: {c['passed']} of {c['of']} checks pass "

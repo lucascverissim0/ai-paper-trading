@@ -190,11 +190,14 @@ ORCH_LAB_PATH = os.environ.get("STRATEGY_BACKTEST_PATH") or "docs/data/strategy_
 # are judged on GATE_DECISION_DAY by the same five checks. Change none of these before that day.
 GATE_FIRST_DAY = "2026-12-15"           # first trading day counted for "on time"
 GATE_DECISION_DAY = "2027-02-17"        # the decision, after that day's runs (last counted day)
-GATE_DEADLINE_UTC = "16:00"             # a day's decision must be saved before this time (UTC)
+GATE_DEADLINE_UTC = "17:00"             # a day's decision must be saved before this time (UTC): noon in New
+                                        # York, after the keeper's second tries (15:45 and 16:15 UTC in winter)
 GATE_STOCK_RECHECK_DAY = "2027-05-13"   # the stock picker's second judgment if both pass (6 months)
 GATE_TREND_KEY = "nasdaq_trend"         # the trend-rule candidate: a strategy the orchestrator follows
 GATE_MAX_GAP = 0.10                     # whole shares must buy at least 90% of every target amount
 GATE_BUDGET_LOOKBACK_DAYS = 20          # latest runs averaged to project the API spend
+GATE_CALENDAR_AHEAD_DAYS = 45           # market calendar read this far ahead (the real phase goes on after)
+WATCHDOG_GRACE_MIN = 45                 # a day is checked this long after its deadline (time to push the ledger)
 GATE_FALLBACK_EUR_USD = 1.08            # used only if the ECB rate was never read (shown as such)
 GATE_ECB_URL = ("https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A"
                 "?lastNObservations=1&format=csvdata")  # official euro reference rate, US dollars per euro

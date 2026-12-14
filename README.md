@@ -420,7 +420,8 @@ S&P 500 version made only +11.5% in 2022-2026).
 trading days run from 2026-12-15 to 2027-02-17 (US market closed 2026-12-25, 2027-01-01, 2027-01-18,
 2027-02-15). A candidate passes only if all five checks pass:
 
-1. **On time:** every counted trading day has a decision saved before 16:00 UTC (0 missed days).
+1. **On time:** every counted trading day has a decision saved before 17:00 UTC, noon in New York, after the
+   keeper's second tries (0 missed days).
 2. **Budget lasts:** the Claude API spend, projected to the decision day, stays within its budget.
 3. **Result:** ahead of SPY after all costs, and a smaller worst fall than SPY's (the rule written here
    before; dividends left out on both sides).
@@ -431,7 +432,8 @@ trading days run from 2026-12-15 to 2027-02-17 (US market closed 2026-12-25, 202
 
 **Outcome:** both pass: the 1,000 EUR goes to the trend rule, and the stock picker stays on paper and is
 judged again on 2027-05-13 (splitting 1,000 EUR would double the weight of the fees). One passes: it gets
-the 1,000 EUR. Neither: no real money in February.
+the 1,000 EUR. Neither: no real money in February. The decision is taken once, at the first check after
+17:00 UTC on the decision day, and kept: later data never changes it.
 
 **At Trade Republic:** EU private investors usually cannot buy US-listed funds (QQQ, BIL). The trend rule
 keeps its signal on QQQ prices and holds the **Xtrackers Nasdaq 100 UCITS ETF 1C (IE00BMFKG444)**, about
@@ -455,7 +457,8 @@ timer, apart from the keeper chain): the checks are written to `docs/data/gate.j
 dashboard's **February decision** tab. A GitHub issue (GitHub e-mails Lucas) opens when a counted day has
 no decision on time, and closes when the next day is fine. Each day with orders gets an *Orders to place*
 issue at real size, labelled `rehearsal` until the decision day, so the manual routine is practised from
-December. Each daily run now saves the time of its decision (`decided_at`), and each orchestrator day
+December; after it, only the winner's orders are listed (none if neither passed). Each day is checked 45
+minutes after its deadline, so a run has time to save its ledger. Each daily run now saves the time of its decision (`decided_at`), and each orchestrator day
 saves every kept strategy's own holdings (`strategy_targets`), so the trend rule's signal is on record.
 
 ## Run the offline tests

@@ -9,7 +9,12 @@ on:
     # GitHub starts these late, sometimes by hours: every 2 hours still checks each trading day the same day
     # or the next night.
     - cron: "41 */2 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Also open one test issue, to check that the alert e-mail reaches Lucas"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # to save docs/data/gate.json
@@ -46,6 +51,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          WATCHDOG_TEST_ALERT: ${{ inputs.test_alert }}
         run: python -m bot.watchdog
 
       - name: Save the checks

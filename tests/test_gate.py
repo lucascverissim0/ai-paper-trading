@@ -43,9 +43,9 @@ def orch_day(day: str, at: str = "15:31", signal: str = "BIL", shadows: dict | N
 
 class OnTime(unittest.TestCase):
     def test_counts_from_the_first_day_and_only_after_the_deadline(self):
-        counted = gate.due_days(DAYS, utc("2026-12-17T15:59"))
+        counted = gate.due_days(DAYS, utc("2026-12-17T16:59"))
         self.assertEqual(counted, ["2026-12-15", "2026-12-16"])   # 12-14 before the start; 12-17 not due yet
-        self.assertIn("2026-12-17", gate.due_days(DAYS, utc("2026-12-17T16:00")))
+        self.assertIn("2026-12-17", gate.due_days(DAYS, utc("2026-12-17T17:00")))
 
     def test_holidays_are_not_counted(self):
         counted = gate.due_days(DAYS, utc("2027-01-05T00:00"))
@@ -56,10 +56,11 @@ class OnTime(unittest.TestCase):
     def test_nothing_after_the_decision_day(self):
         days = ["2027-02-16", "2027-02-17", "2027-02-18"]
         self.assertEqual(gate.due_days(days, utc("2027-03-01T00:00")), ["2027-02-16", "2027-02-17"])
+        self.assertEqual(gate.passed_days(days, utc("2027-03-01T00:00")), days)   # the watchdog goes on
 
     def test_missing_late_unrecorded_and_failed_days_are_misses(self):
         ledger = {"days": [stock_day("2026-12-15"),
-                           stock_day("2026-12-16", at="16:01"),
+                           stock_day("2026-12-16", at="17:01"),
                            {"date": "2026-12-17", "decision_status": "ok"},
                            stock_day("2026-12-18", status="no_data"),
                            stock_day("2026-12-22", status="waiting")]}
@@ -68,7 +69,7 @@ class OnTime(unittest.TestCase):
         self.assertEqual(c["status"], gate.FAIL)
         whys = {m["date"]: m["why"] for m in c["misses"]}
         self.assertEqual(set(whys), {"2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21"})
-        self.assertIn("late, at 16:01", whys["2026-12-16"])
+        self.assertIn("late, at 17:01", whys["2026-12-16"])
         self.assertIn("not recorded", whys["2026-12-17"])
         self.assertIn("no_data", whys["2026-12-18"])
         self.assertEqual(whys["2026-12-21"], "no decision saved")
@@ -176,6 +177,24 @@ class Orders(unittest.TestCase):
         self.assertEqual(view["holdings"][0]["amount_eur"], 100.0)
         self.assertEqual(view["holdings"][0]["whole_shares"], 1)
 
+    def test_holdings_survive_a_day_that_ended_early(self):
+        ok = stock_day("2026-12-15", weights={"HAE": 0.1, "XYZ": 0.2}, prices={"HAE": 108.0, "XYZ": 10.8})
+        stopped = stock_day("2026-12-16", status="no_data", stop_fills=[{"symbol": "XYZ"}])
+        view = gate.stock_orders({"days": [ok, stopped]}, REAL, 1.08)
+        self.assertEqual([h["symbol"] for h in view["holdings"]], ["HAE"])   # XYZ was sold by its stop-loss
+        self.assertEqual(view["holdings"][0]["price_eur"], 100.0)
+
+    def test_order_lines_for_one_candidate(self):
+        day = stock_day("2027-01-04", orders=[{"symbol": "HAE", "side": "buy", "filled_usd": 10000.0,
+                                               "status": "filled"}])
+        orch = {"days": [orch_day("2026-12-31"), orch_day("2027-01-04", signal="QQQ")]}
+        both = gate.order_lines("2027-01-04", {"days": [day]}, orch, REAL, 1.08)
+        self.assertEqual(len(both), 2)
+        only_trend = gate.order_lines("2027-01-04", {"days": [day]}, orch, REAL, 1.08, (gate.TREND,))
+        self.assertEqual(only_trend, ["Trend rule: buy Twin (IE0000000001) with all the money."])
+        only_stock = gate.order_lines("2027-01-04", {"days": [day]}, orch, REAL, 1.08, (gate.STOCK,))
+        self.assertEqual(only_stock, ["AI stock picker: buy HAE for about 100 EUR."])
+
     def test_quiet_day_has_no_orders(self):
         day = stock_day("2026-12-16", status="waiting", weights_before={"HAE": 0.1})
         self.assertEqual(gate.order_lines("2026-12-16", {"days": [day]}, None, REAL, 1.08), [])
@@ -224,16 +243,35 @@ class Build(unittest.TestCase):
         days = DAYS + ["2027-02-17"]
         ledger["days"].append(stock_day("2027-02-17", weights={"XYZ": 0.2}, prices={"XYZ": 10.8}))
         orch["days"].append(orch_day("2027-02-17", shadows={"nasdaq_trend": 1001.0, "spy_hold": 990.0}))
-        after = utc("2027-02-17T16:00")
+        after = utc("2027-02-17T17:00")
         # Days between 2027-01-04 and the decision day are missing from this short calendar: none is counted.
         page = gate.build(ledger, orch, summary, real, days, after, RATE)
         self.assertTrue(page["final"])
         self.assertEqual([c["verdict"] for c in page["candidates"]], [gate.PASS, gate.PASS])
         self.assertIn("Both pass", page["outcome"])
+        self.assertEqual(page["decision"]["winner"], gate.TREND)
         ledger["days"].pop()                                  # the stock picker misses the decision day
         page = gate.build(ledger, orch, summary, real, days, after, RATE)
         self.assertEqual([c["verdict"] for c in page["candidates"]], [gate.FAIL, gate.PASS])
         self.assertIn("the trend rule gets the 1,000 EUR", page["outcome"])
+        real["trend_twin"]["listed"] = False                  # neither passes
+        page = gate.build(ledger, orch, summary, real, days, after, RATE)
+        self.assertIsNone(page["decision"]["winner"])
+        self.assertIn("Neither passes", page["outcome"])
+
+    def test_decision_is_kept_once_made(self):
+        ledger, orch, summary, real = self._inputs()
+        days = DAYS + ["2027-02-17"]
+        ledger["days"].append(stock_day("2027-02-17", weights={"XYZ": 0.2}, prices={"XYZ": 10.8}))
+        orch["days"].append(orch_day("2027-02-17", shadows={"nasdaq_trend": 1001.0, "spy_hold": 990.0}))
+        first = gate.build(ledger, orch, summary, real, days, utc("2027-02-17T17:00"), RATE)
+        self.assertEqual(first["decision"]["verdicts"], {gate.STOCK: gate.PASS, gate.TREND: gate.PASS})
+        worse = {**summary, "strat_net_usd": -50.0}           # later data: the stock picker falls behind SPY
+        later = gate.build(ledger, orch, worse, real, days, utc("2027-02-20T12:00"), RATE, previous=first)
+        self.assertEqual(later["decision"], first["decision"])
+        self.assertEqual([c["verdict"] for c in later["candidates"]], [gate.PASS, gate.PASS])
+        self.assertEqual(later["candidates"][0]["checks"][2]["status"], gate.FAIL)   # the check itself is current
+        self.assertEqual(later["outcome"], first["outcome"])
 
 
 class Inputs(unittest.TestCase):
